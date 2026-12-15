@@ -1,0 +1,175 @@
+name: Deploy Reports to GitHub Pages
+
+on:
+  workflow_run:
+    workflows: ["SmartLab Android E2E"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy-pages:
+    name: Publish Reports to GitHub Pages
+    runs-on: ubuntu-latest
+    # Only deploy if the trigger workflow completed (pass or fail — reports are always useful)
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled' }}
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout gh-pages branch (or create it)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+        continue-on-error: true
+
+      - name: Initialise gh-pages branch if it doesn't exist
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "Initialising gh-pages content..."
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+          fi
+
+      - name: Download test reports from triggering workflow
+        uses: actions/download-artifact@v4
+        with:
+          # Pattern to get reports from the most recent E2E run
+          pattern: "smartlab-test-reports-*"
+          path: downloaded-reports/
+          merge-multiple: true
+        continue-on-error: true
+
+      - name: Set up reports directory structure
+        run: |
+          mkdir -p reports/latest
+          mkdir -p reports/history
+
+          # Copy latest reports
+          if [ -d "downloaded-reports/reports/html" ]; then
+            cp -r downloaded-reports/reports/html/* reports/latest/ 2>/dev/null || true
+          fi
+          if [ -f "downloaded-reports/reports/json/execution-results.json" ]; then
+            cp downloaded-reports/reports/json/execution-results.json reports/latest/ 2>/dev/null || true
+          fi
+
+          # Copy history
+          if [ -d "downloaded-reports/reports/history" ]; then
+            cp -r downloaded-reports/reports/history/* reports/history/ 2>/dev/null || true
+          fi
+
+          echo "Reports directory structure:"
+          find reports/ -type f | head -30
+
+      - name: Create GitHub Pages index.html
+        run: |
+          BUILD_NUM="${{ github.run_number }}"
+          TIMESTAMP=$(date -u '+%Y-%m-%d %H:%M UTC')
+
+          cat > index.html << 'HTMLEOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>SmartLab Automation Reports</title>
+          <style>
+            body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                   background: #f5f8f7; color: #183247; margin: 0; padding: 32px; }
+            .header { background: #277C68; color: white; padding: 24px 32px;
+                      border-radius: 12px; margin-bottom: 24px; }
+            .header h1 { margin: 0; font-size: 1.8rem; }
+            .header p  { margin: 8px 0 0; opacity: .85; }
+            .card { background: white; border: 1px solid #dde7e3; border-radius: 10px;
+                    padding: 20px 24px; margin-bottom: 16px; }
+            .card h2 { margin: 0 0 12px; color: #183247; }
+            a { color: #277C68; font-weight: 600; }
+            .badge { display: inline-block; padding: 2px 10px; border-radius: 20px;
+                     font-size: 12px; font-weight: 700; }
+            .latest { background: #d9ebe5; color: #1a5a4a; }
+            table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+            th { background: #eaf3ef; padding: 8px 12px; text-align: left; }
+            td { padding: 8px 12px; border-top: 1px solid #eee; }
+          </style>
+          </head>
+          <body>
+          <div class="header">
+            <h1>🧬 SmartLab Automation Reports</h1>
+            <p>Android E2E · Appium 2 · TestNG · GitHub Actions</p>
+          </div>
+
+          <div class="card">
+            <h2>Latest Execution <span class="badge latest">LATEST</span></h2>
+            <p>
+              <a href="reports/latest/execution-report.html">📊 HTML Execution Report</a><br>
+              <a href="reports/latest/execution-results.json">📄 JSON Results</a>
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Execution History</h2>
+            <p>Build-specific reports are stored under <code>reports/history/build-N/</code></p>
+            <p><a href="reports/history/">Browse history →</a></p>
+          </div>
+
+          <div class="card">
+            <h2>Repository</h2>
+            <table>
+              <tr><th>Repo</th><td><a href="https://github.com/Sahanan206/pdd-app">github.com/Sahanan206/pdd-app</a></td></tr>
+              <tr><th>Last Updated</th><td>TIMESTAMP_PLACEHOLDER</td></tr>
+            </table>
+          </div>
+          </body>
+          </html>
+          HTMLEOF
+
+          # Replace timestamp placeholder
+          sed -i "s/TIMESTAMP_PLACEHOLDER/$TIMESTAMP/" index.html
+
+      - name: Create reports/history/index.html
+        run: |
+          mkdir -p reports/history
+          cat > reports/history/index.html << 'EOF'
+          <!DOCTYPE html>
+          <html><head><title>SmartLab Build History</title></head>
+          <body><h1>SmartLab Build History</h1>
+          <p>Navigate to individual build directories below.</p>
+          <script>
+          fetch('../latest/execution-results.json')
+            .then(r=>r.json())
+            .then(d=>{
+              const s = d.summary;
+              document.write('<p>Latest: '+s.passed+' passed / '+s.failed+' failed ('+s.passRate+')</p>');
+            }).catch(()=>{});
+          </script>
+          </body></html>
+          EOF
+
+      - name: Configure git for pages commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Commit and push pages content
+        run: |
+          git add -A
+          CHANGED=$(git status --porcelain | wc -l)
+          if [ "$CHANGED" -gt "0" ]; then
+            git commit -m "deploy: SmartLab reports build ${{ github.run_number }} [skip ci]"
+            git push origin gh-pages
+            echo "Pages deployed successfully."
+          else
+            echo "No changes to deploy."
+          fi
+
+      - name: Output pages URL
+        run: |
+          echo "GitHub Pages URL: https://sahanan206.github.io/pdd-app/"
+          echo "Latest report:    https://sahanan206.github.io/pdd-app/reports/latest/execution-report.html"

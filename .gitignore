@@ -31,6 +31,21 @@ web/.env
 web/dist/
 web/.cache/
 
+# ── Automation — runtime output (not source) ───────────────────
+automation/screenshots/*.png
+automation/logs/*.log
+automation/logs/*.log.gz
+automation/reports/html/
+automation/reports/excel/
+automation/reports/json/
+# Keep gitkeep placeholders
+!automation/screenshots/.gitkeep
+!automation/logs/.gitkeep
+!automation/reports/.gitkeep
+
+# Maven
+automation/target/
+
 # ── Secrets & environment ────────────────────────────────────────
 .env
 .env.*
@@ -38,7 +53,7 @@ web/.cache/
 secrets.json
 config.secret.*
 
-# ── Node (if added in future) ────────────────────────────────────
+# ── Node (Appium local install) ──────────────────────────────────
 node_modules/
 
 # ── OS / editor generated ────────────────────────────────────────
@@ -48,5 +63,7 @@ desktop.ini
 *.swp
 *.swo
 
-# ── Setup script (staging helper only) ──────────────────────────
+# ── Setup / helper scripts ───────────────────────────────────────
 setup.ps1
+push_web.ps1
+verify.ps1

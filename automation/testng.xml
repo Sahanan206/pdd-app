@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  SmartLab Full Regression Suite
+  Runs all implemented test groups.
+  Blocked groups are excluded; they are documented in the test case catalogue.
+-->
+<suite name="SmartLab Automation Suite" verbose="1" parallel="false" thread-count="1">
+
+  <listeners>
+    <listener class-name="com.sahana.smartlab.automation.listeners.TestNGListener"/>
+    <listener class-name="com.sahana.smartlab.automation.listeners.RetryListener"/>
+  </listeners>
+
+  <!-- ── Navigation Tests ─────────────────────────────────────── -->
+  <test name="Navigation Tests" preserve-order="true">
+    <groups>
+      <run>
+        <include name="navigation"/>
+        <include name="smoke"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.navigation.NavigationTest"/>
+    </classes>
+  </test>
+
+  <!-- ── WebView Tests ────────────────────────────────────────── -->
+  <test name="WebView Tests" preserve-order="true">
+    <groups>
+      <run>
+        <include name="webview"/>
+        <include name="smoke"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.webview.WebViewTest"/>
+    </classes>
+  </test>
+
+  <!-- ── UI / Accessibility Tests ─────────────────────────────── -->
+  <test name="UI and Accessibility Tests" preserve-order="true">
+    <groups>
+      <run>
+        <include name="ui"/>
+        <include name="accessibility"/>
+        <include name="responsive"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.ui.UIAccessibilityTest"/>
+    </classes>
+  </test>
+
+  <!-- ── Performance Smoke Tests ──────────────────────────────── -->
+  <test name="Performance Smoke Tests" preserve-order="true">
+    <groups>
+      <run>
+        <include name="performance"/>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.performance.PerformanceSmokeTest"/>
+    </classes>
+  </test>
+
+  <!-- ── Error Handling Tests ─────────────────────────────────── -->
+  <test name="Error Handling Tests" preserve-order="true">
+    <groups>
+      <run>
+        <include name="error"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.error.ErrorHandlingTest"/>
+    </classes>
+  </test>
+
+</suite>

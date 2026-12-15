@@ -1,0 +1,57 @@
+{
+  "appInfo": {
+    "packageName": "com.sahana.smartlab",
+    "mainActivity": "com.sahana.smartlab.MainActivity",
+    "appName": "SmartLab",
+    "version": "1.0"
+  },
+  "navigation": {
+    "bottomNavItems": ["Transform", "Reflow", "Slideshow"],
+    "drawerNavItems": ["Transform", "Reflow", "Slideshow", "Settings"],
+    "startDestination": "Transform"
+  },
+  "screens": {
+    "transform": {
+      "id": "nav_transform",
+      "label": "Transform",
+      "hasRecyclerView": true,
+      "avatarCount": 16
+    },
+    "reflow": {
+      "id": "nav_reflow",
+      "label": "Reflow",
+      "hasTextView": true,
+      "textViewId": "text_reflow"
+    },
+    "slideshow": {
+      "id": "nav_slideshow",
+      "label": "Slideshow",
+      "hasTextView": true,
+      "textViewId": "text_slideshow"
+    },
+    "settings": {
+      "id": "nav_settings",
+      "label": "Settings",
+      "drawerOnly": true,
+      "hasTextView": true,
+      "textViewId": "text_settings"
+    }
+  },
+  "ui": {
+    "toolbarId": "toolbar",
+    "fabId": "fab",
+    "drawerLayoutId": "drawer_layout",
+    "bottomNavId": "bottom_nav_view",
+    "navHostId": "nav_host_fragment_content_main"
+  },
+  "performance": {
+    "launchThresholdMs": 5000,
+    "webviewLoadThresholdMs": 15000,
+    "navigationThresholdMs": 3000
+  },
+  "webview": {
+    "targetUrl": "http://10.0.2.2:8501",
+    "streamlitTitle": "SmartLab Pro",
+    "offlineIndicator": "ERR_CONNECTION_REFUSED"
+  }
+}

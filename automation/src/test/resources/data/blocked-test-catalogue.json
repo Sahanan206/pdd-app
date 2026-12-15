@@ -1,0 +1,153 @@
+{
+  "_note": "These test cases are BLOCKED because the corresponding application features do not exist as native Android screens. All test cases below require implementing native UI features before they can be automated.",
+  "blockedModules": [
+    {
+      "module": "Authentication",
+      "blockedCount": 40,
+      "reason": "No login screen exists in the native app. The app is a WebView wrapper. Authentication (if any) would happen inside the Streamlit web app, which requires WebView context + running Streamlit server.",
+      "unblockRequirement": "Implement a native Android login screen with username/password fields, OR ensure the Streamlit app is accessible and add TC_AUTH tests in WebViewTest.",
+      "testCases": [
+        {"id": "TC_AUTH_001", "name": "Login with valid credentials", "status": "BLOCKED"},
+        {"id": "TC_AUTH_002", "name": "Login with invalid password", "status": "BLOCKED"},
+        {"id": "TC_AUTH_003", "name": "Login with empty username", "status": "BLOCKED"},
+        {"id": "TC_AUTH_004", "name": "Login with empty password", "status": "BLOCKED"},
+        {"id": "TC_AUTH_005", "name": "Login with empty both fields", "status": "BLOCKED"},
+        {"id": "TC_AUTH_006", "name": "Login with SQL injection in username", "status": "BLOCKED"},
+        {"id": "TC_AUTH_007", "name": "Login with XSS in password", "status": "BLOCKED"},
+        {"id": "TC_AUTH_008", "name": "Login button is disabled when fields are empty", "status": "BLOCKED"},
+        {"id": "TC_AUTH_009", "name": "Password field is masked", "status": "BLOCKED"},
+        {"id": "TC_AUTH_010", "name": "Show/hide password toggle", "status": "BLOCKED"},
+        {"id": "TC_AUTH_011", "name": "Login with account locked", "status": "BLOCKED"},
+        {"id": "TC_AUTH_012", "name": "Session token persists after app background", "status": "BLOCKED"},
+        {"id": "TC_AUTH_013", "name": "Session token cleared on logout", "status": "BLOCKED"},
+        {"id": "TC_AUTH_014", "name": "Auto-logout after inactivity", "status": "BLOCKED"},
+        {"id": "TC_AUTH_015", "name": "Remember me functionality", "status": "BLOCKED"},
+        {"id": "TC_AUTH_016", "name": "Forgot password link navigates to reset screen", "status": "BLOCKED"},
+        {"id": "TC_AUTH_017", "name": "Password reset email sent", "status": "BLOCKED"},
+        {"id": "TC_AUTH_018", "name": "Login fails with expired session", "status": "BLOCKED"},
+        {"id": "TC_AUTH_019", "name": "Concurrent login from two devices", "status": "BLOCKED"},
+        {"id": "TC_AUTH_020", "name": "OAuth / social login flow", "status": "BLOCKED"},
+        {"id": "TC_AUTH_021", "name": "Biometric authentication prompt", "status": "BLOCKED"},
+        {"id": "TC_AUTH_022", "name": "Login error message is descriptive", "status": "BLOCKED"},
+        {"id": "TC_AUTH_023", "name": "Login success navigates to dashboard", "status": "BLOCKED"},
+        {"id": "TC_AUTH_024", "name": "Logout button clears session", "status": "BLOCKED"},
+        {"id": "TC_AUTH_025", "name": "Login with max length username", "status": "BLOCKED"},
+        {"id": "TC_AUTH_026", "name": "Login with special characters in username", "status": "BLOCKED"},
+        {"id": "TC_AUTH_027", "name": "Login with whitespace-only credentials", "status": "BLOCKED"},
+        {"id": "TC_AUTH_028", "name": "Login with correct email format validation", "status": "BLOCKED"},
+        {"id": "TC_AUTH_029", "name": "Rate limiting: 5 failed attempts triggers lockout", "status": "BLOCKED"},
+        {"id": "TC_AUTH_030", "name": "Login page loads within 3 seconds", "status": "BLOCKED"},
+        {"id": "TC_AUTH_031", "name": "HTTPS used for all auth endpoints", "status": "BLOCKED"},
+        {"id": "TC_AUTH_032", "name": "Password not stored in plain text", "status": "BLOCKED"},
+        {"id": "TC_AUTH_033", "name": "Session invalidated server-side on logout", "status": "BLOCKED"},
+        {"id": "TC_AUTH_034", "name": "Login form accessible via keyboard navigation", "status": "BLOCKED"},
+        {"id": "TC_AUTH_035", "name": "Login button tap with network off shows error", "status": "BLOCKED"},
+        {"id": "TC_AUTH_036", "name": "Re-login after password change required", "status": "BLOCKED"},
+        {"id": "TC_AUTH_037", "name": "Login page visible in portrait", "status": "BLOCKED"},
+        {"id": "TC_AUTH_038", "name": "Login page visible in landscape", "status": "BLOCKED"},
+        {"id": "TC_AUTH_039", "name": "Login API returns 401 for invalid credentials", "status": "BLOCKED"},
+        {"id": "TC_AUTH_040", "name": "Login API returns 200 for valid credentials", "status": "BLOCKED"}
+      ]
+    },
+    {
+      "module": "Authorization",
+      "blockedCount": 30,
+      "reason": "No role-based access control or authorization screens exist in the native app.",
+      "unblockRequirement": "Implement role-based native screens or verify authorization via WebView.",
+      "representativeCases": [
+        {"id": "TC_AUTHZ_001", "name": "Admin role can access admin panel", "status": "BLOCKED"},
+        {"id": "TC_AUTHZ_002", "name": "Student role cannot access admin panel", "status": "BLOCKED"},
+        {"id": "TC_AUTHZ_030", "name": "Unauthorized API call returns 403", "status": "BLOCKED"}
+      ]
+    },
+    {
+      "module": "Registration",
+      "blockedCount": 20,
+      "reason": "No registration screen exists in the native app.",
+      "unblockRequirement": "Implement a native registration screen."
+    },
+    {
+      "module": "Profile Management",
+      "blockedCount": 20,
+      "reason": "No profile management screen exists in the native app.",
+      "unblockRequirement": "Implement a native profile screen."
+    },
+    {
+      "module": "Dashboard",
+      "blockedCount": 20,
+      "reason": "The SmartLab dashboard exists only inside the Streamlit WebView. The native app has no dashboard fragment.",
+      "unblockRequirement": "Either implement a native dashboard fragment OR run TC_DASH tests via WebView context (requires running Streamlit server)."
+    },
+    {
+      "module": "Forms",
+      "blockedCount": 40,
+      "reason": "All SmartLab input forms (Buffer Preparation, Unit Converter, etc.) exist only inside the Streamlit WebView.",
+      "unblockRequirement": "Run form tests via WebView context with running Streamlit server, using Selenium WebDriver commands."
+    },
+    {
+      "module": "CRUD Operations",
+      "blockedCount": 40,
+      "reason": "No CRUD operations exist as native Android screens. No Room database, ContentProvider, or network API calls are made from the native layer.",
+      "unblockRequirement": "Implement native CRUD functionality or test via WebView."
+    },
+    {
+      "module": "Search",
+      "blockedCount": 20,
+      "reason": "No search functionality exists in the native app.",
+      "unblockRequirement": "Implement native search or test via WebView."
+    },
+    {
+      "module": "Filters",
+      "blockedCount": 20,
+      "reason": "No filter UI exists in the native app.",
+      "unblockRequirement": "Implement native filter functionality or test via WebView."
+    },
+    {
+      "module": "Input Validation",
+      "blockedCount": 40,
+      "reason": "No native input fields exist. All inputs are inside the Streamlit WebView.",
+      "unblockRequirement": "Test via WebView context with running Streamlit server."
+    },
+    {
+      "module": "Session Management",
+      "blockedCount": 20,
+      "reason": "No session management (tokens, shared preferences, secure storage) is implemented in the native layer.",
+      "unblockRequirement": "Implement session management in native code."
+    },
+    {
+      "module": "Notifications",
+      "blockedCount": 20,
+      "reason": "No notification channels, push notifications, or local notification triggers are implemented.",
+      "unblockRequirement": "Implement notification system (FCM or local NotificationManager)."
+    },
+    {
+      "module": "File Upload",
+      "blockedCount": 20,
+      "reason": "No file upload functionality exists in the native app.",
+      "unblockRequirement": "Implement file picker + upload in native layer."
+    }
+  ],
+  "partiallyImplementable": [
+    {
+      "module": "Offline Handling",
+      "partialCount": 10,
+      "implementedVia": "TC_WV_011 and TC_WV_012 cover offline WebView display — these are in WebViewTest.",
+      "remainingBlockedCount": 8,
+      "reason": "Full offline caching, service workers, and retry logic are not implemented in the native layer."
+    }
+  ],
+  "summary": {
+    "totalRequested": 510,
+    "fullyImplemented": 130,
+    "blocked": 380,
+    "blockedModuleCount": 13,
+    "implementedIn": [
+      "NavigationTest (30)",
+      "WebViewTest (20)",
+      "UIAccessibilityTest (30)",
+      "PerformanceSmokeTest (20)",
+      "ErrorHandlingTest (20)",
+      "Regression coverage spans all above (10 additional regression-only TCs within above suites)"
+    ]
+  }
+}

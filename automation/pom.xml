@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.sahana.smartlab</groupId>
+  <artifactId>smartlab-automation</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>SmartLab Appium Automation Framework</name>
+  <description>Android E2E automation for SmartLab using Appium 2 + TestNG + Java</description>
+
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- Core versions -->
+    <appium.version>9.3.0</appium.version>
+    <selenium.version>4.21.0</selenium.version>
+    <testng.version>7.9.0</testng.version>
+
+    <!-- Reporting -->
+    <extentreports.version>5.1.1</extentreports.version>
+    <poi.version>5.2.5</poi.version>
+
+    <!-- Utilities -->
+    <log4j.version>2.23.1</log4j.version>
+    <jackson.version>2.17.1</jackson.version>
+    <commons-io.version>2.16.1</commons-io.version>
+    <owner.version>1.0.12</owner.version>
+
+    <!-- Surefire -->
+    <surefire.version>3.2.5</surefire.version>
+
+    <!-- Test suite file (overridable via -DsuiteFile=) -->
+    <suiteFile>testng.xml</suiteFile>
+  </properties>
+
+  <dependencies>
+
+    <!-- ═══════════════════════════════════════════
+         APPIUM + SELENIUM
+    ═══════════════════════════════════════════ -->
+    <dependency>
+      <groupId>io.appium</groupId>
+      <artifactId>java-client</artifactId>
+      <version>${appium.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>${selenium.version}</version>
+    </dependency>
+
+    <!-- ═══════════════════════════════════════════
+         TESTNG
+    ═══════════════════════════════════════════ -->
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>${testng.version}</version>
+    </dependency>
+
+    <!-- ═══════════════════════════════════════════
+         REPORTING — ExtentReports (HTML)
+    ═══════════════════════════════════════════ -->
+    <dependency>
+      <groupId>com.aventstack</groupId>
+      <artifactId>extentreports</artifactId>
+      <version>${extentreports.version}</version>
+    </dependency>
+
+    <!-- ═══════════════════════════════════════════
+         REPORTING — Apache POI (Excel)
+    ═══════════════════════════════════════════ -->
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-ooxml</artifactId>
+      <version>${poi.version}</version>
+    </dependency>
+
+    <!-- ═══════════════════════════════════════════
+         LOGGING — Log4j 2
+    ═══════════════════════════════════════════ -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-api</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-slf4j2-impl</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+
+    <!-- ═══════════════════════════════════════════
+         UTILITIES
+    ═══════════════════════════════════════════ -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-io</groupId>
+      <artifactId>commons-io</artifactId>
+      <version>${commons-io.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.aeonbits.owner</groupId>
+      <artifactId>owner</artifactId>
+      <version>${owner.version}</version>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+    <plugins>
+
+      <!-- Compiler -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <source>11</source>
+          <target>11</target>
+        </configuration>
+      </plugin>
+
+      <!-- Surefire — runs TestNG suites -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire.version}</version>
+        <configuration>
+          <suiteXmlFiles>
+            <suiteXmlFile>${suiteFile}</suiteXmlFile>
+          </suiteXmlFiles>
+          <argLine>-Dfile.encoding=UTF-8</argLine>
+          <!-- Continue after failures so reports are always generated -->
+          <testFailureIgnore>true</testFailureIgnore>
+          <systemPropertyVariables>
+            <appium.server.url>${appium.server.url}</appium.server.url>
+            <device.name>${device.name}</device.name>
+            <apk.path>${apk.path}</apk.path>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+
+    </plugins>
+
+    <!-- Resource directories -->
+    <testResources>
+      <testResource>
+        <directory>src/test/resources</directory>
+      </testResource>
+    </testResources>
+  </build>
+
+</project>
