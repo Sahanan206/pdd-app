@@ -1,0 +1,52 @@
+# ───────────────────────────────────────────────────────────────
+#  SmartLab – pdd-app monorepo .gitignore
+# ───────────────────────────────────────────────────────────────
+
+# ── Android / Gradle ────────────────────────────────────────────
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+mobile/.idea/
+mobile/.kotlin/
+mobile/captures/
+mobile/.externalNativeBuild/
+mobile/.cxx/
+*.iml
+
+# ── Android signing (never commit keystores or key files) ───────
+*.jks
+*.keystore
+*.p12
+*.pfx
+release.properties
+signing.properties
+
+# ── Python / Web ────────────────────────────────────────────────
+web/.venv/
+web/__pycache__/
+web/*.pyc
+web/*.pyo
+web/.env
+web/dist/
+web/.cache/
+
+# ── Secrets & environment ────────────────────────────────────────
+.env
+.env.*
+*.env
+secrets.json
+config.secret.*
+
+# ── Node (if added in future) ────────────────────────────────────
+node_modules/
+
+# ── OS / editor generated ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# ── Setup script (staging helper only) ──────────────────────────
+setup.ps1
