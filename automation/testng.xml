@@ -3,46 +3,43 @@
 
 <!--
   SmartLab Full Regression Suite
-  Runs all implemented test groups.
-  Blocked groups are excluded; they are documented in the test case catalogue.
+  ─────────────────────────────────────────────────────────────────────────────
+  Suite structure:
+    1. Native Android tests (no Streamlit server required)
+    2. Streamlit WebView tests (require Streamlit server + debuggable APK)
+
+  To run only native tests: -DsuiteFile=testng-native.xml
+  To run only WebView tests: -DsuiteFile=testng-webview.xml
+  To run all:               -DsuiteFile=testng.xml (this file)
 -->
-<suite name="SmartLab Automation Suite" verbose="1" parallel="false" thread-count="1">
+<suite name="SmartLab Full Automation Suite" verbose="1" parallel="false" thread-count="1">
 
   <listeners>
     <listener class-name="com.sahana.smartlab.automation.listeners.TestNGListener"/>
     <listener class-name="com.sahana.smartlab.automation.listeners.RetryListener"/>
   </listeners>
 
-  <!-- ── Navigation Tests ─────────────────────────────────────── -->
-  <test name="Navigation Tests" preserve-order="true">
+  <!-- ══════════════════════════════════════════════════════════════
+       PART A: NATIVE ANDROID TESTS (no Streamlit server needed)
+  ══════════════════════════════════════════════════════════════ -->
+
+  <test name="Native: Navigation Tests" preserve-order="true">
     <groups>
       <run>
         <include name="navigation"/>
         <include name="smoke"/>
         <include name="regression"/>
       </run>
+      <exclude>
+        <!-- Exclude the new Streamlit-based nav test from the native run -->
+      </exclude>
     </groups>
     <classes>
       <class name="com.sahana.smartlab.automation.tests.navigation.NavigationTest"/>
     </classes>
   </test>
 
-  <!-- ── WebView Tests ────────────────────────────────────────── -->
-  <test name="WebView Tests" preserve-order="true">
-    <groups>
-      <run>
-        <include name="webview"/>
-        <include name="smoke"/>
-        <include name="regression"/>
-      </run>
-    </groups>
-    <classes>
-      <class name="com.sahana.smartlab.automation.tests.webview.WebViewTest"/>
-    </classes>
-  </test>
-
-  <!-- ── UI / Accessibility Tests ─────────────────────────────── -->
-  <test name="UI and Accessibility Tests" preserve-order="true">
+  <test name="Native: UI and Accessibility Tests" preserve-order="true">
     <groups>
       <run>
         <include name="ui"/>
@@ -56,8 +53,7 @@
     </classes>
   </test>
 
-  <!-- ── Performance Smoke Tests ──────────────────────────────── -->
-  <test name="Performance Smoke Tests" preserve-order="true">
+  <test name="Native: Performance Smoke Tests" preserve-order="true">
     <groups>
       <run>
         <include name="performance"/>
@@ -69,8 +65,7 @@
     </classes>
   </test>
 
-  <!-- ── Error Handling Tests ─────────────────────────────────── -->
-  <test name="Error Handling Tests" preserve-order="true">
+  <test name="Native: Error Handling Tests" preserve-order="true">
     <groups>
       <run>
         <include name="error"/>
@@ -79,6 +74,104 @@
     </groups>
     <classes>
       <class name="com.sahana.smartlab.automation.tests.error.ErrorHandlingTest"/>
+    </classes>
+  </test>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PART B: WEBVIEW / STREAMLIT TESTS (require Streamlit server)
+       These tests switch to WEBVIEW context and interact with
+       the actual Streamlit application via Appium.
+  ══════════════════════════════════════════════════════════════ -->
+
+  <test name="WebView: Streamlit Navigation" preserve-order="true">
+    <groups>
+      <run>
+        <include name="navigation"/>
+        <include name="smoke"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.navigation.StreamlitNavigationTest"/>
+    </classes>
+  </test>
+
+  <test name="WebView: Dashboard (Overview Module)" preserve-order="true">
+    <groups>
+      <run>
+        <include name="dashboard"/>
+        <include name="smoke"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.functionality.DashboardTest"/>
+    </classes>
+  </test>
+
+  <test name="WebView: Buffer Preparation Module" preserve-order="true">
+    <groups>
+      <run>
+        <include name="forms"/>
+        <include name="validation"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.functionality.BufferPreparationTest"/>
+    </classes>
+  </test>
+
+  <test name="WebView: Unit Converter Module" preserve-order="true">
+    <groups>
+      <run>
+        <include name="forms"/>
+        <include name="validation"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.functionality.UnitConverterTest"/>
+    </classes>
+  </test>
+
+  <test name="WebView: Media Preparation Module" preserve-order="true">
+    <groups>
+      <run>
+        <include name="forms"/>
+        <include name="validation"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.functionality.MediaPreparationTest"/>
+    </classes>
+  </test>
+
+  <test name="WebView: Growth Simulator Module" preserve-order="true">
+    <groups>
+      <run>
+        <include name="forms"/>
+        <include name="validation"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.functionality.GrowthSimulatorTest"/>
+    </classes>
+  </test>
+
+  <!-- Legacy WebView context tests -->
+  <test name="WebView: Context Tests" preserve-order="true">
+    <groups>
+      <run>
+        <include name="webview"/>
+        <include name="smoke"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.sahana.smartlab.automation.tests.webview.WebViewTest"/>
     </classes>
   </test>
 

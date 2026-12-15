@@ -4,30 +4,59 @@ import com.sahana.smartlab.automation.config.ConfigManager;
 import com.sahana.smartlab.automation.utils.WaitUtils;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.Set;
 
 /**
- * WebViewPage — switches into the WEBVIEW context to interact with the
- * Streamlit application loaded by MainActivity's WebView.
+ * WebViewPage — switches into the WEBVIEW context and provides
+ * Streamlit-aware helpers used by all Streamlit page objects.
  *
- * NOTE: WebView automation requires the app to have debuggable=true in the
- * debug build and ChromeDriver to be available on the Appium server.
+ * REQUIREMENT: The debug APK must have WebView.setWebContentsDebuggingEnabled(true)
+ * called in MainActivity.onCreate(). This is now implemented.
  */
 public class WebViewPage extends BasePage {
 
     private static final String NATIVE_CONTEXT = "NATIVE_APP";
     private String webviewContext = null;
 
+    // ── Streamlit structural selectors ────────────────────────────────────────
+    // These are stable Streamlit data-testid attributes present across all versions
+    public static final By STAPP            = By.cssSelector("[data-testid='stApp']");
+    public static final By SIDEBAR          = By.cssSelector("[data-testid='stSidebar']");
+    public static final By SIDEBAR_CONTENT  = By.cssSelector("[data-testid='stSidebarContent']");
+    public static final By MAIN_CONTENT     = By.cssSelector("[data-testid='stMain']");
+    public static final By SPINNER          = By.cssSelector("[data-testid='stSpinner']");
+
+    // Streamlit radio group (sidebar navigation)
+    public static final By RADIO_GROUP      = By.cssSelector("[data-testid='stRadio']");
+    public static final By RADIO_OPTIONS    = By.cssSelector("[data-testid='stRadio'] label");
+
+    // Generic Streamlit widgets
+    public static final By ALL_BUTTONS      = By.cssSelector("[data-testid='baseButton-secondary'], [data-testid='baseButton-primary']");
+    public static final By NUMBER_INPUTS    = By.cssSelector("[data-testid='stNumberInput'] input");
+    public static final By SELECT_BOXES     = By.cssSelector("[data-testid='stSelectbox']");
+    public static final By DATAFRAME        = By.cssSelector("[data-testid='stDataFrame']");
+    public static final By DOWNLOAD_BTN     = By.cssSelector("[data-testid='stDownloadButton']");
+    public static final By MARKDOWN         = By.cssSelector("[data-testid='stMarkdownContainer']");
+    public static final By CAPTION          = By.cssSelector("[data-testid='stCaptionContainer']");
+    public static final By ERROR_BOX        = By.cssSelector("[data-testid='stAlert']");
+    public static final By PLOTLY_CHART     = By.cssSelector("[data-testid='stPlotlyChart']");
+    public static final By METRIC           = By.cssSelector("[data-testid='metric-container']");
+    public static final By WIDGET_LABEL     = By.cssSelector("[data-testid='stWidgetLabel']");
+    public static final By H1               = By.cssSelector("h1");
+    public static final By FOOTER           = By.className("footer");
+
     public WebViewPage(AndroidDriver driver) {
         super(driver);
     }
 
-    /**
-     * Waits for a WEBVIEW context to appear and switches into it.
-     * Returns true if the switch succeeded.
-     */
+    // ── Context management ────────────────────────────────────────────────────
+
     public boolean switchToWebView() {
         int timeoutSeconds = ConfigManager.getInstance().getWebViewLoadTimeout();
         long deadline = System.currentTimeMillis() + (long) timeoutSeconds * 1000;
@@ -43,9 +72,11 @@ public class WebViewPage extends BasePage {
                     return true;
                 }
             }
-            WaitUtils.hardWait(1000);
+            WaitUtils.hardWait(1500);
         }
-        log.warn("No WEBVIEW context found after {}s", timeoutSeconds);
+        log.warn("No WEBVIEW context found after {}s. " +
+                "Ensure WebView.setWebContentsDebuggingEnabled(true) is called and " +
+                "ChromeDriver is on the Appium server PATH.", timeoutSeconds);
         return false;
     }
 
@@ -67,54 +98,164 @@ public class WebViewPage extends BasePage {
         return driver.getContextHandles();
     }
 
-    /** Returns the current page title (must be in WebView context). */
-    public String getPageTitle() {
+    public String getActiveWebViewContext() {
+        return webviewContext;
+    }
+
+    // ── Streamlit readiness ───────────────────────────────────────────────────
+
+    /**
+     * Waits for Streamlit's root element to appear.
+     * Returns true once the app is interactive (spinner gone, stApp present).
+     */
+    public boolean waitForStreamlitReady() {
+        if (!isWebViewContextActive()) return false;
+        int timeout = ConfigManager.getInstance().getWebViewLoadTimeout();
         try {
-            return driver.getTitle();
+            // 1. Wait for stApp
+            new WebDriverWait(driver, Duration.ofSeconds(timeout))
+                    .until(ExpectedConditions.presenceOfElementLocated(STAPP));
+            // 2. Wait for spinner to disappear (Streamlit rerun complete)
+            new WebDriverWait(driver, Duration.ofSeconds(timeout))
+                    .until(ExpectedConditions.invisibilityOfElementLocated(SPINNER));
+            log.info("Streamlit is ready.");
+            return true;
         } catch (Exception e) {
-            log.warn("Could not get page title: {}", e.getMessage());
-            return "";
+            log.warn("waitForStreamlitReady timed out: {}", e.getMessage());
+            return false;
         }
     }
 
-    /** Returns the current URL (must be in WebView context). */
-    public String getCurrentUrl() {
-        try {
-            return driver.getCurrentUrl();
-        } catch (Exception e) {
-            log.warn("Could not get current URL: {}", e.getMessage());
-            return "";
-        }
-    }
-
-    /** Checks for Streamlit's main container element (indicates app loaded). */
     public boolean isStreamlitLoaded() {
         try {
             if (!isWebViewContextActive()) return false;
-            // Streamlit renders a div.stApp
-            return !driver.findElements(By.cssSelector("[data-testid='stApp']")).isEmpty()
+            return !driver.findElements(STAPP).isEmpty()
                 || !driver.findElements(By.cssSelector(".stApp")).isEmpty()
-                || !driver.findElements(By.cssSelector("[data-testid='stSidebar']")).isEmpty();
+                || !driver.findElements(SIDEBAR).isEmpty();
         } catch (Exception e) {
             log.debug("Streamlit load check exception: {}", e.getMessage());
             return false;
         }
     }
 
-    /** Checks whether the page shows a network error (WebView error page). */
+    /** After any widget interaction, Streamlit reruns the script.
+     *  This waits for the spinner to clear before proceeding. */
+    public void waitForStreamlitRerun() {
+        int timeout = ConfigManager.getInstance().getExplicitWait();
+        try {
+            // Brief pause to let the rerun start
+            WaitUtils.hardWait(300);
+            new WebDriverWait(driver, Duration.ofSeconds(timeout))
+                    .until(ExpectedConditions.invisibilityOfElementLocated(SPINNER));
+        } catch (Exception ignored) {
+            // Spinner may never appear for fast reruns — that's fine
+        }
+    }
+
+    // ── Navigation helpers ────────────────────────────────────────────────────
+
+    /**
+     * Clicks a sidebar radio option by its visible text label.
+     * Waits for Streamlit to rerender after click.
+     */
+    public void navigateTo(String moduleName) {
+        log.info("Navigating to module: {}", moduleName);
+        By labelLocator = By.xpath(
+            "//div[@data-testid='stSidebar']//label[normalize-space()='" + moduleName + "']"
+        );
+        try {
+            WebElement label = new WebDriverWait(driver, Duration.ofSeconds(
+                    ConfigManager.getInstance().getExplicitWait()))
+                    .until(ExpectedConditions.elementToBeClickable(labelLocator));
+            label.click();
+            waitForStreamlitRerun();
+            log.info("Navigated to: {}", moduleName);
+        } catch (Exception e) {
+            log.error("Failed to navigate to '{}': {}", moduleName, e.getMessage());
+            throw e;
+        }
+    }
+
+    /** Returns the text of the currently active module heading (h1). */
+    public String getActiveModuleTitle() {
+        try {
+            return driver.findElement(H1).getText();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    // ── Generic element helpers ───────────────────────────────────────────────
+
+    public WebElement waitForElement(By locator) {
+        return new WebDriverWait(driver, Duration.ofSeconds(
+                ConfigManager.getInstance().getExplicitWait()))
+                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    public WebElement waitForClickable(By locator) {
+        return new WebDriverWait(driver, Duration.ofSeconds(
+                ConfigManager.getInstance().getExplicitWait()))
+                .until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    /** Clears a number input and types a value. Streamlit number inputs require JS clear. */
+    public void setNumberInput(WebElement input, String value) {
+        try {
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].value = ''; arguments[0].dispatchEvent(new Event('input'));", input);
+            input.sendKeys(value);
+            input.sendKeys(org.openqa.selenium.Keys.TAB);
+        } catch (Exception e) {
+            input.clear();
+            input.sendKeys(value);
+            input.sendKeys(org.openqa.selenium.Keys.TAB);
+        }
+    }
+
+    /** Finds a Streamlit button by its visible label text. */
+    public WebElement findButtonByText(String text) {
+        return waitForClickable(By.xpath(
+            "//button[normalize-space()='" + text + "']"
+        ));
+    }
+
+    /** Returns true if a Streamlit alert/error box is visible. */
+    public boolean isErrorVisible() {
+        return !driver.findElements(ERROR_BOX).isEmpty();
+    }
+
+    /** Returns the text of the first visible h1. */
+    public String getPageHeading() {
+        try {
+            return waitForElement(H1).getText();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    // ── URL / title ───────────────────────────────────────────────────────────
+
+    public String getPageTitle() {
+        try { return driver.getTitle(); } catch (Exception e) { return ""; }
+    }
+
+    public String getCurrentUrl() {
+        try { return driver.getCurrentUrl(); } catch (Exception e) { return ""; }
+    }
+
+    // ── Offline / error ───────────────────────────────────────────────────────
+
     public boolean isNetworkErrorDisplayed() {
         try {
             switchToNative();
-            // UiAutomator2 — look for the error page elements
-            boolean nativeError = !driver.findElements(
-                    By.xpath("//*[contains(@text,'ERR_CONNECTION_REFUSED')]")).isEmpty()
-                || !driver.findElements(
-                    By.xpath("//*[contains(@text,'net::ERR')]")).isEmpty();
+            boolean nativeError =
+                !driver.findElements(By.xpath("//*[contains(@text,'ERR_CONNECTION_REFUSED')]")).isEmpty()
+             || !driver.findElements(By.xpath("//*[contains(@text,'net::ERR')]")).isEmpty();
             if (nativeError) return true;
-
             if (switchToWebView()) {
                 return !driver.findElements(
-                        By.xpath("//*[contains(text(),'ERR_CONNECTION_REFUSED')]")).isEmpty();
+                    By.xpath("//*[contains(text(),'ERR_CONNECTION_REFUSED')]")).isEmpty();
             }
             return false;
         } catch (Exception e) {

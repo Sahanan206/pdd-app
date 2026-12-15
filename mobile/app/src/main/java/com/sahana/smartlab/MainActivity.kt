@@ -6,6 +6,7 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
+import android.os.Build
 
 class MainActivity : AppCompatActivity() {
 
@@ -13,6 +14,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Enable WebView remote debugging for debug builds.
+        // This is what makes the WEBVIEW context available to Appium/ChromeDriver.
+        if (BuildConfig.DEBUG) {
+            WebView.setWebContentsDebuggingEnabled(true)
+        }
 
         smartLabWebView = WebView(this)
 

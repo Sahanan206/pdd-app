@@ -7,14 +7,18 @@ on:
     branches: [ main ]
   workflow_dispatch:
   schedule:
-    # Runs daily at 02:00 UTC
     - cron: '0 2 * * *'
 
-# Restrict default token permissions to least privilege
 permissions:
   contents: read
   actions: read
   checks: write
+
+env:
+  ANDROID_API: 33
+  ANDROID_ARCH: x86_64
+  ANDROID_TARGET: google_apis
+  STREAMLIT_PORT: 8501
 
 jobs:
   # ─────────────────────────────────────────────────────────────────────────────
@@ -35,10 +39,10 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Set up Android SDK (command-line tools)
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licences
+      - name: Accept SDK licences
         run: yes | sdkmanager --licenses || true
 
       - name: Install required SDK components
@@ -49,24 +53,16 @@ jobs:
 
       - name: Grant Gradle wrapper execute permission
         run: chmod +x mobile/gradlew
-        working-directory: .
 
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
         working-directory: mobile
 
-      - name: Verify APK was created
+      - name: Verify APK exists
         run: |
-          APK_PATH="mobile/app/build/outputs/apk/debug/app-debug.apk"
-          if [ ! -f "$APK_PATH" ]; then
-            echo "ERROR: APK not found at $APK_PATH"
-            exit 1
-          fi
-          echo "APK found: $APK_PATH"
-          ls -lh "$APK_PATH"
-          # Record version info
-          echo "BUILD_NUMBER=${{ github.run_number }}" >> $GITHUB_ENV
-          echo "APK_PATH=$APK_PATH" >> $GITHUB_ENV
+          APK="mobile/app/build/outputs/apk/debug/app-debug.apk"
+          [ -f "$APK" ] || { echo "APK NOT FOUND at $APK"; exit 1; }
+          echo "APK OK: $(du -h $APK | cut -f1)"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -76,22 +72,18 @@ jobs:
           retention-days: 30
 
   # ─────────────────────────────────────────────────────────────────────────────
-  # JOB 2: Run Appium E2E tests on Android emulator
+  # JOB 2: Run Appium E2E tests (Streamlit + Android emulator)
   # ─────────────────────────────────────────────────────────────────────────────
   e2e-tests:
-    name: Appium E2E Tests
+    name: Appium WebView E2E Tests
     runs-on: ubuntu-latest
     needs: build-apk
-
-    env:
-      ANDROID_API: 33
-      ANDROID_ARCH: x86_64
-      ANDROID_TARGET: google_apis
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # ── Java (for Appium tests via Maven) ──────────────────────────────────
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -99,18 +91,72 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
+      # ── Python + Streamlit ─────────────────────────────────────────────────
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install streamlit numpy pandas plotly
+          echo "Streamlit version: $(streamlit version)"
+
+      - name: Start Streamlit server
+        run: |
+          mkdir -p automation/logs
+          # Bind to 0.0.0.0 so the emulator can reach it via 10.0.2.2
+          nohup streamlit run web/app.py \
+            --server.port ${{ env.STREAMLIT_PORT }} \
+            --server.address 0.0.0.0 \
+            --server.headless true \
+            --browser.gatherUsageStats false \
+            > automation/logs/streamlit.log 2>&1 &
+          echo "STREAMLIT_PID=$!" >> $GITHUB_ENV
+          echo "Streamlit started (PID: $!)"
+
+      - name: Wait for Streamlit to be healthy
+        run: |
+          TIMEOUT=120
+          ELAPSED=0
+          while [ $ELAPSED -lt $TIMEOUT ]; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:${{ env.STREAMLIT_PORT }} || echo "000")
+            echo "Streamlit status: $STATUS (${ELAPSED}s)"
+            if [ "$STATUS" = "200" ]; then
+              echo "Streamlit is ready."
+              break
+            fi
+            sleep 3
+            ELAPSED=$((ELAPSED + 3))
+          done
+          if [ "$STATUS" != "200" ]; then
+            echo "ERROR: Streamlit did not start within ${TIMEOUT}s"
+            cat automation/logs/streamlit.log || true
+            exit 1
+          fi
+          echo "STREAMLIT_STATUS=healthy" >> $GITHUB_ENV
+
+      # ── Android SDK ────────────────────────────────────────────────────────
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licences
+      - name: Accept SDK licences
         run: yes | sdkmanager --licenses || true
 
-      - name: Install Android SDK components for emulator
+      - name: Install Android components
         run: |
           sdkmanager "platform-tools" \
                      "emulator" \
                      "platforms;android-${{ env.ANDROID_API }}" \
                      "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
 
       - name: Create AVD
         run: |
@@ -120,51 +166,34 @@ jobs:
             --device "pixel_4" \
             --force
 
-      - name: Enable KVM (hardware acceleration)
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
-            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
       - name: Start Android Emulator
         run: |
           $ANDROID_SDK_ROOT/emulator/emulator \
             -avd smartlab_emulator \
-            -no-window \
-            -no-audio \
-            -no-snapshot \
+            -no-window -no-audio -no-snapshot \
             -gpu swiftshader_indirect \
-            -camera-back none \
-            -camera-front none &
-          echo "Emulator started in background (PID: $!)"
+            -camera-back none -camera-front none &
+          echo "Emulator started"
 
-      - name: Wait for emulator to be ready
+      - name: Wait for emulator boot
         run: |
-          echo "Waiting for emulator boot..."
           adb wait-for-device
-          BOOT_COMPLETE=""
-          TIMEOUT=300
-          ELAPSED=0
-          while [ "$BOOT_COMPLETE" != "1" ] && [ $ELAPSED -lt $TIMEOUT ]; do
-            BOOT_COMPLETE=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-            sleep 5
-            ELAPSED=$((ELAPSED + 5))
-            echo "Waited ${ELAPSED}s — boot_completed=${BOOT_COMPLETE}"
+          TIMEOUT=300; ELAPSED=0; BOOT=""
+          while [ "$BOOT" != "1" ] && [ $ELAPSED -lt $TIMEOUT ]; do
+            BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            sleep 5; ELAPSED=$((ELAPSED+5))
+            echo "Boot: $BOOT (${ELAPSED}s)"
           done
-          if [ "$BOOT_COMPLETE" != "1" ]; then
-            echo "ERROR: Emulator did not boot within ${TIMEOUT}s"
-            exit 1
-          fi
-          echo "Emulator is ready."
-          adb devices
+          [ "$BOOT" = "1" ] || { echo "Emulator boot timeout"; exit 1; }
+          echo "Emulator ready."
 
-      - name: Disable animations (improves test reliability)
+      - name: Disable animations
         run: |
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
 
+      # ── APK install ────────────────────────────────────────────────────────
       - name: Download APK artifact
         uses: actions/download-artifact@v4
         with:
@@ -173,67 +202,67 @@ jobs:
 
       - name: Install APK on emulator
         run: |
-          APK_FILE="apk/app-debug.apk"
-          if [ ! -f "$APK_FILE" ]; then
-            echo "ERROR: APK file not found"
-            exit 1
-          fi
-          adb install -r "$APK_FILE"
-          echo "APK installed successfully."
+          [ -f "apk/app-debug.apk" ] || { echo "APK not found"; exit 1; }
+          adb install -r apk/app-debug.apk
+          echo "APK installed."
 
+      # ── Verify Streamlit reachable from emulator ──────────────────────────
+      - name: Verify emulator can reach Streamlit (via host loopback)
+        run: |
+          # 10.0.2.2 is the emulator's alias for the host machine
+          RESULT=$(adb shell curl -s -o /dev/null -w "%{http_code}" \
+            http://10.0.2.2:${{ env.STREAMLIT_PORT }} 2>/dev/null || echo "000")
+          echo "Emulator→Streamlit HTTP status: $RESULT"
+          if [ "$RESULT" != "200" ]; then
+            echo "WARNING: Emulator cannot reach Streamlit at 10.0.2.2:${{ env.STREAMLIT_PORT }}"
+            echo "WebView tests will be skipped (SkipException) rather than failing."
+          fi
+
+      # ── Appium ────────────────────────────────────────────────────────────
       - name: Set up Node.js for Appium
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Install Appium 2 and UiAutomator2 driver
+      - name: Install Appium 2 and drivers
         run: |
           npm install -g appium@2
           appium driver install uiautomator2
-          echo "Appium version: $(appium --version)"
+          # Install ChromeDriver for WebView context automation
+          appium driver install chromium || true
+          echo "Appium $(appium --version) installed"
 
       - name: Start Appium server
         run: |
+          mkdir -p automation/logs
           appium --address 127.0.0.1 --port 4723 \
             --log automation/logs/appium-server.log \
-            --log-level warn &
-          echo "Appium started (PID: $!)"
+            --log-level info \
+            --allow-cors &
+          echo "Appium started"
 
-      - name: Wait for Appium server to be healthy
+      - name: Wait for Appium health
         run: |
-          TIMEOUT=60
-          ELAPSED=0
+          TIMEOUT=60; ELAPSED=0; STATUS="000"
           while [ $ELAPSED -lt $TIMEOUT ]; do
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4723/status || echo "000")
-            echo "Appium /status HTTP code: $STATUS (elapsed: ${ELAPSED}s)"
-            if [ "$STATUS" = "200" ]; then
-              echo "Appium is ready."
-              break
-            fi
-            sleep 3
-            ELAPSED=$((ELAPSED + 3))
+            echo "Appium status: $STATUS (${ELAPSED}s)"
+            [ "$STATUS" = "200" ] && { echo "Appium ready."; break; }
+            sleep 3; ELAPSED=$((ELAPSED+3))
           done
-          if [ "$STATUS" != "200" ]; then
-            echo "ERROR: Appium did not start within ${TIMEOUT}s"
-            cat automation/logs/appium-server.log || true
-            exit 1
-          fi
+          [ "$STATUS" = "200" ] || { echo "Appium start timeout"; cat automation/logs/appium-server.log; exit 1; }
 
+      # ── Create output directories ─────────────────────────────────────────
       - name: Create output directories
         run: |
           mkdir -p automation/screenshots
           mkdir -p automation/logs
-          mkdir -p automation/reports/html
-          mkdir -p automation/reports/excel
-          mkdir -p automation/reports/json
-          mkdir -p automation/reports/latest
+          mkdir -p automation/reports/{html,excel,json,latest}
+          mkdir -p automation/reports/history
 
-      - name: Run TestNG test suites
+      # ── Run tests ─────────────────────────────────────────────────────────
+      - name: Run TestNG suites (native + WebView)
         working-directory: automation
-        env:
-          appium_server_url: "http://127.0.0.1:4723"
-          device_name: "emulator-5554"
-          apk_path: "../apk/app-debug.apk"
         run: |
           mvn test \
             -Dappium.server.url=http://127.0.0.1:4723 \
@@ -247,17 +276,37 @@ jobs:
             -Djson.report.dir=reports/json/ \
             -Dlog.dir=logs/ \
             --no-transfer-progress \
-          || echo "Tests completed with failures — continuing to report generation"
+          || echo "Tests completed — continuing to report generation"
 
-      - name: Capture application logcat
+      # ── Capture logs ──────────────────────────────────────────────────────
+      - name: Capture logcat and Streamlit logs
         if: always()
         run: |
-          adb logcat -d -s AndroidRuntime:E com.sahana.smartlab:* \
+          adb logcat -d -s AndroidRuntime:E com.sahana.smartlab:* chromium:* \
             > automation/logs/app-logcat.log 2>&1 || true
           adb logcat -d > automation/logs/full-logcat.log 2>&1 || true
-          echo "Logcat captured."
+          cat automation/logs/streamlit.log >> automation/logs/streamlit-full.log || true
+          echo "Logs captured."
 
-      - name: Generate GitHub Actions execution summary
+      # ── Diagnostics ──────────────────────────────────────────────────────
+      - name: Capture WebView diagnostics
+        if: always()
+        run: |
+          cat > automation/logs/webview-diagnostics.txt << EOF
+          === WebView Automation Diagnostics ===
+          Streamlit status: ${{ env.STREAMLIT_STATUS }}
+          Streamlit port: ${{ env.STREAMLIT_PORT }}
+          Emulator API: ${{ env.ANDROID_API }}
+          Appium version: $(appium --version 2>/dev/null || echo 'unknown')
+          ChromeDriver: $(appium driver list 2>/dev/null | grep -i chrome || echo 'check appium driver list')
+          Build number: ${{ github.run_number }}
+          Commit: ${{ github.sha }}
+          Branch: ${{ github.ref_name }}
+          EOF
+          cat automation/logs/webview-diagnostics.txt
+
+      # ── GitHub Actions step summary ───────────────────────────────────────
+      - name: Generate execution summary
         if: always()
         run: |
           JSON_FILE="automation/reports/json/execution-results.json"
@@ -269,33 +318,31 @@ jobs:
           else
             TOTAL="N/A"; PASSED="N/A"; FAILED="N/A"; RATE="N/A"
           fi
-
-          cat >> $GITHUB_STEP_SUMMARY << EOF
+          cat >> $GITHUB_STEP_SUMMARY << SUMMARY
           ## SmartLab E2E Test Results — Build #${{ github.run_number }}
-
           | Metric | Value |
           |---|---|
           | Total Tests | $TOTAL |
           | Passed | $PASSED |
           | Failed | $FAILED |
           | Pass Rate | $RATE |
+          | Streamlit | ${{ env.STREAMLIT_STATUS }} |
           | Commit | ${{ github.sha }} |
           | Branch | ${{ github.ref_name }} |
-          EOF
+          | Report | [GitHub Pages](https://sahanan206.github.io/pdd-app/reports/latest/execution-report.html) |
+          SUMMARY
 
-      - name: Copy reports to pages-ready location
+      - name: Copy reports to pages location
         if: always()
         run: |
-          mkdir -p automation/reports/latest
           cp -r automation/reports/html/* automation/reports/latest/ 2>/dev/null || true
           cp automation/reports/json/execution-results.json automation/reports/latest/ 2>/dev/null || true
-          # Create build-specific history directory
-          BUILD_DIR="automation/reports/history/build-${{ github.run_number }}"
-          mkdir -p "$BUILD_DIR"
-          cp -r automation/reports/html/* "$BUILD_DIR/" 2>/dev/null || true
-          cp automation/reports/json/execution-results.json "$BUILD_DIR/" 2>/dev/null || true
+          mkdir -p automation/reports/history/build-${{ github.run_number }}
+          cp -r automation/reports/html/* automation/reports/history/build-${{ github.run_number }}/ 2>/dev/null || true
+          cp automation/reports/json/execution-results.json \
+             automation/reports/history/build-${{ github.run_number }}/ 2>/dev/null || true
 
-      - name: Upload test reports artifact
+      - name: Upload all artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -306,36 +353,25 @@ jobs:
             automation/logs/
           retention-days: 30
 
-      - name: Upload screenshots artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: smartlab-screenshots-${{ github.run_number }}
-          path: automation/screenshots/
-          retention-days: 14
-          if-no-files-found: ignore
-
-      - name: Check pass rate threshold
+      - name: Check pass-rate threshold
         if: always()
         run: |
-          JSON_FILE="automation/reports/json/execution-results.json"
-          if [ -f "$JSON_FILE" ]; then
-            PASS_RATE=$(python3 -c "
-          import json, re
-          d = json.load(open('$JSON_FILE'))
-          rate_str = d['summary']['passRate']
-          rate = float(re.sub(r'[^0-9.]', '', rate_str))
-          print(f'{rate:.2f}')
-          " 2>/dev/null || echo "0")
-            echo "Pass rate: ${PASS_RATE}%"
+          JSON="automation/reports/json/execution-results.json"
+          if [ -f "$JSON" ]; then
             python3 -c "
-          rate = float('${PASS_RATE}')
-          threshold = 95.0
-          if rate < threshold and rate > 0:
-              print(f'WARNING: Pass rate {rate}% is below threshold {threshold}%')
-          else:
-              print(f'Pass rate {rate}% OK')
+          import json, re, sys
+          d = json.load(open('$JSON'))
+          s = d['summary']
+          rate_str = s.get('passRate','0%')
+          rate = float(re.sub(r'[^0-9.]','',rate_str)) if rate_str != 'N/A' else 0
+          passed = int(s.get('passed',0))
+          failed = int(s.get('failed',0))
+          executed = passed + failed
+          print(f'Executed: {executed} | Passed: {passed} | Failed: {failed} | Rate: {rate:.1f}%')
+          if executed > 0 and rate < 95.0:
+              print(f'WARNING: Pass rate {rate:.1f}% is below the 95% threshold')
+              sys.exit(0)   # Warn but do not fail the build over test failures
           "
           else
-            echo "No execution results found — test execution may have failed before generating reports."
+            echo "No JSON results found."
           fi
