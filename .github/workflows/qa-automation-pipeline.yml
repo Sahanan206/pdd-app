@@ -207,8 +207,9 @@ jobs:
       - name: Install Appium 2 + UiAutomator2 + Chromium driver
         run: |
           npm install -g appium@2
-          appium driver install uiautomator2
-          appium driver install chromium || true
+          appium driver install uiautomator2@4.2.9
+          appium driver install chromium@1.5.1 || true
+          appium driver list --installed
           nohup appium --address 127.0.0.1 --port 4723 --allow-insecure chromedriver_autodownload --log qa/evidence/logs/appium-server.log --allow-cors > qa/evidence/logs/appium-console.log 2>&1 &
           for i in $(seq 1 20); do
             if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4723/status)" = "200" ]; then break; fi
