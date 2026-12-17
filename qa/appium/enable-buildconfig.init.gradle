@@ -1,11 +1,10 @@
 // Gradle init script used strictly in CI/QA to enable BuildConfig generation for AGP 9+
 // without modifying application source or module build files in mobile/.
-allprojects {
-    plugins.withId('com.android.application') {
-        extensions.configure('android') {
-            buildFeatures {
-                buildConfig = true
-            }
+allprojects { proj ->
+    proj.plugins.withId('com.android.application') {
+        def androidExt = proj.extensions.findByName('android')
+        if (androidExt != null) {
+            androidExt.buildFeatures.buildConfig = true
         }
     }
 }
