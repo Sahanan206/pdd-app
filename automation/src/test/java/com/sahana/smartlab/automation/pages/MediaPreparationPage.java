@@ -22,7 +22,7 @@ import org.openqa.selenium.WebElement;
  */
 public class MediaPreparationPage extends WebViewPage {
 
-    private static final By MEDIUM_SELECT    = By.cssSelector("[data-testid='stSelectbox']");
+    private static final By MEDIUM_SELECT    = By.cssSelector("[data-testid='stSelectbox'] [role='combobox']");
     private static final By CONC_INPUT       = By.xpath(
             "//div[@data-testid='stNumberInput'][.//label[contains(text(),'concentration')]]//input");
     private static final By VOL_INPUT        = By.xpath(
@@ -31,14 +31,13 @@ public class MediaPreparationPage extends WebViewPage {
     private static final By RESULT_VALUE     = By.className("result-value");
     private static final By CREATE_RECORD_BTN = By.xpath(
             "//button[normalize-space()='Create media preparation record']");
-    private static final By DOWNLOAD_BTN_CSV = By.xpath(
-            "//span[contains(text(),'Download media record CSV')]/..");
+    private static final By DOWNLOAD_BTN_CSV = By.cssSelector("[data-testid='stDownloadButton'] button");
     private static final By NOTE_BOX         = By.className("note");
     private static final By WARNING_BOX      = By.className("warning");
     private static final By DATAFRAME        = By.cssSelector("[data-testid='stDataFrame']");
 
     private By optionByText(String text) {
-        return By.xpath("//li[@role='option'][normalize-space()='" + text + "']");
+        return By.xpath("//*[@role='option'][normalize-space()='" + text + "']");
     }
 
     public MediaPreparationPage(AndroidDriver driver) {

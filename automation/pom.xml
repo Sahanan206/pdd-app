@@ -148,7 +148,7 @@
           </suiteXmlFiles>
           <argLine>-Dfile.encoding=UTF-8</argLine>
           <!-- Continue after failures so reports are always generated -->
-          <testFailureIgnore>true</testFailureIgnore>
+          <testFailureIgnore>false</testFailureIgnore>
           <systemPropertyVariables>
             <appium.server.url>${appium.server.url}</appium.server.url>
             <device.name>${device.name}</device.name>

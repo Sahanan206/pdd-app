@@ -39,7 +39,7 @@ public class BufferPreparationPage extends WebViewPage {
     private static final By CALCULATE_BTN    = By.xpath("//button[normalize-space()='Calculate buffer quantities']");
     private static final By RESULT_PANELS    = By.className("result-panel");
     private static final By RESULT_VALUES    = By.className("result-value");
-    private static final By DOWNLOAD_CSV_BTN = By.xpath("//span[contains(text(),'Download buffer calculation CSV')]/..");
+    private static final By DOWNLOAD_CSV_BTN = By.cssSelector("[data-testid='stDownloadButton'] button");
     private static final By WARNING_BOX      = By.className("warning");
     private static final By DATAFRAME_TABLE  = By.cssSelector("[data-testid='stDataFrame']");
 

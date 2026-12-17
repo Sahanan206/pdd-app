@@ -27,6 +27,8 @@ public class WebViewPage extends BasePage {
     // ── Streamlit structural selectors ────────────────────────────────────────
     // These are stable Streamlit data-testid attributes present across all versions
     public static final By STAPP            = By.cssSelector("[data-testid='stApp']");
+    public static final By SIDEBAR_EXPAND   = By.cssSelector("[data-testid='stExpandSidebarButton'] button, [data-testid='stExpandSidebarButton'], button[aria-label='Expand sidebar']");
+    public static final By SIDEBAR_COLLAPSE = By.cssSelector("[data-testid='stSidebarCollapseButton'] button, button[aria-label='Collapse sidebar']");
     public static final By SIDEBAR          = By.cssSelector("[data-testid='stSidebar']");
     public static final By SIDEBAR_CONTENT  = By.cssSelector("[data-testid='stSidebarContent']");
     public static final By MAIN_CONTENT     = By.cssSelector("[data-testid='stMain']");
@@ -154,20 +156,44 @@ public class WebViewPage extends BasePage {
 
     // ── Navigation helpers ────────────────────────────────────────────────────
 
+    public void ensureSidebarOpen() {
+        try {
+            List<WebElement> sidebars = driver.findElements(SIDEBAR);
+            if (!sidebars.isEmpty()) {
+                Object rect = ((JavascriptExecutor) driver).executeScript(
+                    "var r = arguments[0].getBoundingClientRect(); return r.width > 50 && r.left >= -5;", sidebars.get(0));
+                if (Boolean.TRUE.equals(rect)) {
+                    return;
+                }
+            }
+            List<WebElement> expands = driver.findElements(SIDEBAR_EXPAND);
+            for (WebElement btn : expands) {
+                try {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
+                    WaitUtils.hardWait(400);
+                    return;
+                } catch (Exception ignored) {}
+            }
+        } catch (Exception e) {
+            log.debug("ensureSidebarOpen note: {}", e.getMessage());
+        }
+    }
+
     /**
      * Clicks a sidebar radio option by its visible text label.
-     * Waits for Streamlit to rerender after click.
+     * Ensures mobile sidebar is expanded first, then waits for Streamlit rerun.
      */
     public void navigateTo(String moduleName) {
         log.info("Navigating to module: {}", moduleName);
+        ensureSidebarOpen();
         By labelLocator = By.xpath(
             "//div[@data-testid='stSidebar']//label[normalize-space()='" + moduleName + "']"
         );
         try {
             WebElement label = new WebDriverWait(driver, Duration.ofSeconds(
                     ConfigManager.getInstance().getExplicitWait()))
-                    .until(ExpectedConditions.elementToBeClickable(labelLocator));
-            label.click();
+                    .until(ExpectedConditions.presenceOfElementLocated(labelLocator));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].click();", label);
             waitForStreamlitRerun();
             log.info("Navigated to: {}", moduleName);
         } catch (Exception e) {
@@ -199,18 +225,14 @@ public class WebViewPage extends BasePage {
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
-    /** Clears a number input and types a value. Streamlit number inputs require JS clear. */
+    /** Clears a number input and types a value using React-compatible focus+select+Enter commit. */
     public void setNumberInput(WebElement input, String value) {
-        try {
-            ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].value = ''; arguments[0].dispatchEvent(new Event('input'));", input);
-            input.sendKeys(value);
-            input.sendKeys(org.openqa.selenium.Keys.TAB);
-        } catch (Exception e) {
-            input.clear();
-            input.sendKeys(value);
-            input.sendKeys(org.openqa.selenium.Keys.TAB);
-        }
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].focus(); arguments[0].select();", input);
+        input.sendKeys(org.openqa.selenium.Keys.BACK_SPACE);
+        input.sendKeys(value);
+        input.sendKeys(org.openqa.selenium.Keys.ENTER);
+        input.sendKeys(org.openqa.selenium.Keys.TAB);
+        waitForStreamlitRerun();
     }
 
     /** Finds a Streamlit button by its visible label text. */

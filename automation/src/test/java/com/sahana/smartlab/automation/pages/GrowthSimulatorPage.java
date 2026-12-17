@@ -32,7 +32,7 @@ public class GrowthSimulatorPage extends WebViewPage {
     private static final By RESULT_VALUES  = By.className("result-value");
     private static final By PLOTLY_CHART   = By.cssSelector("[data-testid='stPlotlyChart']");
     private static final By DATAFRAME      = By.cssSelector("[data-testid='stDataFrame']");
-    private static final By DOWNLOAD_BTN   = By.xpath("//span[contains(text(),'Download simulation CSV')]/..");
+    private static final By DOWNLOAD_BTN   = By.cssSelector("[data-testid='stDownloadButton'] button");
     private static final By WARNING_BOX    = By.className("warning");
     private static final By ERROR_ALERT    = By.cssSelector("[data-testid='stAlert']");
 

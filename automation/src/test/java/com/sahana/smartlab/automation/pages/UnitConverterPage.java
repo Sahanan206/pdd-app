@@ -23,18 +23,18 @@ import java.time.Duration;
 public class UnitConverterPage extends WebViewPage {
 
     private static final By CATEGORY_SELECT  = By.xpath(
-            "(//div[@data-testid='stSelectbox'])[1]");
+            "(//div[@data-testid='stSelectbox'])[1]//*[@role='combobox']");
     private static final By CONVERSION_SELECT = By.xpath(
-            "(//div[@data-testid='stSelectbox'])[2]");
+            "(//div[@data-testid='stSelectbox'])[2]//*[@role='combobox']");
     private static final By VALUE_INPUT      = By.xpath(
             "//div[@data-testid='stNumberInput']//input");
     private static final By RESULT_PANEL     = By.className("result-panel");
     private static final By RESULT_VALUE     = By.className("result-value");
     private static final By CAPTION          = By.cssSelector("[data-testid='stCaptionContainer']");
 
-    // Selectbox dropdown option
+    // Selectbox dropdown option (Streamlit 1.68 react-aria div[role='option'])
     private By optionByText(String text) {
-        return By.xpath("//li[@role='option'][normalize-space()='" + text + "']");
+        return By.xpath("//*[@role='option'][normalize-space()='" + text + "']");
     }
 
     public UnitConverterPage(AndroidDriver driver) {

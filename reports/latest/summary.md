@@ -1,46 +1,67 @@
 # SmartLab Automation — Execution Summary
 
-> This file is updated automatically after each CI/CD pipeline run.
+> Updated automatically after each CI/CD pipeline run.
 
-## Test Design Summary
+---
 
-| Category | Count |
+## REPORT 1 — Executable Tests
+
+These tests cover actual implemented functionality. Pass% is calculated from these only.
+
+| Metric | Value |
 |---|---|
-| Total test cases designed | 130 |
-| Implementable (native Android) | 130 |
-| Blocked (missing native features) | 380 |
-| Blocked modules | 13 |
+| Total Executable Test Cases | 230 |
+| Executed | (populated after CI run) |
+| Passed | (populated after CI run) |
+| Failed | (populated after CI run) |
+| Skipped | (populated after CI run) |
+| Pass % | passed ÷ (passed + failed) × 100 |
 
-## Implemented Modules
+### Executable Test Suites
 
-| Module | Tests | File |
-|---|---|---|
-| Navigation | 30 | `NavigationTest.java` |
-| WebView | 20 | `WebViewTest.java` |
-| UI / Accessibility | 30 | `UIAccessibilityTest.java` |
-| Performance Smoke | 20 | `PerformanceSmokeTest.java` |
-| Error Handling | 20 | `ErrorHandlingTest.java` |
+| Suite | Test Class | Tests | Coverage |
+|---|---|---|---|
+| Native: Navigation | NavigationTest | 30 | Android DrawerLayout, BottomNav, 4 fragments |
+| Native: UI/Accessibility | UIAccessibilityTest | 30 | Content descriptions, layouts, themes |
+| Native: Performance | PerformanceSmokeTest | 20 | Launch time, navigation speed, stability |
+| Native: Error Handling | ErrorHandlingTest | 20 | Crash resistance, back-press, lifecycle |
+| WebView: Streamlit Nav | StreamlitNavigationTest | 20 | Sidebar radio, 5 modules, brand, footer |
+| WebView: Dashboard | DashboardTest | 20 | Hero, 4 metric cards, 4 module cards |
+| WebView: Buffer Prep | BufferPreparationTest | 20 | 6 inputs, calculate, 3 results, CSV download |
+| WebView: Unit Converter | UnitConverterTest | 20 | 2 selectboxes, number input, live conversion |
+| WebView: Media Prep | MediaPreparationTest | 20 | selectbox, inputs, create record, CSV download |
+| WebView: Growth Sim | GrowthSimulatorTest | 20 | 6 inputs, validation, chart, CSV download |
+| WebView: Context | WebViewTest | 20 | WEBVIEW context switching, offline handling |
+| **Total** | | **230** | |
 
-## Why 380 Tests Are Blocked
+---
 
-The SmartLab Android application is a **WebView wrapper**. `MainActivity.kt` creates a full-screen
-WebView and loads a Streamlit Python application from `http://10.0.2.2:8501`.
+## REPORT 2 — Blocked Test Catalogue
 
-The 13 blocked modules (Authentication, Authorization, Registration, Profile, Dashboard, Forms,
-CRUD, Search, Filters, Input Validation, Session Management, Notifications, File Upload) all require
-UI features that **do not exist as native Android Views**. They live inside the Streamlit web app.
+These 210 test cases are **excluded from all execution metrics**. The features they target do not exist anywhere in the SmartLab codebase (`app.py` + `MainActivity.kt`).
 
-### How to Unblock These Tests
+| Module | Blocked | Absent Feature | Unblock Action |
+|---|---|---|---|
+| Authentication | 40 | Login system | Add streamlit-authenticator or native login |
+| Authorization | 30 | RBAC/user roles | Implement role-based access control |
+| Registration | 20 | Registration screen | Add registration form + backend |
+| Profile Management | 20 | User profiles | Add profile screen + user data model |
+| Search | 20 | Search functionality | Add st.text_input search + data layer |
+| Filters | 20 | Filter UI | Add filter controls to a data list |
+| Session Management | 20 | Auth sessions/tokens | Implement sessions (needs Auth first) |
+| Notifications | 20 | Notification system | Add NotificationChannel or FCM |
+| File Upload | 20 | File upload | Add st.file_uploader or native picker |
+| **Total** | **210** | | |
 
-**Option A — WebView automation:** Run Streamlit locally, start Appium with ChromeDriver, switch
-to the WEBVIEW context, and use Selenium WebDriver commands to interact with the Streamlit UI.
-This is already scaffolded in `WebViewPage.java`.
+**None of these 210 tests count toward pass rate, executed count, or any executable metric.**
 
-**Option B — Native implementation:** Add native Android screens for each blocked feature
-(login Activity, registration Fragment, dashboard Fragment, etc.), then add the corresponding
-Appium test classes.
+The full catalogue with individual test IDs, priorities, and detailed unblock requirements is in:
+- `Blocked_Test_Catalogue.xlsx` (CI artifact)
+- `data/blocked-test-catalogue.json` (source)
 
-## Report Links
+---
+
+## Links
 
 - [HTML Execution Report](execution-report.html)
 - [JSON Results](execution-results.json)

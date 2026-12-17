@@ -1,0 +1,335 @@
+name: QA Automation Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
+env:
+  ANDROID_API: 33
+  ANDROID_ARCH: x86_64
+  ANDROID_TARGET: google_apis
+  STREAMLIT_PORT: 8501
+
+jobs:
+  selenium-web-qa:
+    name: Selenium Web Automation (300 Tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python QA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r web/requirements.txt
+          pip install -r qa/requirements-qa.txt
+
+      - name: Install Chrome & Edge browsers for Selenium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget gnupg curl
+          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+          curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-edge.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-edge.gpg] https://packages.microsoft.com/repos/edge stable main" | sudo tee /etc/apt/sources.list.d/microsoft-edge.list
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable microsoft-edge-stable
+
+      - name: Execute 300 Selenium tests
+        run: python qa/selenium_suite/run_selenium_suite.py
+
+      - name: Upload Selenium JSON & Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-raw-results
+          path: |
+            qa/results/selenium_results.json
+            qa/evidence/
+          retention-days: 30
+
+  security-qa:
+    name: Security Assessment (300 Tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python QA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r web/requirements.txt
+          pip install -r qa/requirements-qa.txt
+
+      - name: Execute 300 non-destructive Security checks
+        run: python qa/security/run_security_suite.py
+
+      - name: Upload Security JSON results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-raw-results
+          path: qa/results/security_results.json
+          retention-days: 30
+
+  performance-load-qa:
+    name: Performance & Load Testing (k6 + 300 Scenarios)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python QA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r web/requirements.txt
+          pip install -r qa/requirements-qa.txt
+
+      - name: Install k6 load testing CLI
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install -y k6
+
+      - name: Execute k6 & 300 Load Scenarios
+        run: python qa/load/run_load_suite.py
+
+      - name: Upload Load JSON & k6 logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-raw-results
+          path: |
+            qa/results/load_results.json
+            qa/evidence/logs/
+          retention-days: 30
+
+  android-appium-qa:
+    name: Android Appium E2E Automation
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK & Emulator components
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "emulator" \
+            "platforms;android-37" "platforms;android-${{ env.ANDROID_API }}" \
+            "build-tools;35.0.0" \
+            "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}"
+
+      - name: Build Debug APK
+        working-directory: mobile
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Set up Python 3.12 & Start Streamlit
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install & Start Streamlit
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r web/requirements.txt
+          pip install -r qa/requirements-qa.txt
+          mkdir -p qa/evidence/logs
+          nohup streamlit run web/app.py --server.port ${{ env.STREAMLIT_PORT }} --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false > qa/evidence/logs/streamlit_appium.log 2>&1 &
+          for i in $(seq 1 40); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:${{ env.STREAMLIT_PORT }}/_stcore/health)" = "200" ]; then break; fi
+            sleep 2
+          done
+
+      - name: Set up Node.js & Appium 2
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Appium 2 + UiAutomator2 + Chromium driver
+        run: |
+          npm install -g appium@2
+          appium driver install uiautomator2
+          appium driver install chromium || true
+          appium --address 127.0.0.1 --port 4723 --allow-insecure chromedriver_autodownload --log qa/evidence/logs/appium-server.log --allow-cors &
+          for i in $(seq 1 20); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4723/status)" = "200" ]; then break; fi
+            sleep 2
+          done
+
+      - name: Enable KVM & Boot Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          echo "no" | avdmanager create avd --name "qa_emulator" --package "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}" --device "pixel_4" --force
+          $ANDROID_SDK_ROOT/emulator/emulator -avd qa_emulator -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none &
+          adb wait-for-device
+          for i in $(seq 1 60); do
+            BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            if [ "$BOOT" = "1" ]; then break; fi
+            sleep 5
+          done
+          adb install -r mobile/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Run Appium TestNG Suite
+        working-directory: automation
+        run: |
+          mvn test -Dappium.server.url=http://127.0.0.1:4723 -Ddevice.name=emulator-5554 -Dapk.path=../mobile/app/build/outputs/apk/debug/app-debug.apk --no-transfer-progress
+
+      - name: Generate Appium 300 JSON Results
+        env:
+          INGEST_APPIUM_JSON: 'true'
+        run: python qa/appium/run_appium_runner.py
+
+      - name: Upload Appium raw results & logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-raw-results
+          path: |
+            qa/results/appium_results.json
+            automation/reports/
+            qa/evidence/logs/
+          retention-days: 30
+
+  uniqueness-and-excel-reports:
+    name: Uniqueness Validation & Excel Report Generation
+    runs-on: ubuntu-latest
+    needs: [selenium-web-qa, security-qa, performance-load-qa, android-appium-qa]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python QA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r qa/requirements-qa.txt
+
+      - name: Download raw suite results
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded/
+          merge-multiple: true
+
+      - name: Stage downloaded JSON results
+        run: |
+          mkdir -p qa/results qa/evidence qa/reports
+          find downloaded/ -type f -name "*_results.json" -exec cp {} qa/results/ \;
+          if [ -d "downloaded/evidence" ]; then cp -r downloaded/evidence/* qa/evidence/ 2>/dev/null || true; fi
+          if [ -d "downloaded/qa/evidence" ]; then cp -r downloaded/qa/evidence/* qa/evidence/ 2>/dev/null || true; fi
+          ls -la qa/results/
+
+      - name: Run Automatic Uniqueness & Quality Validation Gate
+        run: python qa/validate_uniqueness.py
+
+      - name: Generate Four Professional Excel Workbooks
+        run: python qa/generate_excel_reports.py
+
+      - name: Enforce 1200/1200 PASS Gate Across All Four Excel Reports
+        run: python qa/verify_final_gate.py
+
+      - name: Upload Selenium Automation Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Selenium Automation Test Report
+          path: qa/reports/Selenium_Automation_300_Test_Report.xlsx
+          retention-days: 30
+
+      - name: Upload Android Appium Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android Appium Test Report
+          path: qa/reports/Appium_Android_300_Test_Report.xlsx
+          retention-days: 30
+
+      - name: Upload Security Assessment Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Security Assessment Test Report
+          path: qa/reports/Security_300_Test_Report.xlsx
+          retention-days: 30
+
+      - name: Upload Performance and Load Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Performance and Load Test Report
+          path: qa/reports/Performance_Load_300_Test_Report.xlsx
+          retention-days: 30
+
+      - name: Upload QA Uniqueness Verification Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: QA Uniqueness Verification Report
+          path: qa/reports/QA_Uniqueness_Verification_Report.xlsx
+          retention-days: 30
+
+      - name: Upload QA Execution Logs and Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: QA Execution Logs and Evidence
+          path: |
+            qa/evidence/
+            qa/results/
+          retention-days: 30
+
+      - name: Upload QA Summary Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: QA Summary Reports
+          path: |
+            qa/reports/QA_Audit_Report.md
+            reports/
+          retention-days: 30

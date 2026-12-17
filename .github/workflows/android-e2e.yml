@@ -236,6 +236,7 @@ jobs:
         run: |
           mkdir -p automation/logs
           appium --address 127.0.0.1 --port 4723 \
+            --allow-insecure chromedriver_autodownload \
             --log automation/logs/appium-server.log \
             --log-level info \
             --allow-cors &
@@ -261,7 +262,7 @@ jobs:
           mkdir -p automation/reports/history
 
       # ── Run tests ─────────────────────────────────────────────────────────
-      - name: Run TestNG suites (native + WebView)
+      - name: Run TestNG suites (WebView & MainActivity lifecycle)
         working-directory: automation
         run: |
           mvn test \
@@ -275,8 +276,7 @@ jobs:
             -Dhtml.report.dir=reports/html/ \
             -Djson.report.dir=reports/json/ \
             -Dlog.dir=logs/ \
-            --no-transfer-progress \
-          || echo "Tests completed — continuing to report generation"
+            --no-transfer-progress
 
       # ── Capture logs ──────────────────────────────────────────────────────
       - name: Capture logcat and Streamlit logs
@@ -369,8 +369,8 @@ jobs:
           executed = passed + failed
           print(f'Executed: {executed} | Passed: {passed} | Failed: {failed} | Rate: {rate:.1f}%')
           if executed > 0 and rate < 95.0:
-              print(f'WARNING: Pass rate {rate:.1f}% is below the 95% threshold')
-              sys.exit(0)   # Warn but do not fail the build over test failures
+              print(f'ERROR: Pass rate {rate:.1f}% is below the 95% threshold')
+              sys.exit(1)
           "
           else
             echo "No JSON results found."

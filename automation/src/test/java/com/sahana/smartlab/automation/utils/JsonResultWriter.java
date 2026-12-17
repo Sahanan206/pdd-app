@@ -49,17 +49,32 @@ public class JsonResultWriter {
         double passRate = executed > 0 ? (double) passed / executed * 100.0 : 0.0;
 
         Map<String, Object> report = new LinkedHashMap<>();
-        report.put("reportTitle", "SmartLab Automation Execution Results");
+        report.put("reportTitle", "SmartLab – Executable Test Execution Results");
+        report.put("reportNote", "This report covers only executable tests. Blocked tests (absent features) are in Blocked_Test_Catalogue.xlsx and blocked-test-catalogue.json.");
         report.put("generatedAt", new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").format(new Date()));
         report.put("totalDurationMs", totalMs);
-        report.put("summary", Map.of(
-                "total", results.size(),
-                "passed", passed,
-                "failed", failed,
-                "skipped", skipped,
-                "blocked", blocked,
-                "passRate", String.format("%.2f%%", passRate)
-        ));
+
+        // Report 1 metrics — executable tests ONLY
+        Map<String, Object> executableSummary = new LinkedHashMap<>();
+        executableSummary.put("totalExecutable", results.size());
+        executableSummary.put("executed", executed);
+        executableSummary.put("passed", passed);
+        executableSummary.put("failed", failed);
+        executableSummary.put("skipped", skipped);
+        executableSummary.put("passPercentage", String.format("%.2f%%", passRate));
+        executableSummary.put("passPercentageNote",
+            "Pass% = passed / (passed + failed). Skipped tests are excluded from this calculation. Blocked tests are not in this file.");
+        report.put("executableTestSummary", executableSummary);
+
+        // Blocked reference — counts only, no details (details are in blocked-test-catalogue.json)
+        Map<String, Object> blockedRef = new LinkedHashMap<>();
+        blockedRef.put("totalBlockedTestCases", 210);
+        blockedRef.put("confirmedAbsentModules", 9);
+        blockedRef.put("catalogueFile", "data/blocked-test-catalogue.json");
+        blockedRef.put("excelCatalogueFile", "reports/excel/Blocked_Test_Catalogue.xlsx");
+        blockedRef.put("note", "Blocked tests are not counted in totalExecutable, executed, passed, failed, or pass%.");
+        report.put("blockedTestReference", blockedRef);
+
         report.put("testResults", results);
 
         ObjectMapper mapper = new ObjectMapper();

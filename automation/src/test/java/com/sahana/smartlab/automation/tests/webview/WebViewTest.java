@@ -1,7 +1,7 @@
 package com.sahana.smartlab.automation.tests.webview;
 
 import com.sahana.smartlab.automation.pages.WebViewPage;
-import com.sahana.smartlab.automation.tests.BaseTest;
+import com.sahana.smartlab.automation.tests.BaseWebViewTest;
 import com.sahana.smartlab.automation.utils.WaitUtils;
 import org.testng.Assert;
 import org.testng.ITestResult;
@@ -19,13 +19,12 @@ import java.util.Set;
  * group and will be skipped in CI unless the Streamlit server is started
  * before the test run.
  */
-public class WebViewTest extends BaseTest {
-
-    private WebViewPage webViewPage;
+public class WebViewTest extends BaseWebViewTest {
 
     @BeforeClass(alwaysRun = true)
     public void setupPages() {
         webViewPage = new WebViewPage(getDriver());
+        webViewPage.switchToNative();
     }
 
     private void setId(ITestResult r, String id) {

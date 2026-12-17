@@ -24,6 +24,9 @@ signing.properties
 
 # ── Python / Web ────────────────────────────────────────────────
 web/.venv/
+.qa_venv/
+__pycache__/
+*.pyc
 web/__pycache__/
 web/*.pyc
 web/*.pyo

@@ -4,6 +4,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.MediaEntityBuilder;
 import com.sahana.smartlab.automation.drivers.DriverFactory;
+import com.sahana.smartlab.automation.utils.BlockedCatalogueWriter;
 import com.sahana.smartlab.automation.utils.ExcelReportWriter;
 import com.sahana.smartlab.automation.utils.JsonResultWriter;
 import com.sahana.smartlab.automation.utils.ReportUtils;
@@ -11,6 +12,8 @@ import com.sahana.smartlab.automation.utils.ScreenshotUtils;
 import io.appium.java_client.android.AndroidDriver;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.testng.ISuite;
+import org.testng.ISuiteListener;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -21,9 +24,9 @@ import java.util.*;
  * TestNGListener — hooks into TestNG lifecycle to:
  *   - Create ExtentTest entries per test
  *   - Capture screenshots on failure
- *   - Record results to JSON and Excel
+ *   - Record results to JSON and Excel once per suite
  */
-public class TestNGListener implements ITestListener {
+public class TestNGListener implements ITestListener, ISuiteListener {
 
     private static final Logger log = LogManager.getLogger(TestNGListener.class);
 
@@ -112,12 +115,19 @@ public class TestNGListener implements ITestListener {
                 context.getFailedTests().size(),
                 context.getSkippedTests().size());
         log.info("═══════════════════════════════════════════════════════");
+    }
 
-        // Flush HTML report and write JSON + Excel after all suites finish
-        // (we write here; last suite wins if multiple suites run, which is acceptable)
+    @Override
+    public void onStart(ISuite suite) {
+        log.info("Suite started: {}", suite.getName());
+    }
+
+    @Override
+    public void onFinish(ISuite suite) {
         ReportUtils.flush();
         JsonResultWriter.writeReport();
         ExcelReportWriter.writeReport(allResults);
+        BlockedCatalogueWriter.write();
     }
 
     // ─── Private helpers ──────────────────────────────────────────────────────

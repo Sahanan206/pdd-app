@@ -1,166 +1,335 @@
 {
-  "_note": "Updated after WebView automation implementation. Modules testable via Streamlit WebView are now WEBVIEW_AUTOMATABLE. Modules requiring features not present anywhere in the app remain BLOCKED.",
+  "_title": "SmartLab Blocked Test Catalogue",
+  "_note": "These 210 test cases cover features ABSENT from the entire SmartLab codebase, including app.py and MainActivity.kt. No test in this file is executable. None counts toward the pass rate. Each entry preserves its original test ID and unblock requirement.",
   "_lastUpdated": "2026-12-15",
+  "_rule": "Do not mark any test here as PASSED or include it in executed-test counts until its unblock requirement is satisfied.",
 
-  "reclassificationSummary": {
-    "previouslyBlocked": 380,
-    "nowWebviewAutomatable": 100,
-    "remainingBlocked": 280,
-    "newTestsImplemented": [
-      "DashboardTest (20) — TC_DASH_001–020",
-      "StreamlitNavigationTest (20) — TC_SNAV_001–020",
-      "BufferPreparationTest (20) — TC_BUF_001–020",
-      "UnitConverterTest (20) — TC_UC_001–020",
-      "MediaPreparationTest (20) — TC_MED_001–020",
-      "GrowthSimulatorTest (20) — TC_GRW_001–020"
+  "summary": {
+    "totalBlockedTestCases": 210,
+    "confirmedAbsentModules": 9,
+    "modules": [
+      "Authentication (40)",
+      "Authorization (30)",
+      "Registration (20)",
+      "Profile Management (20)",
+      "Search (20)",
+      "Filters (20)",
+      "Session Management (20)",
+      "Notifications (20)",
+      "File Upload (20)"
     ]
   },
 
-  "webviewAutomatableModules": [
-    {
-      "module": "Dashboard / Overview",
-      "status": "WEBVIEW_AUTOMATABLE",
-      "implementedIn": "DashboardTest.java",
-      "testCount": 20,
-      "testIdRange": "TC_DASH_001–020",
-      "howTested": "Via WEBVIEW context — Streamlit stApp root, hero, metric-cards, module-cards"
-    },
-    {
-      "module": "Navigation",
-      "status": "WEBVIEW_AUTOMATABLE",
-      "implementedIn": "StreamlitNavigationTest.java",
-      "testCount": 20,
-      "testIdRange": "TC_SNAV_001–020",
-      "howTested": "Via WEBVIEW context — Streamlit sidebar radio group, 5 module navigation options"
-    },
-    {
-      "module": "Forms — Buffer Preparation",
-      "status": "WEBVIEW_AUTOMATABLE",
-      "implementedIn": "BufferPreparationTest.java",
-      "testCount": 20,
-      "testIdRange": "TC_BUF_001–020",
-      "howTested": "6 number inputs, calculate button, 3 result panels, dataframe, download CSV"
-    },
-    {
-      "module": "Forms — Unit Converter",
-      "status": "WEBVIEW_AUTOMATABLE",
-      "implementedIn": "UnitConverterTest.java",
-      "testCount": 20,
-      "testIdRange": "TC_UC_001–020",
-      "howTested": "2 selectboxes, number input, live result panel, caption"
-    },
-    {
-      "module": "Forms — Media Preparation",
-      "status": "WEBVIEW_AUTOMATABLE",
-      "implementedIn": "MediaPreparationTest.java",
-      "testCount": 20,
-      "testIdRange": "TC_MED_001–020",
-      "howTested": "selectbox, 2 number inputs, live result, create record button, download CSV"
-    },
-    {
-      "module": "Forms — Microbial Growth Simulator",
-      "status": "WEBVIEW_AUTOMATABLE",
-      "implementedIn": "GrowthSimulatorTest.java",
-      "testCount": 20,
-      "testIdRange": "TC_GRW_001–020",
-      "howTested": "6 number inputs, simulate button, validation error, plotly chart, dataframe, download CSV"
-    }
-  ],
+  "blockedModules": [
 
-  "remainingBlockedModules": [
     {
       "module": "Authentication",
       "status": "BLOCKED",
-      "blockedCount": 40,
-      "reason": "SmartLab has NO authentication system anywhere — not in the native app and not in the Streamlit web app. The Streamlit app has no login screen, no username/password fields, no session tokens.",
-      "unblockRequirement": "Add authentication to the Streamlit app (e.g. streamlit-authenticator library) OR implement a native Android login screen."
+      "totalTestCases": 40,
+      "blockedReason": "No authentication system exists anywhere in SmartLab. The Streamlit app (app.py) has no login screen, no username/password fields, no session tokens, and no authentication library. The Android app (MainActivity.kt) loads the Streamlit WebView directly with no gating.",
+      "unblockRequirement": "Add an authentication system to the Streamlit app (e.g. streamlit-authenticator) OR implement a native Android login Activity with username/password fields and a backend auth endpoint.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_AUTH_001", "name": "Login with valid credentials", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_002", "name": "Login with invalid password", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_003", "name": "Login with empty username", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_004", "name": "Login with empty password", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_005", "name": "Login with both fields empty", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_006", "name": "Login with SQL injection in username", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_007", "name": "Login with XSS in password field", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_008", "name": "Login button disabled when fields are empty", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_009", "name": "Password field is masked", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_010", "name": "Show/hide password toggle works", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_011", "name": "Login with locked account shows error", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_012", "name": "Session token persists after app background", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_013", "name": "Session token cleared on logout", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_014", "name": "Auto-logout after inactivity timeout", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_015", "name": "Remember me functionality saves credentials", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_AUTH_016", "name": "Forgot password link navigates to reset screen", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_017", "name": "Password reset email is sent", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_018", "name": "Login fails with expired session", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_019", "name": "Concurrent login from two devices handled", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_AUTH_020", "name": "OAuth / social login flow completes", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_AUTH_021", "name": "Biometric authentication prompt appears", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_AUTH_022", "name": "Login error message is descriptive", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_023", "name": "Login success navigates to dashboard", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_024", "name": "Logout button clears session", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_025", "name": "Login with max length username accepted", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_026", "name": "Login with special characters in username", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_027", "name": "Login with whitespace-only credentials rejected", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_028", "name": "Invalid email format shows validation error", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_029", "name": "5 failed attempts triggers lockout", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_030", "name": "Login page loads within 3 seconds", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_031", "name": "HTTPS used for all auth endpoints", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_032", "name": "Password not stored in plain text", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_033", "name": "Session invalidated server-side on logout", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_034", "name": "Login form accessible via keyboard navigation", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_035", "name": "Login with network off shows connection error", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_036", "name": "Re-login required after password change", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_037", "name": "Login page renders correctly in portrait", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_038", "name": "Login page renders correctly in landscape", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTH_039", "name": "Invalid credentials returns HTTP 401", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTH_040", "name": "Valid credentials returns HTTP 200", "status": "BLOCKED", "priority": "P1"}
+      ]
     },
+
     {
       "module": "Authorization",
       "status": "BLOCKED",
-      "blockedCount": 30,
-      "reason": "No RBAC or user roles exist anywhere in the application.",
-      "unblockRequirement": "Implement role-based access in Streamlit or native layer."
+      "totalTestCases": 30,
+      "blockedReason": "No role-based access control, user roles, or permission system exists anywhere in SmartLab.",
+      "unblockRequirement": "Implement RBAC in the Streamlit app or native Android layer with at least two distinct user roles (e.g. admin, student) and role-specific screens.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_AUTHZ_001", "name": "Admin role can access admin panel", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_002", "name": "Student role cannot access admin panel", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_003", "name": "Unauthenticated user redirected to login", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_004", "name": "Admin can view all user records", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_005", "name": "Student cannot view other users' records", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_006", "name": "Admin can delete records", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_007", "name": "Student cannot delete records", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_008", "name": "Role assigned correctly on login", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_009", "name": "Role persists after app background", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_010", "name": "Role cleared on logout", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_011", "name": "API returns 403 for unauthorised role", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_012", "name": "Role elevation attack is prevented", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_013", "name": "Direct URL access blocked for restricted role", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_014", "name": "Admin UI elements hidden from student role", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_015", "name": "Student UI shows only allowed modules", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_016", "name": "Guest user has read-only access", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_017", "name": "Permission change reflects immediately", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_018", "name": "Revoked role cannot access protected resource", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_019", "name": "CORS headers prevent cross-origin role bypass", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_020", "name": "JWT token role claim is validated server-side", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_021", "name": "Session replay with another user's token blocked", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_022", "name": "Admin can assign roles to users", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_023", "name": "Role change audit log recorded", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_AUTHZ_024", "name": "Super admin can deactivate accounts", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_025", "name": "Deactivated account cannot log in", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_026", "name": "Module access controlled by role", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_027", "name": "API key scope matches user role", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_AUTHZ_028", "name": "Resource ownership enforced (user A cannot edit user B's data)", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_029", "name": "Role revocation invalidates active session", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_AUTHZ_030", "name": "Unauthorized API call returns 403", "status": "BLOCKED", "priority": "P1"}
+      ]
     },
+
     {
       "module": "Registration",
       "status": "BLOCKED",
-      "blockedCount": 20,
-      "reason": "No user registration exists anywhere in the application.",
-      "unblockRequirement": "Add user registration to Streamlit or native app."
+      "totalTestCases": 20,
+      "blockedReason": "No user registration screen, form, or backend endpoint exists in SmartLab.",
+      "unblockRequirement": "Add a registration screen to the Streamlit app or native Android app with fields for username, email, password, and confirmation. Requires a backend user store.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_REG_001", "name": "Registration form loads correctly", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_002", "name": "Register with valid details succeeds", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_003", "name": "Register with duplicate email shows error", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_004", "name": "Password and confirmation must match", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_005", "name": "Weak password rejected with message", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_006", "name": "Invalid email format rejected", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_007", "name": "Required fields validated on submit", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_008", "name": "Registration navigates to login on success", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_009", "name": "Username with special characters handled", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_010", "name": "Min/max length enforced on username", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_011", "name": "Password min length enforced", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_012", "name": "Terms and conditions checkbox required", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_013", "name": "Verification email sent on registration", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_014", "name": "Unverified account cannot log in", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_015", "name": "Registration form renders in portrait", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_016", "name": "Registration form renders in landscape", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_017", "name": "Back navigation from registration returns to login", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_REG_018", "name": "SQL injection in registration fields is prevented", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_019", "name": "Registration API returns 201 on success", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_REG_020", "name": "Registration API returns 409 on duplicate email", "status": "BLOCKED", "priority": "P1"}
+      ]
     },
+
     {
       "module": "Profile Management",
       "status": "BLOCKED",
-      "blockedCount": 20,
-      "reason": "No user profiles exist anywhere in the application.",
-      "unblockRequirement": "Add user profile management."
+      "totalTestCases": 20,
+      "blockedReason": "No user profile screen, profile data model, or profile editing functionality exists in SmartLab.",
+      "unblockRequirement": "Implement a profile screen in Streamlit or native Android with fields for display name, email, password change, and avatar. Requires persistent user storage.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_PROF_001", "name": "Profile screen loads with user details", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_002", "name": "Display name can be updated", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_003", "name": "Email can be updated with valid format", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_004", "name": "Password change requires current password", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_005", "name": "New password and confirmation must match", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_006", "name": "Profile update saved and reflected immediately", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_007", "name": "Cancel discards unsaved changes", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_008", "name": "Empty required fields prevent save", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_009", "name": "Profile picture upload and display", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_PROF_010", "name": "Profile data persists after app restart", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_011", "name": "Duplicate email rejected on profile update", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_012", "name": "Account deletion requires confirmation", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_013", "name": "Deleted account cannot log in", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_014", "name": "Profile update API returns 200", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_015", "name": "Invalid update returns 400", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_PROF_016", "name": "Profile screen renders in portrait", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_017", "name": "Profile screen renders in landscape", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_018", "name": "Password field masked on profile screen", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_019", "name": "Back navigation from profile returns to dashboard", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_PROF_020", "name": "XSS in display name is sanitised", "status": "BLOCKED", "priority": "P1"}
+      ]
     },
-    {
-      "module": "CRUD Operations",
-      "status": "PARTIALLY_AUTOMATABLE",
-      "blockedCount": 20,
-      "automatedCount": 20,
-      "note": "The CSV download buttons are data export operations (Read). The 'Create media preparation record' button creates a record. These 20 are covered in BufferPreparationTest and MediaPreparationTest. The remaining 20 require persistent storage CRUD (Create/Update/Delete to a database), which does not exist.",
-      "unblockRequirement": "Implement persistent storage (database, file storage) in Streamlit."
-    },
+
     {
       "module": "Search",
       "status": "BLOCKED",
-      "blockedCount": 20,
-      "reason": "No search functionality exists anywhere in the application.",
-      "unblockRequirement": "Add search to Streamlit (e.g. search within calculation history)."
+      "totalTestCases": 20,
+      "blockedReason": "No search functionality exists anywhere in SmartLab. The app.py has no st.text_input used as a search field, no search results display, and no searchable data store.",
+      "unblockRequirement": "Add a search feature to Streamlit (e.g. search within saved calculation history, search chemical compounds, or search within module content). Requires a searchable data layer.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_SRCH_001", "name": "Search input field is visible", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SRCH_002", "name": "Search returns results for matching query", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SRCH_003", "name": "Search returns empty state for no results", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SRCH_004", "name": "Search is case-insensitive", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_005", "name": "Search with special characters handled", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_006", "name": "Search with empty query shows all results", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_007", "name": "Search results update on each keystroke", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_008", "name": "Search clears on clear button tap", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_009", "name": "Search result tap navigates to detail", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SRCH_010", "name": "Search preserves query on back navigation", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_011", "name": "Long search query handled without crash", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_012", "name": "Search results sorted by relevance", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_SRCH_013", "name": "Search history shown on focus", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_SRCH_014", "name": "Search history item populates search field", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_SRCH_015", "name": "Search history can be cleared", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_SRCH_016", "name": "Search with SQL injection is sanitised", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SRCH_017", "name": "Search works offline for cached data", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_SRCH_018", "name": "Search result count displayed", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_019", "name": "Search respects user role visibility", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SRCH_020", "name": "Search performance: results within 2 seconds", "status": "BLOCKED", "priority": "P2"}
+      ]
     },
+
     {
       "module": "Filters",
       "status": "BLOCKED",
-      "blockedCount": 20,
-      "reason": "No filter UI exists in the application. The selectboxes in Unit Converter and Media Preparation are category selectors, not filters.",
-      "unblockRequirement": "Add filter functionality to data display in Streamlit."
+      "totalTestCases": 20,
+      "blockedReason": "No filter functionality exists in SmartLab. The selectboxes in Unit Converter and Media Preparation select a calculation type — they are not data filters. No filterable data list exists.",
+      "unblockRequirement": "Add a filterable data view to Streamlit (e.g. filter saved calculation history by date, type, or module). Requires a data list and filter controls distinct from the existing module selectboxes.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_FILT_001", "name": "Filter panel is visible on data list screen", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FILT_002", "name": "Filter by date range returns correct results", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FILT_003", "name": "Filter by module type returns correct results", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FILT_004", "name": "Filter by status (passed/failed) works", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_005", "name": "Combined filters narrow results correctly", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_006", "name": "Clear filters restores full list", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_007", "name": "No results state shown for overly specific filter", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_008", "name": "Active filter count badge displayed", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_FILT_009", "name": "Filter state persists on back navigation", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_010", "name": "Filter state cleared on session reset", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_011", "name": "Filter options reflect available data", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_012", "name": "Date range filter rejects invalid dates", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_013", "name": "Start date cannot be after end date", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_014", "name": "Filter with large dataset remains performant", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_FILT_015", "name": "URL reflects active filter parameters", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_FILT_016", "name": "Filter accessible by keyboard", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_017", "name": "Filter results exportable as CSV", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_FILT_018", "name": "Filter respects user role data visibility", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FILT_019", "name": "Filter renders correctly in portrait", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FILT_020", "name": "Filter renders correctly in landscape", "status": "BLOCKED", "priority": "P2"}
+      ]
     },
-    {
-      "module": "Input Validation",
-      "status": "PARTIALLY_AUTOMATABLE",
-      "blockedCount": 20,
-      "automatedCount": 20,
-      "note": "20 input validation tests are now implemented: TC_BUF_010–014, TC_UC_005–011, TC_MED_011–012, TC_GRW_009–010. The remaining 20 require validation for features (auth forms, registration) that don't exist.",
-      "unblockRequirement": "Remaining tests unblock when Authentication/Registration are implemented."
-    },
+
     {
       "module": "Session Management",
       "status": "BLOCKED",
-      "blockedCount": 20,
-      "reason": "No session management exists. Streamlit uses st.session_state internally but SmartLab does not implement user sessions, tokens, or persistence.",
-      "unblockRequirement": "Implement session management in Streamlit."
+      "totalTestCases": 20,
+      "blockedReason": "No user session management is implemented in SmartLab. Streamlit uses st.session_state internally for widget state only — SmartLab does not implement user authentication tokens, login sessions, or secure storage.",
+      "unblockRequirement": "Implement authenticated user sessions in Streamlit (e.g. JWT tokens, server-side sessions with streamlit-authenticator) or in native Android (SharedPreferences with encrypted token storage). Requires the Authentication module to be implemented first.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_SESS_001", "name": "Session created on successful login", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_002", "name": "Session token stored securely", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_003", "name": "Session expires after configured timeout", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_004", "name": "Session expiry redirects to login", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_005", "name": "Session refreshed on user activity", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SESS_006", "name": "Session persists after app goes to background", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_007", "name": "Session invalidated on logout", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_008", "name": "Concurrent sessions handled per policy", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SESS_009", "name": "Session token not exposed in URL", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_010", "name": "Stolen session token rejected after logout", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_011", "name": "CSRF protection in place for state-changing requests", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_012", "name": "Session cookie is HttpOnly and Secure", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_013", "name": "Session restored correctly after cold app start", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SESS_014", "name": "Multiple login attempts do not create duplicate sessions", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SESS_015", "name": "Session invalidated server-side on forced logout", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_016", "name": "Session cleared on account deletion", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_017", "name": "Session data does not leak between users", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_018", "name": "Password change invalidates existing session", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_SESS_019", "name": "Session works across app updates", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_SESS_020", "name": "Session management compliant with OWASP guidelines", "status": "BLOCKED", "priority": "P1"}
+      ]
     },
+
     {
       "module": "Notifications",
       "status": "BLOCKED",
-      "blockedCount": 20,
-      "reason": "No notification system exists anywhere.",
-      "unblockRequirement": "Implement push/local notifications."
+      "totalTestCases": 20,
+      "blockedReason": "No notification system exists in SmartLab. The Android app does not declare a notification channel, FCM setup, or any notification-triggering code. The Streamlit app has no notification mechanism.",
+      "unblockRequirement": "Implement a notification system: either Android local notifications (NotificationManager + NotificationChannel, requires API 26+) or push notifications (Firebase Cloud Messaging). Define at least one notification trigger event.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_NOTIF_001", "name": "Notification permission requested on first launch", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_NOTIF_002", "name": "Notification appears when calculation completes", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_NOTIF_003", "name": "Notification tapped opens relevant screen", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_NOTIF_004", "name": "Notification dismissed correctly", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_005", "name": "Notification not shown when permission denied", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_006", "name": "Notification content is accurate", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_NOTIF_007", "name": "Multiple notifications grouped correctly", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_008", "name": "Silent notification updates app state", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_009", "name": "Notification channel created with correct priority", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_010", "name": "Notification not duplicated on redelivery", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_011", "name": "Notification shown when app is in background", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_NOTIF_012", "name": "Notification shown when app is closed", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_NOTIF_013", "name": "In-app notification shown when app is in foreground", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_014", "name": "User can disable notifications in settings", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_015", "name": "Notification count badge displayed on app icon", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_NOTIF_016", "name": "All notifications cleared on mark-all-read", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_017", "name": "Notification includes action buttons", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_NOTIF_018", "name": "Notification deep link navigates to correct module", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_019", "name": "FCM token refreshed on app reinstall", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_NOTIF_020", "name": "Notification content does not expose sensitive data", "status": "BLOCKED", "priority": "P1"}
+      ]
     },
+
     {
       "module": "File Upload",
       "status": "BLOCKED",
-      "blockedCount": 20,
-      "reason": "No file upload exists anywhere. Streamlit has st.file_uploader but SmartLab does not use it.",
-      "unblockRequirement": "Add st.file_uploader to a Streamlit module (e.g. upload experimental data)."
-    },
-    {
-      "module": "Offline Handling",
-      "status": "PARTIALLY_AUTOMATABLE",
-      "blockedCount": 8,
-      "automatedCount": 2,
-      "note": "TC_WV_011 and TC_WV_012 cover offline app stability. Full offline caching is not implemented."
+      "totalTestCases": 20,
+      "blockedReason": "No file upload functionality exists in SmartLab. The app.py does not use st.file_uploader. The Android app does not implement any file picker, ContentProvider access, or upload endpoint.",
+      "unblockRequirement": "Add st.file_uploader to a Streamlit module (e.g. upload experimental OD600 data as CSV, upload a custom medium definition), OR implement a native file picker in Android. Requires a backend endpoint to receive and process the uploaded file.",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "testCases": [
+        {"id": "TC_FUPLD_001", "name": "File upload button is visible", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_002", "name": "Valid CSV file uploaded successfully", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_003", "name": "Invalid file type rejected with error", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_004", "name": "File exceeding size limit rejected", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_005", "name": "Empty file rejected with validation error", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_006", "name": "Uploaded file contents are processed", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_007", "name": "Upload progress indicator displayed", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_008", "name": "Upload can be cancelled mid-progress", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_009", "name": "Duplicate file upload handled correctly", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_010", "name": "File name displayed after upload", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_011", "name": "File removed correctly on delete", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_012", "name": "Multiple files uploadable", "status": "BLOCKED", "priority": "P3"},
+        {"id": "TC_FUPLD_013", "name": "Uploaded file accessible to correct user only", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_014", "name": "Malicious file content sanitised", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_015", "name": "File upload works on slow network", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_016", "name": "File upload error shown on network failure", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_017", "name": "Uploaded data populates form fields", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_018", "name": "Upload result persisted for future sessions", "status": "BLOCKED", "priority": "P2"},
+        {"id": "TC_FUPLD_019", "name": "Upload API returns 201 on success", "status": "BLOCKED", "priority": "P1"},
+        {"id": "TC_FUPLD_020", "name": "Upload API returns 400 on invalid file", "status": "BLOCKED", "priority": "P1"}
+      ]
     }
-  ],
 
-  "totalTestCount": {
-    "nativeAndroid": 130,
-    "webviewStreamlit": 100,
-    "totalImplemented": 230,
-    "totalBlocked": 280,
-    "totalRequested": 510
-  }
+  ]
 }
