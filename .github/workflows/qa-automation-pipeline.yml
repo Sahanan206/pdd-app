@@ -168,10 +168,13 @@ jobs:
           echo "${SDK_ROOT}/emulator" >> $GITHUB_PATH
           echo "$(dirname "$SDKMGR")" >> $GITHUB_PATH
           yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+          yes | "$SDKMGR" --licenses --channel=3 >/dev/null 2>&1 || true
           "$SDKMGR" "platform-tools" "emulator" \
-            "platforms;android-37" "platforms;android-${{ env.ANDROID_API }}" \
+            "platforms;android-${{ env.ANDROID_API }}" \
             "build-tools;35.0.0" \
             "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}"
+          "$SDKMGR" --channel=3 "platforms;android-37" || "$SDKMGR" --channel=1 "platforms;android-37" || true
+          ls -la "${SDK_ROOT}/platforms" || true
 
       - name: Build Debug APK
         working-directory: mobile
@@ -259,6 +262,7 @@ jobs:
   uniqueness-and-excel-reports:
     name: Uniqueness Validation & Excel Report Generation
     runs-on: ubuntu-latest
+    if: ${{ !cancelled() }}
     needs: [selenium-web-qa, security-qa, performance-load-qa, android-appium-qa]
     steps:
       - name: Checkout repository
@@ -292,6 +296,7 @@ jobs:
         run: python qa/validate_uniqueness.py
 
       - name: Generate Four Professional Excel Workbooks
+        if: always()
         run: python qa/generate_excel_reports.py
 
       - name: Enforce 1200/1200 PASS Gate Across All Four Excel Reports

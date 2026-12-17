@@ -1,9 +1,6 @@
 name: Deploy Reports to GitHub Pages
 
 on:
-  workflow_run:
-    workflows: ["SmartLab Android E2E"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:

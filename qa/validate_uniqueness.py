@@ -51,7 +51,28 @@ def _semantic_tokens(rec: dict) -> set[str]:
 def validate_category(suite_key: str, label: str, id_prefix: str) -> Tuple[dict, List[dict]]:
     json_path = RESULTS_DIR / f"{suite_key}_results.json"
     if not json_path.exists():
-        raise FileNotFoundError(f"Missing execution results file: {json_path}")
+        summary_row = {
+            "Category": label,
+            "Total Cases": 0,
+            "Passed": 0,
+            "Failed": 0,
+            "Skipped": 0,
+            "Unique IDs": 0,
+            "Duplicate IDs": 0,
+            "Unique Titles": 0,
+            "Duplicate Titles": 0,
+            "Duplicate Scenarios": 0,
+            "Semantic Near-Dups": 0,
+            "Placeholder Count": 0,
+            "Weak Assertions": 0,
+            "Validation Status": "FAIL",
+        }
+        return summary_row, [{
+            "Category": label,
+            "Test Case ID": "MISSING",
+            "Issue Type": "Missing Result File",
+            "Detail": f"Execution results file not found: {json_path}",
+        }]
 
     payload = json.loads(json_path.read_text(encoding="utf-8"))
     records: List[dict] = payload.get("records", [])

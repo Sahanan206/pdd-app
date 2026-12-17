@@ -327,14 +327,21 @@ def _build_workbook(json_path: Path, out_xlsx: Path) -> Path:
 
 def generate_all_reports() -> List[Path]:
     generated: List[Path] = []
+    missing: List[Path] = []
     for suite_key, xlsx_name in WORKBOOK_TARGETS:
         json_path = RESULTS_DIR / f"{suite_key}_results.json"
         if not json_path.exists():
-            raise FileNotFoundError(f"Missing {json_path}; run {suite_key} suite before generating Excel.")
+            print(f"[EXCEL][WARN] Missing {json_path}; skipping {xlsx_name}.")
+            missing.append(json_path)
+            continue
         out_path = REPORTS_DIR / xlsx_name
         _build_workbook(json_path, out_path)
         print(f"[EXCEL] Generated {out_path}")
         generated.append(out_path)
+    if missing:
+        raise FileNotFoundError(
+            "Missing execution results JSON(s): " + ", ".join(str(p) for p in missing)
+        )
     return generated
 
 
