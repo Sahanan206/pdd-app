@@ -40,14 +40,21 @@ jobs:
 
       - name: Install Chrome & Edge browsers for Selenium
         run: |
-          sudo apt-get update
-          sudo apt-get install -y wget gnupg curl
-          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
-          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-          curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-edge.gpg
-          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-edge.gpg] https://packages.microsoft.com/repos/edge stable main" | sudo tee /etc/apt/sources.list.d/microsoft-edge.list
-          sudo apt-get update
-          sudo apt-get install -y google-chrome-stable microsoft-edge-stable
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            curl -fsSL https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o /tmp/chrome.deb
+            sudo apt-get update
+            sudo apt-get install -y /tmp/chrome.deb
+          fi
+          if ! command -v microsoft-edge >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y curl gnupg
+            curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-edge.gpg
+            echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-edge.gpg] https://packages.microsoft.com/repos/edge stable main" | sudo tee /etc/apt/sources.list.d/microsoft-edge.list
+            sudo apt-get update
+            sudo apt-get install -y microsoft-edge-stable
+          fi
+          google-chrome --version
+          microsoft-edge --version
 
       - name: Execute 300 Selenium tests
         run: python qa/selenium_suite/run_selenium_suite.py
@@ -113,11 +120,12 @@ jobs:
 
       - name: Install k6 load testing CLI
         run: |
-          sudo gpg -k
-          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
-          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
-          sudo apt-get update
-          sudo apt-get install -y k6
+          K6_VERSION="v0.55.0"
+          curl -fsSL "https://github.com/grafana/k6/releases/download/${K6_VERSION}/k6-${K6_VERSION}-linux-amd64.tar.gz" -o /tmp/k6.tar.gz
+          tar -xzf /tmp/k6.tar.gz -C /tmp
+          sudo mv "/tmp/k6-${K6_VERSION}-linux-amd64/k6" /usr/local/bin/k6
+          sudo chmod +x /usr/local/bin/k6
+          k6 version
 
       - name: Execute k6 & 300 Load Scenarios
         run: python qa/load/run_load_suite.py
@@ -147,13 +155,20 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK & Emulator components
+      - name: Configure Android SDK & Emulator components
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "emulator" \
+          SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> $GITHUB_ENV
+          SDKMGR="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMGR" ]; then
+            SDKMGR=$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          fi
+          echo "${SDK_ROOT}/platform-tools" >> $GITHUB_PATH
+          echo "${SDK_ROOT}/emulator" >> $GITHUB_PATH
+          echo "$(dirname "$SDKMGR")" >> $GITHUB_PATH
+          yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+          "$SDKMGR" "platform-tools" "emulator" \
             "platforms;android-37" "platforms;android-${{ env.ANDROID_API }}" \
             "build-tools;35.0.0" \
             "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}"
@@ -202,15 +217,23 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+          sudo chmod 666 /dev/kvm || true
+          ls -la /dev/kvm || true
           echo "no" | avdmanager create avd --name "qa_emulator" --package "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}" --device "pixel_4" --force
-          $ANDROID_SDK_ROOT/emulator/emulator -avd qa_emulator -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none &
+          $ANDROID_SDK_ROOT/emulator/emulator -avd qa_emulator -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > qa/evidence/logs/emulator.log 2>&1 &
           adb wait-for-device
           for i in $(seq 1 60); do
             BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
             if [ "$BOOT" = "1" ]; then break; fi
             sleep 5
           done
+          adb shell input keyevent 82 || true
           adb install -r mobile/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Verify Streamlit & Appium before TestNG
+        run: |
+          curl -sf http://127.0.0.1:${{ env.STREAMLIT_PORT }}/_stcore/health
+          curl -sf http://127.0.0.1:4723/status
 
       - name: Run Appium TestNG Suite
         working-directory: automation
