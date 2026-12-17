@@ -180,7 +180,7 @@ jobs:
         working-directory: mobile
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug -I ../qa/appium/enable-buildconfig.init.gradle --no-daemon --no-configuration-cache --stacktrace
 
       - name: Set up Python 3.12 & Start Streamlit
         uses: actions/setup-python@v5
@@ -209,7 +209,7 @@ jobs:
           npm install -g appium@2
           appium driver install uiautomator2
           appium driver install chromium || true
-          appium --address 127.0.0.1 --port 4723 --allow-insecure chromedriver_autodownload --log qa/evidence/logs/appium-server.log --allow-cors &
+          nohup appium --address 127.0.0.1 --port 4723 --allow-insecure chromedriver_autodownload --log qa/evidence/logs/appium-server.log --allow-cors > qa/evidence/logs/appium-console.log 2>&1 &
           for i in $(seq 1 20); do
             if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4723/status)" = "200" ]; then break; fi
             sleep 2
@@ -223,13 +223,17 @@ jobs:
           sudo chmod 666 /dev/kvm || true
           ls -la /dev/kvm || true
           echo "no" | avdmanager create avd --name "qa_emulator" --package "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}" --device "pixel_4" --force
-          $ANDROID_SDK_ROOT/emulator/emulator -avd qa_emulator -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > qa/evidence/logs/emulator.log 2>&1 &
+          nohup $ANDROID_SDK_ROOT/emulator/emulator -avd qa_emulator -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > qa/evidence/logs/emulator.log 2>&1 &
           adb wait-for-device
           for i in $(seq 1 60); do
             BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
             if [ "$BOOT" = "1" ]; then break; fi
             sleep 5
           done
+          test "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1"
+          adb shell settings put global window_animation_scale 0 || true
+          adb shell settings put global transition_animation_scale 0 || true
+          adb shell settings put global animator_duration_scale 0 || true
           adb shell input keyevent 82 || true
           adb install -r mobile/app/build/outputs/apk/debug/app-debug.apk
 
