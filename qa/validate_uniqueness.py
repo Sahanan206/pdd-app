@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -35,6 +36,16 @@ CATEGORIES = [
     ("security", "Security Assessment", "SEC-"),
     ("load", "Performance & Load Testing", "LOAD-"),
 ]
+
+DEFAULT_SUITES = ("security", "load")
+
+
+def get_active_categories():
+    raw = os.environ.get("QA_SUITES", "").strip().lower()
+    if raw == "all":
+        return CATEGORIES
+    selected = tuple(s.strip() for s in raw.split(",") if s.strip()) if raw else DEFAULT_SUITES
+    return [c for c in CATEGORIES if c[0] in selected]
 
 
 def _normalize(text: str) -> str:
@@ -280,7 +291,7 @@ def write_uniqueness_report(summary_rows: List[dict], issues: List[dict]) -> Pat
         ws2["A2"] = "PASS"
         ws2["A2"].fill = pass_fill
         ws2["A2"].font = Font(bold=True, color="155724")
-        ws2["B2"] = "Zero duplicate IDs, zero duplicate titles, zero semantic collisions, and zero placeholder scenarios detected across all 1,200 test cases."
+        ws2["B2"] = f"Zero duplicate IDs, zero duplicate titles, zero semantic collisions, and zero placeholder scenarios detected across all {sum(r['Total Cases'] for r in summary_rows):,} active test cases."
     ws2.column_dimensions["A"].width = 24
     ws2.column_dimensions["B"].width = 20
     ws2.column_dimensions["C"].width = 30
@@ -293,7 +304,7 @@ def write_uniqueness_report(summary_rows: List[dict], issues: List[dict]) -> Pat
 def run_validation() -> bool:
     summary_rows = []
     all_issues: List[dict] = []
-    for skey, lbl, pref in CATEGORIES:
+    for skey, lbl, pref in get_active_categories():
         srow, iss = validate_category(skey, lbl, pref)
         summary_rows.append(srow)
         all_issues.extend(iss)

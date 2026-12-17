@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections import OrderedDict
 from pathlib import Path
@@ -24,6 +25,16 @@ WORKBOOK_TARGETS = [
     ("security", "Security_300_Test_Report.xlsx"),
     ("load", "Performance_Load_300_Test_Report.xlsx"),
 ]
+
+DEFAULT_SUITES = ("security", "load")
+
+
+def get_active_targets():
+    raw = os.environ.get("QA_SUITES", "").strip().lower()
+    if raw == "all":
+        return WORKBOOK_TARGETS
+    selected = tuple(s.strip() for s in raw.split(",") if s.strip()) if raw else DEFAULT_SUITES
+    return [t for t in WORKBOOK_TARGETS if t[0] in selected]
 
 
 def _build_workbook(json_path: Path, out_xlsx: Path) -> Path:
@@ -328,7 +339,7 @@ def _build_workbook(json_path: Path, out_xlsx: Path) -> Path:
 def generate_all_reports() -> List[Path]:
     generated: List[Path] = []
     missing: List[Path] = []
-    for suite_key, xlsx_name in WORKBOOK_TARGETS:
+    for suite_key, xlsx_name in get_active_targets():
         json_path = RESULTS_DIR / f"{suite_key}_results.json"
         if not json_path.exists():
             print(f"[EXCEL][WARN] Missing {json_path}; skipping {xlsx_name}.")

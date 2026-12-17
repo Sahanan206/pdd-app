@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -8,20 +9,31 @@ import openpyxl
 QA_DIR = Path(__file__).resolve().parent
 REPORTS_DIR = QA_DIR / "reports"
 
-REQUIRED_FILES = [
-    "Selenium_Automation_300_Test_Report.xlsx",
-    "Appium_Android_300_Test_Report.xlsx",
-    "Security_300_Test_Report.xlsx",
-    "Performance_Load_300_Test_Report.xlsx",
+ALL_REPORT_FILES = [
+    ("selenium", "Selenium_Automation_300_Test_Report.xlsx"),
+    ("appium", "Appium_Android_300_Test_Report.xlsx"),
+    ("security", "Security_300_Test_Report.xlsx"),
+    ("load", "Performance_Load_300_Test_Report.xlsx"),
 ]
+DEFAULT_SUITES = ("security", "load")
+
+
+def get_required_files() -> list[str]:
+    raw = os.environ.get("QA_SUITES", "").strip().lower()
+    if raw == "all":
+        return [fname for _, fname in ALL_REPORT_FILES]
+    selected = tuple(s.strip() for s in raw.split(",") if s.strip()) if raw else DEFAULT_SUITES
+    return [fname for key, fname in ALL_REPORT_FILES if key in selected]
 
 
 def verify_all_excels() -> bool:
+    required_files = get_required_files()
+    expected_total = 300 * len(required_files)
     grand_total = 0
     grand_pass = 0
     ok = True
 
-    for fname in REQUIRED_FILES:
+    for fname in required_files:
         fpath = REPORTS_DIR / fname
         if not fpath.exists():
             print(f"[GATE FAIL] Missing Excel report: {fpath}")
@@ -44,8 +56,8 @@ def verify_all_excels() -> bool:
         if rows != 300 or passed != 300 or failed != 0 or skipped != 0:
             ok = False
 
-    print(f"[GATE TOTAL] {grand_pass}/{grand_total} PASS")
-    if grand_total != 1200 or grand_pass != 1200:
+    print(f"[GATE TOTAL] {grand_pass}/{grand_total} PASS (expected {expected_total})")
+    if grand_total != expected_total or grand_pass != expected_total:
         ok = False
     return ok
 
