@@ -34,7 +34,7 @@ jobs:
           cache: 'gradle'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Accept SDK licences
         run: yes | sdkmanager --licenses || true
@@ -133,7 +133,7 @@ jobs:
 
       # ── Android SDK ────────────────────────────────────────────────────────
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Accept SDK licences
         run: yes | sdkmanager --licenses || true
