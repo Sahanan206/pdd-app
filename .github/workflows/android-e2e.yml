@@ -9,7 +9,7 @@ permissions:
   checks: write
 
 env:
-  ANDROID_API: 33
+  ANDROID_API: 35
   ANDROID_ARCH: x86_64
   ANDROID_TARGET: google_apis
   STREAMLIT_PORT: 8501
@@ -34,7 +34,7 @@ jobs:
           cache: 'gradle'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Accept SDK licences
         run: yes | sdkmanager --licenses || true
@@ -42,7 +42,7 @@ jobs:
       - name: Install required SDK components
         run: |
           sdkmanager "platform-tools" \
-                     "platforms;android-37" \
+                     "platforms;android-${{ env.ANDROID_API }}" \
                      "build-tools;35.0.0"
 
       - name: Grant Gradle wrapper execute permission
@@ -133,7 +133,7 @@ jobs:
 
       # ── Android SDK ────────────────────────────────────────────────────────
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Accept SDK licences
         run: yes | sdkmanager --licenses || true
