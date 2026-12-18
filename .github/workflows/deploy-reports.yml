@@ -29,11 +29,17 @@ jobs:
 
       - name: Initialise gh-pages branch if it doesn't exist
         run: |
-          if [ ! -f "index.html" ]; then
-            echo "Initialising gh-pages content..."
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git show-ref --verify --quiet refs/heads/gh-pages; then
+            git checkout gh-pages
+          elif git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+            git checkout -B gh-pages origin/gh-pages
+          else
+            git checkout --orphan gh-pages
+            git rm -rf .
           fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Download test reports from triggering workflow
         uses: actions/download-artifact@v4
@@ -160,7 +166,7 @@ jobs:
           CHANGED=$(git status --porcelain | wc -l)
           if [ "$CHANGED" -gt "0" ]; then
             git commit -m "deploy: SmartLab reports build ${{ github.run_number }} [skip ci]"
-            git push origin gh-pages
+            git push origin HEAD:gh-pages
             echo "Pages deployed successfully."
           else
             echo "No changes to deploy."
