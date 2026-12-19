@@ -64,18 +64,18 @@ def validate_category(suite_key: str, label: str, id_prefix: str) -> Tuple[dict,
     if not json_path.exists():
         summary_row = {
             "Category": label,
+            "Suite Key": suite_key,
             "Total Cases": 0,
-            "Passed": 0,
-            "Failed": 0,
-            "Skipped": 0,
             "Unique IDs": 0,
-            "Duplicate IDs": 0,
             "Unique Titles": 0,
+            "Unique Scenarios": 0,
+            "Duplicate IDs": 0,
             "Duplicate Titles": 0,
             "Duplicate Scenarios": 0,
             "Semantic Near-Dups": 0,
             "Placeholder Count": 0,
-            "Weak Assertions": 0,
+            "Weak Expected Count": 0,
+            "Unverified PASS": 0,
             "Validation Status": "FAIL",
         }
         return summary_row, [{
@@ -235,7 +235,7 @@ def write_uniqueness_report(summary_rows: List[dict], issues: List[dict]) -> Pat
         r_num = 5 + r_offset
         fill = zebra if r_offset % 2 == 1 else white
         for c_idx, h in enumerate(headers, 1):
-            val = row_data[h]
+            val = row_data.get(h, "")
             cell = ws.cell(row=r_num, column=c_idx, value=val)
             cell.border = border
             cell.font = Font(name="Calibri", size=10)

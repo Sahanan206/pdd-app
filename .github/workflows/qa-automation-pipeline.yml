@@ -14,6 +14,7 @@ permissions:
 
 env:
   STREAMLIT_PORT: 8501
+  APPIUM_STREAMLIT_URL: http://127.0.0.1:8501
   QA_SUITES: appium,selenium,load
   ANDROID_API: 33
   ANDROID_ARCH: x86_64
@@ -67,7 +68,7 @@ jobs:
         working-directory: mobile
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug -PSMARTLAB_WEB_URL="$APPIUM_STREAMLIT_URL" --no-daemon --stacktrace
 
       - name: Start Streamlit server
         run: |
@@ -133,6 +134,18 @@ jobs:
           echo "Android emulator did not finish booting."
           exit 1
 
+      - name: Forward Streamlit port to Android emulator
+        run: |
+          adb reverse "tcp:${STREAMLIT_PORT}" "tcp:${STREAMLIT_PORT}"
+          health=$(adb shell toybox wget -q -O - \
+            "http://127.0.0.1:${STREAMLIT_PORT}/_stcore/health" 2>/dev/null | tr -d '\r')
+          if [ "$health" != "ok" ]; then
+            echo "Android emulator cannot reach Streamlit through ADB reverse."
+            echo "Health response: ${health:-<empty>}"
+            exit 1
+          fi
+          echo "Android emulator can reach Streamlit through ADB reverse."
+
       - name: Set up Node.js for Appium
         uses: actions/setup-node@v4
         with:
@@ -169,6 +182,10 @@ jobs:
         run: |
           rm -f qa/results/appium_results.json automation/reports/json/execution-results.json
           python qa/appium/run_appium_runner.py
+
+      - name: Capture Android logcat
+        if: always()
+        run: adb logcat -d -t 5000 > automation/logs/android-logcat.log
 
       - name: Upload Appium raw results and diagnostics
         if: always()

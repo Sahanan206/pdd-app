@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(smartLabWebView)
 
         if (savedInstanceState == null) {
-            smartLabWebView.loadUrl("http://10.0.2.2:8501")
+            smartLabWebView.loadUrl(BuildConfig.SMARTLAB_WEB_URL)
         } else {
             smartLabWebView.restoreState(savedInstanceState)
         }

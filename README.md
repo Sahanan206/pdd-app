@@ -41,6 +41,7 @@ Built with **Android (Java/Kotlin)**, package `com.sahana.smartlab`:
 - WebView state saved and restored on orientation change.
 - Back-navigation support: navigates WebView history before exiting the app.
 - Uses the `INTERNET` permission; supports cleartext traffic for local development (connects to `http://10.0.2.2:8501` — the Android emulator loopback to the host machine).
+- GitHub Actions uses `adb reverse` and builds the test APK with `SMARTLAB_WEB_URL=http://127.0.0.1:8501` so the emulator can reach the Streamlit server reliably.
 
 ---
 
@@ -140,7 +141,7 @@ The app opens at `http://localhost:8501` in your default browser.
 4. Start the SmartLab web application on your host machine (see above) so it is reachable at `http://10.0.2.2:8501` from the Android emulator.
 5. Run the app on an Android emulator or a connected physical device (Android 7.0 / API 24 or higher).
 
-> **Note:** The Android app connects to `http://10.0.2.2:8501` by default, which maps to `localhost` on the host machine when using the Android emulator. For a physical device, update the URL in `MainActivity.kt` to your machine's local IP address.
+> **Note:** The Android app connects to `http://10.0.2.2:8501` by default, which maps to `localhost` on the host machine when using the Android emulator. You can override this at build time with `-PSMARTLAB_WEB_URL=<url>`. For a physical device, use your machine's local IP address.
 
 ---
 

@@ -2,6 +2,10 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+val smartLabWebUrl = providers.gradleProperty("SMARTLAB_WEB_URL")
+    .orElse("http://10.0.2.2:8501")
+    .get()
+
 android {
     namespace = "com.sahana.smartlab"
     compileSdk {
@@ -15,6 +19,7 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        buildConfigField("String", "SMARTLAB_WEB_URL", "\"$smartLabWebUrl\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

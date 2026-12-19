@@ -455,6 +455,9 @@ def execute_appium_300() -> dict:
     live_requested = os.environ.get("RUN_LIVE_APPIUM") == "true"
     if live_requested and adb_bin and mvn_bin and appium_alive and device_connected:
         apk_path = REPO_ROOT / "mobile" / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
+        streamlit_url = os.environ.get(
+            "APPIUM_STREAMLIT_URL", "http://10.0.2.2:8501"
+        ).rstrip("/")
         res = subprocess.run(
             [
                 mvn_bin,
@@ -462,9 +465,10 @@ def execute_appium_300() -> dict:
                 "-Dappium.server.url=http://127.0.0.1:4723",
                 "-Ddevice.name=emulator-5554",
                 f"-Dapk.path={apk_path}",
+                f"-Dstreamlit.url={streamlit_url}",
                 "--no-transfer-progress",
             ],
-            cwd=str(REPO_ROOT / "automation"), timeout=900,
+            cwd=str(REPO_ROOT / "automation"), timeout=7200,
         )
         ci_appium_ran = True
         if maven_json.exists():

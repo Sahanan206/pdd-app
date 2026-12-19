@@ -30,12 +30,13 @@ import java.util.regex.Pattern;
 
 /**
  * Appium300E2ETest — 300 genuinely executable Android Appium tests (APP-001 .. APP-300)
- * targeting SmartLab (com.sahana.smartlab MainActivity + Streamlit WebView at 10.0.2.2:8501).
+ * targeting SmartLab (com.sahana.smartlab MainActivity + its configured Streamlit WebView).
  */
 public class Appium300E2ETest extends BaseWebViewTest {
 
     private static final String PKG = "com.sahana.smartlab";
-    private static final String STREAMLIT_URL = "http://10.0.2.2:8501";
+    private static final String STREAMLIT_URL =
+            System.getProperty("streamlit.url", "http://10.0.2.2:8501");
 
     private void tag(String id, String module) {
         ITestResult r = Reporter.getCurrentTestResult();
@@ -215,7 +216,7 @@ public class Appium300E2ETest extends BaseWebViewTest {
                 break;
             case "APP-011":
                 ensureWebView();
-                Assert.assertTrue(webViewPage.getCurrentUrl().contains("10.0.2.2:8501"));
+                Assert.assertTrue(webViewPage.getCurrentUrl().startsWith(STREAMLIT_URL));
                 break;
             case "APP-012":
                 Assert.assertFalse(runAdb("shell", "dumpsys", "package", PKG).contains("android.permission.CAMERA: granted=true"));

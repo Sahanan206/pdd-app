@@ -56,7 +56,6 @@ def create_driver(browser: str = "chrome", download_dir: Optional[Path] = None, 
         driver = webdriver.Chrome(options=opts)
 
     driver.set_page_load_timeout(45)
-    driver.set_window_size(width, height)
     return driver
 
 
