@@ -138,10 +138,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install Appium 2 and Android driver
+      - name: Install Appium 2 and compatible Android driver
         run: |
-          npm install --global appium@2
-          appium driver install uiautomator2
+          npm install --global appium@2.19.0
+          appium driver install uiautomator2@4.2.9
+          appium driver list --installed
 
       - name: Start Appium server
         run: |
