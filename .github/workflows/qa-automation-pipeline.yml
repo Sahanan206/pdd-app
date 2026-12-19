@@ -14,7 +14,8 @@ permissions:
 
 env:
   STREAMLIT_PORT: 8501
-  APPIUM_STREAMLIT_URL: http://127.0.0.1:8501
+  # Android emulator host alias; the host Streamlit server listens on this port.
+  APPIUM_STREAMLIT_URL: http://10.0.2.2:8501
   QA_SUITES: appium,selenium,load
   ANDROID_API: 33
   ANDROID_ARCH: x86_64
