@@ -454,8 +454,16 @@ def execute_appium_300() -> dict:
     execution_error = ""
     live_requested = os.environ.get("RUN_LIVE_APPIUM") == "true"
     if live_requested and adb_bin and mvn_bin and appium_alive and device_connected:
+        apk_path = REPO_ROOT / "mobile" / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
         res = subprocess.run(
-            [mvn_bin, "test", "--no-transfer-progress"],
+            [
+                mvn_bin,
+                "test",
+                "-Dappium.server.url=http://127.0.0.1:4723",
+                "-Ddevice.name=emulator-5554",
+                f"-Dapk.path={apk_path}",
+                "--no-transfer-progress",
+            ],
             cwd=str(REPO_ROOT / "automation"), timeout=900,
         )
         ci_appium_ran = True

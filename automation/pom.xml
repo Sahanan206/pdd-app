@@ -17,6 +17,9 @@
     <maven.compiler.source>11</maven.compiler.source>
     <maven.compiler.target>11</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <appium.server.url>http://127.0.0.1:4723</appium.server.url>
+    <device.name>emulator-5554</device.name>
+    <apk.path>../mobile/app/build/outputs/apk/debug/app-debug.apk</apk.path>
 
     <!-- Core versions -->
     <appium.version>9.3.0</appium.version>
