@@ -35,6 +35,7 @@ def create_driver(browser: str = "chrome", download_dir: Optional[Path] = None, 
     b = browser.lower()
     if b == "edge":
         opts = EdgeOptions()
+        opts.page_load_strategy = "eager"
         opts.add_argument("--headless=new")
         opts.add_argument("--no-sandbox")
         opts.add_argument("--disable-dev-shm-usage")

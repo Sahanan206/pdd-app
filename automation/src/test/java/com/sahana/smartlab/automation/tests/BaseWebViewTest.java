@@ -43,12 +43,16 @@ public abstract class BaseWebViewTest {
             log.error("CRITICAL: WEBVIEW context not available. " +
                 "Check: 1) WebView.setWebContentsDebuggingEnabled(true) in MainActivity, " +
                 "2) ChromeDriver installed on Appium server, " +
-                "3) Streamlit server running at http://10.0.2.2:8501");
-            // Don't throw here — individual tests will skip gracefully
-        } else {
-            log.info("WEBVIEW context confirmed: {}", webViewPage.getActiveWebViewContext());
-            boolean ready = webViewPage.waitForStreamlitReady();
-            log.info("Streamlit ready: {}", ready);
+                "3) Streamlit server reachable through the configured emulator URL");
+            throw new IllegalStateException("Appium could not switch to the application's WebView.");
+        }
+
+        log.info("WEBVIEW context confirmed: {}", webViewPage.getActiveWebViewContext());
+        boolean ready = webViewPage.waitForStreamlitReady();
+        log.info("Streamlit ready: {}", ready);
+        if (!ready) {
+            log.error("Streamlit did not render in WebView. Current URL: {}", driver.getCurrentUrl());
+            throw new IllegalStateException("Streamlit did not become ready in the Android WebView.");
         }
     }
 

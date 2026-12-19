@@ -451,7 +451,7 @@ def execute_appium_300() -> dict:
 
     live_map: Dict[str, dict] = {}
     ci_appium_ran = False
-    execution_error = ""
+    execution_error = os.environ.get("APPIUM_EXECUTION_ERROR", "")
     live_requested = os.environ.get("RUN_LIVE_APPIUM") == "true"
     if live_requested and adb_bin and mvn_bin and appium_alive and device_connected:
         apk_path = REPO_ROOT / "mobile" / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
