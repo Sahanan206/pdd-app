@@ -451,22 +451,49 @@ def execute_appium_300() -> dict:
 
     live_map: Dict[str, dict] = {}
     ci_appium_ran = False
-    if os.environ.get("RUN_LIVE_APPIUM") == "true" and adb_bin and mvn_bin and appium_alive and device_connected:
+    execution_error = ""
+    live_requested = os.environ.get("RUN_LIVE_APPIUM") == "true"
+    if live_requested and adb_bin and mvn_bin and appium_alive and device_connected:
         res = subprocess.run(
             [mvn_bin, "test", "--no-transfer-progress"],
-            cwd=str(REPO_ROOT / "automation"),
-            capture_output=True, text=True, timeout=900,
+            cwd=str(REPO_ROOT / "automation"), timeout=900,
         )
         ci_appium_ran = True
         if maven_json.exists():
             data = json.loads(maven_json.read_text(encoding="utf-8"))
-            for item in data.get("testResults", data.get("results", [])):
+            test_results = data.get("testResults", data.get("results", []))
+            for item in test_results:
                 live_map[item.get("testId", "")] = item
+            if not test_results:
+                execution_error = "Maven completed without recording any TestNG test results."
+        else:
+            execution_error = (
+                "Maven did not create automation/reports/json/execution-results.json."
+            )
+        if res.returncode != 0:
+            execution_error = (
+                f"Maven Appium suite exited with code {res.returncode}."
+                + (f" {execution_error}" if execution_error else "")
+            )
+    elif live_requested:
+        missing = [
+            name for name, available in (
+                ("adb", bool(adb_bin)),
+                ("Maven", bool(mvn_bin)),
+                ("Appium server", appium_alive),
+                ("Android device", device_connected),
+            )
+            if not available
+        ]
+        execution_error = "Live Appium prerequisites unavailable: " + ", ".join(missing)
     elif maven_json.exists() and os.environ.get("INGEST_APPIUM_JSON") == "true":
         data = json.loads(maven_json.read_text(encoding="utf-8"))
         for item in data.get("testResults", data.get("results", [])):
             live_map[item.get("testId", "")] = item
         ci_appium_ran = bool(live_map)
+
+    expected_ids = {case["test_id"] for case in catalog}
+    missing_ids = expected_ids - live_map.keys() if ci_appium_ran else set()
 
     records: List[dict] = []
     t0 = time.perf_counter()
@@ -488,10 +515,10 @@ def execute_appium_300() -> dict:
         else:
             st = "SKIPPED"
             dur = 0.0
-            act = (
-                "SKIPPED (not faked): Android SDK/ADB, Android Emulator, Java/Maven, and Appium 2 server "
-                "are not installed in this local Windows environment. Executed on Android KVM emulator in GitHub Actions CI."
+            reason = execution_error or (
+                "Live Android execution was not requested or its prerequisites are unavailable."
             )
+            act = f"SKIPPED: {reason}"
             ev = f"adb={bool(adb_bin)}, device={device_connected}, appium={appium_alive}, mvn={bool(mvn_bin)}"
 
         records.append(make_record(
@@ -528,10 +555,28 @@ def execute_appium_300() -> dict:
     failed = sum(1 for r in records if r["Execution Status"] == "FAIL")
     skipped = sum(1 for r in records if r["Execution Status"] == "SKIPPED")
     print(f"[APPIUM] Total={len(records)} | PASS={passed} | FAIL={failed} | SKIPPED={skipped} | Duration={total_s:.2f}s | Output={out_json}")
-    return {"total": len(records), "passed": passed, "failed": failed, "skipped": skipped, "path": str(out_json)}
+    if ci_appium_ran and missing_ids:
+        execution_error = (
+            f"Maven results are missing {len(missing_ids)} of {len(expected_ids)} expected Appium test IDs."
+        )
+    if execution_error:
+        print(f"[APPIUM][ERROR] {execution_error}", file=sys.stderr)
+    return {
+        "total": len(records),
+        "passed": passed,
+        "failed": failed,
+        "skipped": skipped,
+        "missing_test_ids": len(missing_ids),
+        "execution_error": execution_error,
+        "path": str(out_json),
+    }
 
 
 if __name__ == "__main__":
     summary = execute_appium_300()
-    if summary["failed"] > 0 and "--ignore-failures" not in sys.argv:
+    if (
+        summary["failed"] > 0
+        or summary["execution_error"]
+        or summary["missing_test_ids"] > 0
+    ) and "--ignore-failures" not in sys.argv:
         sys.exit(1)
