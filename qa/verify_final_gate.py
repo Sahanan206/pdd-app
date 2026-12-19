@@ -15,7 +15,7 @@ ALL_REPORT_FILES = [
     ("security", "Security_300_Test_Report.xlsx"),
     ("load", "Performance_Load_300_Test_Report.xlsx"),
 ]
-DEFAULT_SUITES = ("security", "load")
+DEFAULT_SUITES = ("appium", "selenium", "load")
 
 
 def get_required_files() -> list[str]:

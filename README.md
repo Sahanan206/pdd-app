@@ -144,6 +144,14 @@ The app opens at `http://localhost:8501` in your default browser.
 
 ---
 
+## QA Automation in GitHub Actions
+
+The **QA Automation Pipeline** runs only the Appium Android, Selenium web, and performance/load suites on pushes to `main` or `develop`, pull requests to `main`, and manual workflow dispatches. Each suite has its own job and produces a 300-case Excel workbook with an executive summary and detailed test-case sheet.
+
+To download the workbooks, open the completed workflow run in **Actions** and download the **Appium Android Test Report**, **Selenium Automation Test Report**, or **Performance Load Test Report** artifact. The pipeline also checks that all three reports contain 300 passing cases.
+
+---
+
 ## Disclaimer
 
 SmartLab tools are for **educational use only**. All calculations are estimates. Verify results against manufacturer instructions, approved laboratory SOPs, and experimental measurements before preparing any materials or drawing biological conclusions.

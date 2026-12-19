@@ -37,7 +37,7 @@ CATEGORIES = [
     ("load", "Performance & Load Testing", "LOAD-"),
 ]
 
-DEFAULT_SUITES = ("security", "load")
+DEFAULT_SUITES = ("appium", "selenium", "load")
 
 
 def get_active_categories():
@@ -213,7 +213,11 @@ def write_uniqueness_report(summary_rows: List[dict], issues: List[dict]) -> Pat
     ws.row_dimensions[1].height = 34
 
     ws.merge_cells("A2:N2")
-    ws["A2"] = f"Generated On: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}  |  Target: 300 Unique Cases per Suite (1,200 Total)"
+    target_total = sum(row.get("Total Cases", 0) for row in summary_rows)
+    ws["A2"] = (
+        f"Generated On: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}  |  "
+        f"Target: 300 Unique Cases per Suite ({target_total:,} Total)"
+    )
     ws["A2"].font = Font(name="Calibri", size=10, italic=True, color="555555")
     ws["A2"].alignment = Alignment(horizontal="left", vertical="center")
     ws.row_dimensions[2].height = 20

@@ -14,13 +14,178 @@ permissions:
 
 env:
   STREAMLIT_PORT: 8501
-  QA_SUITES: security,load
+  QA_SUITES: appium,selenium,load
+  ANDROID_API: 33
+  ANDROID_ARCH: x86_64
+  ANDROID_TARGET: google_apis
 
 jobs:
-  security-qa:
-    name: Security Assessment (300 Tests)
+  appium-qa:
+    name: Appium Android Tests (300 Cases)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
+    env:
+      RUN_LIVE_APPIUM: "true"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+          cache-dependency-path: automation/pom.xml
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python QA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r web/requirements.txt
+          pip install -r qa/requirements-qa.txt
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Accept Android SDK licences
+        run: yes | sdkmanager --licenses || true
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platform-tools" \
+                     "emulator" \
+                     "platforms;android-35" \
+                     "build-tools;35.0.0" \
+                     "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}"
+
+      - name: Build debug APK
+        working-directory: mobile
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Start Streamlit server
+        run: |
+          mkdir -p automation/logs
+          nohup streamlit run web/app.py \
+            --server.port "$STREAMLIT_PORT" \
+            --server.address 0.0.0.0 \
+            --server.headless true \
+            --browser.gatherUsageStats false \
+            > automation/logs/streamlit.log 2>&1 &
+
+      - name: Wait for Streamlit
+        run: |
+          for attempt in $(seq 1 40); do
+            status=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:${STREAMLIT_PORT}/_stcore/health" || true)
+            if [ "$status" = "200" ]; then
+              echo "Streamlit is ready."
+              exit 0
+            fi
+            sleep 3
+          done
+          cat automation/logs/streamlit.log
+          echo "Streamlit did not become healthy."
+          exit 1
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Create Android emulator
+        run: |
+          echo "no" | avdmanager create avd \
+            --name smartlab_emulator \
+            --package "system-images;android-${ANDROID_API};${ANDROID_TARGET};${ANDROID_ARCH}" \
+            --device pixel_4 \
+            --force
+
+      - name: Start Android emulator
+        run: |
+          "$ANDROID_SDK_ROOT/emulator/emulator" \
+            -avd smartlab_emulator \
+            -no-window -no-audio -no-snapshot \
+            -gpu swiftshader_indirect \
+            -camera-back none -camera-front none &
+
+      - name: Wait for Android emulator
+        run: |
+          adb wait-for-device
+          for attempt in $(seq 1 60); do
+            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            if [ "$boot" = "1" ]; then
+              adb shell settings put global window_animation_scale 0
+              adb shell settings put global transition_animation_scale 0
+              adb shell settings put global animator_duration_scale 0
+              echo "Android emulator is ready."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Android emulator did not finish booting."
+          exit 1
+
+      - name: Set up Node.js for Appium
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Appium 2 and Android driver
+        run: |
+          npm install --global appium@2
+          appium driver install uiautomator2
+
+      - name: Start Appium server
+        run: |
+          appium --address 127.0.0.1 --port 4723 \
+            --allow-insecure chromedriver_autodownload \
+            --log automation/logs/appium-server.log \
+            --log-level info &
+
+      - name: Wait for Appium
+        run: |
+          for attempt in $(seq 1 20); do
+            status=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4723/status || true)
+            if [ "$status" = "200" ]; then
+              echo "Appium is ready."
+              exit 0
+            fi
+            sleep 3
+          done
+          cat automation/logs/appium-server.log
+          echo "Appium did not become healthy."
+          exit 1
+
+      - name: Run Appium test suite and write Excel source results
+        run: |
+          rm -f qa/results/appium_results.json automation/reports/json/execution-results.json
+          python qa/appium/run_appium_runner.py
+
+      - name: Upload Appium raw results and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-raw-results
+          path: |
+            qa/results/appium_results.json
+            automation/reports/json/execution-results.json
+            automation/logs/
+            automation/screenshots/
+          if-no-files-found: warn
+          retention-days: 30
+
+  selenium-qa:
+    name: Selenium Web Tests (300 Cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,19 +201,24 @@ jobs:
           pip install -r web/requirements.txt
           pip install -r qa/requirements-qa.txt
 
-      - name: Execute 300 non-destructive Security checks
-        run: python qa/security/run_security_suite.py
+      - name: Run Selenium test suite
+        run: |
+          rm -f qa/results/selenium_results.json
+          python qa/selenium_suite/run_selenium_suite.py
 
-      - name: Upload Security JSON results
+      - name: Upload Selenium raw results and evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: security-raw-results
-          path: qa/results/security_results.json
+          name: selenium-raw-results
+          path: |
+            qa/results/selenium_results.json
+            qa/evidence/
+          if-no-files-found: warn
           retention-days: 30
 
   performance-load-qa:
-    name: Performance & Load Testing (k6 + 300 Scenarios)
+    name: Load Tests (k6 + 300 Scenarios)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -75,24 +245,27 @@ jobs:
           sudo chmod +x /usr/local/bin/k6
           k6 version
 
-      - name: Execute k6 & 300 Load Scenarios
-        run: python qa/load/run_load_suite.py
+      - name: Run load test suite
+        run: |
+          rm -f qa/results/load_results.json
+          python qa/load/run_load_suite.py
 
-      - name: Upload Load JSON & k6 logs
+      - name: Upload load raw results and evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: load-raw-results
           path: |
             qa/results/load_results.json
-            qa/evidence/logs/
+            qa/evidence/
+          if-no-files-found: warn
           retention-days: 30
 
-  uniqueness-and-excel-reports:
-    name: Uniqueness Validation & Excel Report Generation
+  excel-reports:
+    name: Generate and Verify Excel Reports
     runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
-    needs: [security-qa, performance-load-qa]
+    needs: [appium-qa, selenium-qa, performance-load-qa]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -102,76 +275,70 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Python QA dependencies
+      - name: Install report dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r qa/requirements-qa.txt
 
+      - name: Remove checked-in results and reports
+        run: |
+          rm -f qa/results/appium_results.json \
+                qa/results/selenium_results.json \
+                qa/results/load_results.json \
+                qa/reports/Appium_Android_300_Test_Report.xlsx \
+                qa/reports/Selenium_Automation_300_Test_Report.xlsx \
+                qa/reports/Performance_Load_300_Test_Report.xlsx \
+                qa/reports/QA_Uniqueness_Verification_Report.xlsx
+
       - name: Download raw suite results
         uses: actions/download-artifact@v4
         with:
+          pattern: '*-raw-results'
           path: downloaded/
           merge-multiple: true
 
-      - name: Stage downloaded JSON results
+      - name: Stage suite results and evidence
         run: |
-          mkdir -p qa/results qa/evidence qa/reports
-          find downloaded/ -type f -name "*_results.json" -exec cp {} qa/results/ \;
-          if [ -d "downloaded/evidence" ]; then cp -r downloaded/evidence/* qa/evidence/ 2>/dev/null || true; fi
-          if [ -d "downloaded/qa/evidence" ]; then cp -r downloaded/qa/evidence/* qa/evidence/ 2>/dev/null || true; fi
-          if [ -d "downloaded/logs" ]; then mkdir -p qa/evidence/logs && cp -r downloaded/logs/* qa/evidence/logs/ 2>/dev/null || true; fi
+          mkdir -p qa/results qa/evidence
+          find downloaded/ -type f -name '*_results.json' -exec cp {} qa/results/ \;
+          if [ -d downloaded/evidence ]; then
+            cp -r downloaded/evidence/. qa/evidence/
+          fi
           ls -la qa/results/
 
-      - name: Run Automatic Uniqueness & Quality Validation Gate
+      - name: Validate Appium, Selenium, and load test case uniqueness
         run: python qa/validate_uniqueness.py
 
-      - name: Generate Professional Excel Workbooks
+      - name: Generate Excel workbooks
         if: always()
         run: python qa/generate_excel_reports.py
 
-      - name: Enforce 600/600 PASS Gate Across Security & Load Excel Reports
+      - name: Verify all three Excel reports
         run: python qa/verify_final_gate.py
 
-      - name: Upload Security Assessment Test Report
+      - name: Upload Appium Excel report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Security Assessment Test Report
-          path: qa/reports/Security_300_Test_Report.xlsx
+          name: Appium Android Test Report
+          path: qa/reports/Appium_Android_300_Test_Report.xlsx
+          if-no-files-found: warn
           retention-days: 30
 
-      - name: Upload Performance and Load Test Report
+      - name: Upload Selenium Excel report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Performance and Load Test Report
+          name: Selenium Automation Test Report
+          path: qa/reports/Selenium_Automation_300_Test_Report.xlsx
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload load test Excel report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Performance Load Test Report
           path: qa/reports/Performance_Load_300_Test_Report.xlsx
-          retention-days: 30
-
-      - name: Upload QA Uniqueness Verification Report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: QA Uniqueness Verification Report
-          path: qa/reports/QA_Uniqueness_Verification_Report.xlsx
-          retention-days: 30
-
-      - name: Upload QA Execution Logs and Evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: QA Execution Logs and Evidence
-          path: |
-            qa/evidence/
-            qa/results/
-          retention-days: 30
-
-      - name: Upload QA Summary Reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: QA Summary Reports
-          path: |
-            qa/reports/QA_Audit_Report.md
-            reports/
+          if-no-files-found: warn
           retention-days: 30

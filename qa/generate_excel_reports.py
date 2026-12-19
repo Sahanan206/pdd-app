@@ -26,7 +26,7 @@ WORKBOOK_TARGETS = [
     ("load", "Performance_Load_300_Test_Report.xlsx"),
 ]
 
-DEFAULT_SUITES = ("security", "load")
+DEFAULT_SUITES = ("appium", "selenium", "load")
 
 
 def get_active_targets():
