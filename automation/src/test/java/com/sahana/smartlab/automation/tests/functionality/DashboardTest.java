@@ -2,6 +2,7 @@ package com.sahana.smartlab.automation.tests.functionality;
 
 import com.sahana.smartlab.automation.pages.DashboardPage;
 import com.sahana.smartlab.automation.pages.NavigationPage;
+import com.sahana.smartlab.automation.pages.WebViewPage;
 import com.sahana.smartlab.automation.tests.BaseWebViewTest;
 import org.testng.Assert;
 import org.testng.ITestResult;
