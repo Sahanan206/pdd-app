@@ -290,10 +290,17 @@ class SmartLabPage:
         raise AssertionError(f"CSV file '{expected_filename}' was not downloaded to {download_dir}")
 
     def get_result_panels(self) -> List[dict]:
-        panels = self.driver.find_elements(By.CSS_SELECTOR, ".result-panel")
-        out = []
-        for p in panels:
-            lbl = p.find_element(By.CSS_SELECTOR, ".result-label").text.strip()
-            val = p.find_element(By.CSS_SELECTOR, ".result-value").text.strip()
-            out.append({"label": lbl, "value": val, "full_text": p.text.strip()})
-        return out
+        for attempt in range(4):
+            try:
+                panels = self.driver.find_elements(By.CSS_SELECTOR, ".result-panel")
+                out = []
+                for p in panels:
+                    lbl = p.find_element(By.CSS_SELECTOR, ".result-label").text.strip()
+                    val = p.find_element(By.CSS_SELECTOR, ".result-value").text.strip()
+                    out.append({"label": lbl, "value": val, "full_text": p.text.strip()})
+                return out
+            except StaleElementReferenceException:
+                if attempt == 3:
+                    raise
+                time.sleep(0.3)
+        return []

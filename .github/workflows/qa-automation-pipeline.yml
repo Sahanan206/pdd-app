@@ -234,11 +234,26 @@ jobs:
               issues = [r for r in data.get("records", []) if r.get("Execution Status") != "PASS"]
               if issues:
                   lines += ["", f"#### Non-Passing Cases ({len(issues)})", "", "| ID | Status | Title | Actual Result |", "|---|---|---|---|"]
-                  for r in issues[:50]:
-                      act = str(r.get("Actual Result", "")).replace("|", "\\|").replace("\n", " ")[:240]
+                  for r in issues[:25]:
+                      act = str(r.get("Actual Result", "")).replace("|", "\\|").replace("\n", " ")[:200]
                       lines.append(f"| {r.get('Test Case ID', '')} | {r.get('Execution Status', '')} | {r.get('Test Title', '')} | {act} |")
           else:
               lines.append("No `qa/results/appium_results.json` was generated.")
+
+          # Surface Surefire / TestNG error summary if present
+          sf_dir = Path("automation/target/surefire-reports")
+          if sf_dir.exists():
+              txt_reports = sorted(sf_dir.glob("*.txt"))
+              if txt_reports:
+                  snippet = txt_reports[0].read_text(encoding="utf-8", errors="replace")[:2500]
+                  lines += ["", "#### Surefire Output", "", "```text", snippet, "```"]
+
+          # Surface tail of Appium server log if present
+          log_path = Path("automation/logs/appium-server.log")
+          if log_path.exists():
+              tail = "\n".join(log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-40:])
+              lines += ["", "#### Appium Server Log (tail)", "", "```text", tail, "```"]
+
           summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
 

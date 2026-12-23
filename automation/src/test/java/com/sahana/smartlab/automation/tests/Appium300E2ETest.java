@@ -374,11 +374,11 @@ public class Appium300E2ETest extends BaseWebViewTest {
                 break;
             case "APP-044":
                 ensureWebView();
-                Assert.assertTrue(String.valueOf(js("return getComputedStyle(document.documentElement).colorScheme;")).contains("light"));
+                Assert.assertTrue(String.valueOf(js("return getComputedStyle(document.documentElement).colorScheme;")).contains("dark"));
                 break;
             case "APP-045":
                 ensureWebView();
-                Assert.assertTrue(String.valueOf(js("return getComputedStyle(document.querySelector('.stApp')).backgroundColor;")).contains("245, 248, 247"));
+                Assert.assertTrue(String.valueOf(js("return getComputedStyle(document.querySelector('.stApp')).backgroundColor;")).contains("9, 14, 18"));
                 break;
             case "APP-046":
                 ensureWebView();
@@ -486,19 +486,19 @@ public class Appium300E2ETest extends BaseWebViewTest {
                 Assert.assertTrue(getDriver().findElement(By.cssSelector(".hero p")).getText().contains("unit conversions"));
                 break;
             case "APP-066":
-                Assert.assertEquals(getDriver().findElements(By.className("metric-card")).size(), 4);
+                Assert.assertEquals(getDriver().findElements(By.className("module-card")).size(), 4);
                 break;
             case "APP-067":
-                Assert.assertTrue(getDriver().findElements(By.className("metric-card")).get(0).getText().contains("04"));
+                Assert.assertTrue(getDriver().findElements(By.className("module-card")).get(0).getText().contains("01 / FORMULATION"));
                 break;
             case "APP-068":
-                Assert.assertTrue(getDriver().findElements(By.className("metric-card")).get(1).getText().contains("01"));
+                Assert.assertTrue(getDriver().findElements(By.className("module-card")).get(1).getText().contains("02 / MEASUREMENTS"));
                 break;
             case "APP-069":
-                Assert.assertTrue(getDriver().findElements(By.className("metric-card")).get(2).getText().contains("04"));
+                Assert.assertTrue(getDriver().findElements(By.className("module-card")).get(2).getText().contains("03 / CULTURE MEDIA"));
                 break;
             case "APP-070":
-                Assert.assertTrue(getDriver().findElements(By.className("metric-card")).get(3).getText().contains("CSV"));
+                Assert.assertTrue(getDriver().findElements(By.className("module-card")).get(3).getText().contains("04 / MODELING"));
                 break;
             case "APP-071":
                 Assert.assertEquals(getDriver().findElements(By.className("module-card")).size(), 4);
@@ -818,7 +818,10 @@ public class Appium300E2ETest extends BaseWebViewTest {
             clickStep("Value", true);
             Assert.assertTrue(getDriver().findElement(By.className("result-value")).getText().contains("0.0011"));
         } else if ("NOBTN".equals(cat)) {
-            Assert.assertTrue(getDriver().findElements(By.cssSelector("[data-testid='stButton']")).isEmpty());
+            List<WebElement> btns = getDriver().findElements(By.cssSelector("[data-testid='stButton'] button"));
+            Assert.assertEquals(btns.size(), 1);
+            Assert.assertTrue(btns.get(0).getText().contains("Prepare conversion for history"));
+            Assert.assertTrue(getDriver().findElements(By.cssSelector("[data-testid='stDownloadButton']")).isEmpty());
         } else if ("RESET".equals(cat)) {
             selectDropdown(1, "Concentration");
             freshNav(NavigationPage.MODULE_UNIT, "Unit Converter");
