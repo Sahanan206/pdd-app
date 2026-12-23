@@ -190,12 +190,20 @@ public class WebViewPage extends BasePage {
         log.info("Navigating to module: {}", moduleName);
         ensureSidebarOpen();
         By labelLocator = By.xpath(
-            "//div[@data-testid='stSidebar']//label[normalize-space()='" + moduleName + "']"
+            "//*[@data-testid='stSidebar']//label[normalize-space()='" + moduleName + "']"
         );
         try {
             WebElement label = new WebDriverWait(driver, Duration.ofSeconds(
                     ConfigManager.getInstance().getExplicitWait()))
-                    .until(ExpectedConditions.presenceOfElementLocated(labelLocator));
+                    .until(d -> {
+                        List<WebElement> els = d.findElements(labelLocator);
+                        if (!els.isEmpty()) {
+                            return els.get(0);
+                        }
+                        // Fallback: ensure sidebar is expanded on narrow mobile viewports
+                        ensureSidebarOpen();
+                        return null;
+                    });
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].click();", label);
             waitForStreamlitRerun();
             log.info("Navigated to: {}", moduleName);
