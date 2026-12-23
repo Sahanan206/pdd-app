@@ -1,4 +1,11 @@
-streamlit
+streamlit>=1.36
 numpy
 pandas
 plotly
+fastapi<0.100; python_version < "3.8"
+fastapi; python_version >= "3.8"
+uvicorn[standard]<0.23; python_version < "3.8"
+uvicorn[standard]; python_version >= "3.8"
+requests
+python-dotenv
+supabase>=2.10,<3

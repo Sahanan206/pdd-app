@@ -14,12 +14,15 @@ permissions:
 
 env:
   STREAMLIT_PORT: 8501
+  SMARTLAB_API_URL: http://127.0.0.1:8000
   # Android emulator host alias; the host Streamlit server listens on this port.
   APPIUM_STREAMLIT_URL: http://10.0.2.2:8501
   QA_SUITES: appium,selenium,load
   ANDROID_API: 33
   ANDROID_ARCH: x86_64
   ANDROID_TARGET: google_apis
+  # Keep CI browser and emulator tests independent from live user credentials.
+  SMARTLAB_AUTH_DISABLED: "true"
 
 jobs:
   appium-qa:
@@ -53,6 +56,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r web/requirements.txt
           pip install -r qa/requirements-qa.txt
+
+      - name: Start SmartLab API
+        run: |
+          mkdir -p automation/logs
+          nohup uvicorn backend.main:app --host 0.0.0.0 --port 8000 > automation/logs/smartlab-api.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat automation/logs/smartlab-api.log
+          exit 1
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
@@ -210,6 +224,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Upload tested Android debug APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartLab Android debug APK
+          path: mobile/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+          retention-days: 30
+
   selenium-qa:
     name: Selenium Web Tests (300 Cases)
     runs-on: ubuntu-latest
@@ -228,6 +251,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r web/requirements.txt
           pip install -r qa/requirements-qa.txt
+
+      - name: Start SmartLab API
+        run: |
+          mkdir -p automation/logs
+          nohup uvicorn backend.main:app --host 0.0.0.0 --port 8000 > automation/logs/smartlab-api.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat automation/logs/smartlab-api.log
+          exit 1
 
       - name: Run Selenium test suite
         run: |

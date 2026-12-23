@@ -97,7 +97,7 @@ pdd-app/
 
 | Tool | Purpose |
 |---|---|
-| Python 3.9+ | Run the web application |
+| Python 3.11+ | Run the web app, Supabase client, and calculation API |
 | Android Studio (Hedgehog or later) | Open and run the Android project |
 | Git | Clone this repository |
 
@@ -112,24 +112,64 @@ cd pdd-app
 
 ## Running the Web Application
 
-```bash
-cd web
+From the repository root, create a virtual environment and install the shared
+web/API/Supabase dependencies:
 
-# Create and activate a virtual environment (recommended)
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Start the app
-streamlit run app.py
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r web/requirements.txt
 ```
 
-The app opens at `http://localhost:8501` in your default browser.
+The local `web/.streamlit/secrets.toml` contains the Supabase project URL and
+publishable anon key. Keep that file ignored by Git. To configure another machine,
+copy `web/.streamlit/secrets.toml.example` and enter the project URL and anon key.
+
+Run the API and web app together from PowerShell after setup:
+
+```powershell
+./run_smartlab.ps1
+```
+
+This starts the API on port `8001` and Streamlit on port `8502`. Open
+`http://localhost:8502`. Stop both with:
+
+```powershell
+./stop_smartlab.ps1
+```
+
+The API health check is `http://127.0.0.1:8001/health`.
+
+## Shared Calculation API
+
+The web app and Android WebView can share the SmartLab JSON API. It provides
+buffer calculations, unit conversions, media mass calculations, and logistic
+growth simulations. API documentation is available at `/docs` while the service
+is running.
+
+For local development, `run_smartlab.ps1` starts the API on port `8001`. GitHub Actions
+uses port `8000`. API routes are under `/api/v1`; for example,
+`POST /api/v1/calculations/media` accepts `{"concentration_g_l": 25, "volume_l": 0.5}`.
+Streamlit calls this API server-side, so the Android WebView does not need direct API
+access or browser CORS configuration.
+
+### Supabase sign-in and calculation history
+
+The redesign uses Supabase Auth for sign-in, account creation, and password recovery.
+Calculation requests go to FastAPI. History reads and writes use the signed-in user's
+Supabase session and the owner-scoped Row Level Security policies in
+`backend/supabase_schema.sql`. Run that SQL in the Supabase SQL Editor to create or
+refresh the table policies. The web app never needs the service-role key. After a
+calculation, choose **Save latest result to history**; history is scoped to the signed-in
+Supabase account. The Android app is a WebView wrapper, so it uses the same web, API,
+and authenticated Supabase flow.
+
+To rebuild the debug APK for the local Streamlit port, run from `mobile/`:
+
+```powershell
+./gradlew.bat assembleDebug -PSMARTLAB_WEB_URL=http://10.0.2.2:8502
+```
 
 ---
 

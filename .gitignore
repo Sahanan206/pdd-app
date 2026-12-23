@@ -24,6 +24,7 @@ signing.properties
 
 # ── Python / Web ────────────────────────────────────────────────
 web/.venv/
+.venv/
 .qa_venv/
 __pycache__/
 *.pyc
@@ -38,6 +39,7 @@ web/.cache/
 automation/screenshots/*.png
 automation/logs/*.log
 automation/logs/*.log.gz
+automation/logs/*.pid
 automation/reports/html/
 automation/reports/excel/
 automation/reports/json/
@@ -55,6 +57,7 @@ automation/target/
 *.env
 secrets.json
 config.secret.*
+web/.streamlit/secrets.toml
 
 # ── Node (Appium local install) ──────────────────────────────────
 node_modules/
