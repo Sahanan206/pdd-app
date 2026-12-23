@@ -310,12 +310,19 @@ jobs:
           res_path = Path("qa/results/selenium_results.json")
           lines = ["### Selenium Web Tests (300 Cases)", ""]
           if res_path.exists():
-              s = json.loads(res_path.read_text(encoding="utf-8")).get("summary", {})
+              data = json.loads(res_path.read_text(encoding="utf-8"))
+              s = data.get("summary", {})
               lines += [
                   "| Total | Executed | Passed | Failed | Skipped | Pass Rate | Duration (s) |",
                   "|---:|---:|---:|---:|---:|---:|---:|",
                   f"| {s.get('total', 0)} | {s.get('executed', 0)} | {s.get('passed', 0)} | {s.get('failed', 0)} | {s.get('skipped', 0)} | {s.get('pass_rate', 0.0):.2f}% | {s.get('total_duration_s', 0.0):.2f} |",
               ]
+              failures = [r for r in data.get("records", []) if r.get("Execution Status") == "FAIL"]
+              if failures:
+                  lines += ["", f"#### Failed Cases ({len(failures)})", "", "| ID | Title | Actual Result |", "|---|---|---|"]
+                  for f in failures[:50]:
+                      act = str(f.get("Actual Result", "")).replace("|", "\\|").replace("\n", " ")[:240]
+                      lines.append(f"| {f.get('Test Case ID', '')} | {f.get('Test Title', '')} | {act} |")
           else:
               lines.append("No `qa/results/selenium_results.json` was generated.")
           summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

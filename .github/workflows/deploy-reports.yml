@@ -34,13 +34,16 @@ jobs:
 
       - name: Initialise gh-pages branch if it doesn't exist
         run: |
-          if git show-ref --verify --quiet refs/heads/gh-pages; then
-            git checkout gh-pages
-          elif git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+          if [ ! -d .git ]; then
+            git init
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
             git checkout -B gh-pages origin/gh-pages
           else
             git checkout --orphan gh-pages
-            git rm -rf .
+            git rm -rf . 2>/dev/null || true
           fi
 
           git config user.name "github-actions[bot]"
