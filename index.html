@@ -1,77 +1,548 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartLab Automation Reports</title>
-<style>
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-         background: #f5f8f7; color: #183247; margin: 0; padding: 32px; }
-  .header { background: #277C68; color: white; padding: 24px 32px;
-            border-radius: 12px; margin-bottom: 24px; }
-  .header h1 { margin: 0; font-size: 1.8rem; }
-  .header p  { margin: 8px 0 0; opacity: .85; }
-  .card { background: white; border: 1px solid #dde7e3; border-radius: 10px;
-          padding: 20px 24px; margin-bottom: 16px; }
-  .card h2 { margin: 0 0 12px; color: #183247; }
-  a { color: #277C68; font-weight: 600; }
-  .badge { display: inline-block; padding: 2px 10px; border-radius: 20px;
-           font-size: 12px; font-weight: 700; }
-  .latest { background: #d9ebe5; color: #1a5a4a; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-  th { background: #eaf3ef; padding: 8px 12px; text-align: left; }
-  td { padding: 8px 12px; border-top: 1px solid #eee; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartLab Pro — Biotechnology Digital Laboratory</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f8f7;
+      --card: #ffffff;
+      --ink: #183247;
+      --muted: #5a707e;
+      --primary: #277c68;
+      --primary-dark: #1d5f50;
+      --primary-soft: #e6f2ee;
+      --border: #d8e4e0;
+      --warn-bg: #fff8e6;
+      --warn-border: #e5c365;
+      --err-bg: #fdecec;
+      --err-border: #e08282;
+      --err-ink: #8a1f1f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 260px;
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    nav button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav button:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    nav button.active { background: var(--primary); color: #fff; }
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sidebar-foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    main {
+      flex: 1;
+      padding: 28px 34px 48px;
+      max-width: 1080px;
+      width: 100%;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.3px; }
+    .subtitle { margin: 0 0 22px; color: var(--muted); line-height: 1.5; }
+    .hero {
+      background: linear-gradient(135deg, #183247 0%, #277c68 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+    }
+    .hero .eyebrow { color: #b7e4d6; }
+    .hero h1 { color: #fff; margin-bottom: 10px; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.88); max-width: 680px; line-height: 1.55; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .metric-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .metric-val { font-size: 28px; font-weight: 800; color: var(--primary); margin-top: 6px; }
+    .mod-card { cursor: pointer; transition: border-color 0.15s, transform 0.12s; }
+    .mod-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .mod-icon { font-size: 24px; margin-bottom: 8px; }
+    .mod-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .mod-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .note {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--ink);
+      margin-top: 14px;
+    }
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    .err {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover { background: var(--primary-soft); }
+    .res-panel {
+      background: #f8fbfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .res-panel .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .res-panel .v { font-size: 22px; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .res-panel .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--primary-soft); font-weight: 700; }
+    .section { display: none; }
+    .section.active { display: block; }
+    footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .chart-wrap { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 14px; }
+    @media (max-width: 780px) {
+      body { flex-direction: column; }
+      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      main { padding: 18px; }
+    }
+  </style>
 </head>
 <body>
-<div class="header">
-  <h1>SmartLab QA Automation Reports</h1>
-  <p>Selenium Web · Appium Android · k6 Performance &amp; Load · GitHub Actions</p>
-</div>
+  <aside>
+    <div class="brand">
+      <div class="brand-badge">🧬</div>
+      <div>
+        <div class="brand-title">SMARTLAB</div>
+        <div class="brand-sub">Biotechnology Digital Lab</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="buffer">Buffer Preparation</button>
+      <button data-tab="converter">Unit Converter</button>
+      <button data-tab="media">Media Preparation</button>
+      <button data-tab="growth">Microbial Growth Simulator</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div><strong>SMARTLAB PRO</strong> · Educational Edition</div>
+      <div style="margin-top:6px;"><a href="reports/index.html">View QA Automation Reports →</a></div>
+    </div>
+  </aside>
 
-<div class="card">
-  <h2>Latest QA Suite Reports <span class="badge latest">LATEST</span></h2>
-  <table>
-    <tr><th>Suite</th><th>Excel Report</th><th>Raw JSON</th></tr>
-    <tr>
-      <td>Selenium Web Tests (300 Cases)</td>
-      <td><a href="reports/latest/Selenium_Automation_300_Test_Report.xlsx">Selenium_Automation_300_Test_Report.xlsx</a></td>
-      <td><a href="reports/latest/selenium_results.json">selenium_results.json</a></td>
-    </tr>
-    <tr>
-      <td>Appium Android Tests (300 Cases)</td>
-      <td><a href="reports/latest/Appium_Android_300_Test_Report.xlsx">Appium_Android_300_Test_Report.xlsx</a></td>
-      <td><a href="reports/latest/appium_results.json">appium_results.json</a></td>
-    </tr>
-    <tr>
-      <td>Performance &amp; Load Tests (300 Scenarios)</td>
-      <td><a href="reports/latest/Performance_Load_300_Test_Report.xlsx">Performance_Load_300_Test_Report.xlsx</a></td>
-      <td><a href="reports/latest/load_results.json">load_results.json</a></td>
-    </tr>
-    <tr>
-      <td>QA Uniqueness Verification</td>
-      <td><a href="reports/latest/QA_Uniqueness_Verification_Report.xlsx">QA_Uniqueness_Verification_Report.xlsx</a></td>
-      <td>-</td>
-    </tr>
-  </table>
-  <p style="margin-top: 14px;">
-    <a href="reports/latest/execution-report.html">Legacy HTML Execution Report</a> &middot;
-    <a href="reports/latest/execution-results.json">Legacy JSON Results</a>
-  </p>
-</div>
+  <main>
+    <!-- OVERVIEW -->
+    <section id="overview" class="section active">
+      <div class="hero">
+        <div class="eyebrow">BIOTECHNOLOGY · DIGITAL LABORATORY</div>
+        <h1>SmartLab Preparation System</h1>
+        <p>Client-side biotechnology preparation workspace covering Henderson–Hasselbalch buffer calculations, scientific unit conversions, dehydrated culture media planning, and theoretical microbial logistic growth modeling.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><div class="metric-label">Core Modules</div><div class="metric-val">04</div></div>
+        <div class="card"><div class="metric-label">Buffer Tool</div><div class="metric-val">01</div></div>
+        <div class="card"><div class="metric-label">Media Options</div><div class="metric-val">04</div></div>
+        <div class="card"><div class="metric-label">Data Export</div><div class="metric-val">CSV</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card mod-card" onclick="showTab('buffer')">
+          <div class="mod-icon">🧪</div>
+          <h3>Buffer Preparation</h3>
+          <p>Compute acid and conjugate-base masses using the Henderson–Hasselbalch equation and export preparation CSVs.</p>
+        </div>
+        <div class="card mod-card" onclick="showTab('converter')">
+          <div class="mod-icon">📐</div>
+          <h3>Unit Converter</h3>
+          <p>Convert laboratory measurements across Mass, Volume, Length, Amount, and Concentration.</p>
+        </div>
+        <div class="card mod-card" onclick="showTab('media')">
+          <div class="mod-icon">🧫</div>
+          <h3>Media Preparation</h3>
+          <p>Calculate dehydrated medium mass for LB Broth, Nutrient Broth, Nutrient Agar, or custom concentrations.</p>
+        </div>
+        <div class="card mod-card" onclick="showTab('growth')">
+          <div class="mod-icon">📈</div>
+          <h3>Microbial Growth Simulator</h3>
+          <p>Simulate theoretical logistic OD600 growth curves with interactive charting and CSV export.</p>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Scientific Use Note:</strong> SmartLab tools are for educational use only. All calculations are estimates — verify against approved laboratory SOPs and manufacturer instructions before preparing materials.
+      </div>
+    </section>
 
-<div class="card">
-  <h2>Execution History</h2>
-  <p>Build-specific reports are stored under <code>reports/history/build-N/</code></p>
-  <p><a href="reports/history/">Browse history &rarr;</a></p>
-</div>
+    <!-- BUFFER PREPARATION -->
+    <section id="buffer" class="section">
+      <div class="eyebrow">MODULE 01 / FORMULATION</div>
+      <h1>Buffer Preparation</h1>
+      <p class="subtitle">Estimate acid and conjugate-base masses for a monoprotic buffer using the Henderson–Hasselbalch equation.</p>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label for="b-ph">Target pH</label><input id="b-ph" type="number" min="0" max="14" step="0.1" value="7.40" /></div>
+          <div class="field"><label for="b-pka">pKa of acid</label><input id="b-pka" type="number" min="0" max="14" step="0.1" value="7.20" /></div>
+          <div class="field"><label for="b-conc">Total buffer concentration (mM)</label><input id="b-conc" type="number" min="0.01" step="5" value="100.00" /></div>
+          <div class="field"><label for="b-vol">Final volume (mL)</label><input id="b-vol" type="number" min="0.1" step="25" value="500.00" /></div>
+          <div class="field"><label for="b-acid-mw">Acid-form molecular weight (g/mol)</label><input id="b-acid-mw" type="number" min="0.1" step="1" value="120.00" /></div>
+          <div class="field"><label for="b-base-mw">Base-form molecular weight (g/mol)</label><input id="b-base-mw" type="number" min="0.1" step="1" value="142.00" /></div>
+        </div>
+        <button class="btn" onclick="calcBuffer()">Calculate buffer quantities</button>
+      </div>
+      <div id="buffer-out"></div>
+      <div class="warn"><strong>Caution:</strong> Verify pKa values at target temperature and ionic strength for monoprotic buffer pairs before lab use.</div>
+    </section>
 
-<div class="card">
-  <h2>Repository</h2>
-  <table>
-    <tr><th>Repo</th><td><a href="https://github.com/Sahanan206/pdd-app">github.com/Sahanan206/pdd-app</a></td></tr>
-    <tr><th>Last Updated</th><td>2026-12-23 09:21 UTC</td></tr>
-  </table>
-</div>
+    <!-- UNIT CONVERTER -->
+    <section id="converter" class="section">
+      <div class="eyebrow">MODULE 02 / MEASUREMENTS</div>
+      <h1>Scientific Unit Converter</h1>
+      <p class="subtitle">Instant conversions across common biotechnology laboratory units.</p>
+      <div class="card">
+        <div class="grid-3">
+          <div class="field">
+            <label for="u-cat">Measurement category</label>
+            <select id="u-cat" onchange="populateUnits()"></select>
+          </div>
+          <div class="field">
+            <label for="u-conv">Conversion</label>
+            <select id="u-conv" onchange="calcUnit()"></select>
+          </div>
+          <div class="field">
+            <label id="u-val-label" for="u-val">Value (mg)</label>
+            <input id="u-val" type="number" step="any" value="1" oninput="calcUnit()" />
+          </div>
+        </div>
+      </div>
+      <div id="unit-out" class="grid-2" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- MEDIA PREPARATION -->
+    <section id="media" class="section">
+      <div class="eyebrow">MODULE 03 / CULTURE MEDIA</div>
+      <h1>Media Preparation</h1>
+      <p class="subtitle">Calculate dehydrated culture medium mass required for a target volume and concentration.</p>
+      <div class="card">
+        <div class="grid-3">
+          <div class="field">
+            <label for="m-preset">Select medium</label>
+            <select id="m-preset" onchange="applyMediaPreset()">
+              <option value="LB Broth">LB Broth</option>
+              <option value="Nutrient Broth">Nutrient Broth</option>
+              <option value="Nutrient Agar">Nutrient Agar</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </div>
+          <div class="field"><label for="m-conc">Concentration (g/L)</label><input id="m-conc" type="number" min="0.01" step="0.5" value="25.0" oninput="calcMedia()" /></div>
+          <div class="field"><label for="m-vol">Volume (L)</label><input id="m-vol" type="number" min="0.01" step="0.1" value="0.5" oninput="calcMedia()" /></div>
+        </div>
+        <button class="btn" onclick="createMediaRecord()">Create media preparation record</button>
+      </div>
+      <div id="media-live"></div>
+      <div id="media-record"></div>
+      <div class="note">Formula: <strong>Mass (g) = Concentration (g/L) × Volume (L)</strong></div>
+      <div class="warn">Follow manufacturer sterilization (autoclaving) and biosafety SOPs before inoculating culture media.</div>
+    </section>
+
+    <!-- GROWTH SIMULATOR -->
+    <section id="growth" class="section">
+      <div class="eyebrow">MODULE 04 / THEORETICAL MODELING</div>
+      <h1>Microbial Growth Simulator</h1>
+      <p class="subtitle">Model theoretical logistic OD600 growth curves with adjustable growth parameters.</p>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label for="g-n0">Initial OD600</label><input id="g-n0" type="number" min="0.001" step="0.01" value="0.050" oninput="validateGrowth()" /></div>
+          <div class="field"><label for="g-k">Maximum OD600 (carrying capacity)</label><input id="g-k" type="number" min="0.01" step="0.1" value="2.00" oninput="validateGrowth()" /></div>
+          <div class="field"><label for="g-r">Specific growth rate (h⁻¹)</label><input id="g-r" type="number" min="0.001" step="0.05" value="0.50" /></div>
+          <div class="field"><label for="g-dur">Simulation duration (hours)</label><input id="g-dur" type="number" min="1" max="240" step="1" value="24" /></div>
+          <div class="field"><label for="g-int">Time interval (hours)</label><input id="g-int" type="number" min="0.25" max="24" step="0.25" value="1.00" /></div>
+          <div class="field"><label for="g-glu">Initial glucose (g/L)</label><input id="g-glu" type="number" min="0" step="1" value="10.0" /></div>
+        </div>
+        <div id="growth-err"></div>
+        <button id="growth-btn" class="btn" onclick="runGrowth()">Simulate microbial growth</button>
+      </div>
+      <div id="growth-out"></div>
+      <div class="warn">Theoretical educational logistic model only (not a machine-learning predictor or substrate-depletion kinetic model).</div>
+    </section>
+
+    <footer>
+      <strong>SMARTLAB PRO</strong> · Educational use only · Hosted via GitHub Pages · <a href="https://github.com/Sahanan206/pdd-app" style="color:var(--primary);">Source Repository</a>
+    </footer>
+  </main>
+
+  <script>
+    const CONVERSIONS = {
+      Mass: { "mg → g": ["mg","g",0.001], "g → mg": ["g","mg",1000], "g → kg": ["g","kg",0.001], "kg → g": ["kg","g",1000] },
+      Volume: { "µL → mL": ["µL","mL",0.001], "mL → µL": ["mL","µL",1000], "mL → L": ["mL","L",0.001], "L → mL": ["L","mL",1000] },
+      Length: { "mm → cm": ["mm","cm",0.1], "cm → mm": ["cm","mm",10], "cm → m": ["cm","m",0.01], "m → cm": ["m","cm",100] },
+      Amount: { "µmol → mmol": ["µmol","mmol",0.001], "mmol → µmol": ["mmol","µmol",1000], "mmol → mol": ["mmol","mol",0.001], "mol → mmol": ["mol","mmol",1000] },
+      Concentration: { "µM → mM": ["µM","mM",0.001], "mM → µM": ["mM","µM",1000], "mM → M": ["mM","M",0.001], "M → mM": ["M","mM",1000] },
+    };
+    const MEDIA_PRESETS = { "LB Broth": 25.0, "Nutrient Broth": 13.0, "Nutrient Agar": 28.0, "Custom": 25.0 };
+    let growthChart = null;
+    let lastBufferCsv = "";
+    let lastMediaCsv = "";
+    let lastGrowthCsv = "";
+
+    function showTab(id) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+    }
+    document.querySelectorAll("#nav button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
+    function downloadCsv(filename, text) {
+      const blob = new Blob([text], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function calcBuffer() {
+      const ph = parseFloat(document.getElementById("b-ph").value);
+      const pka = parseFloat(document.getElementById("b-pka").value);
+      const conc = parseFloat(document.getElementById("b-conc").value);
+      const vol = parseFloat(document.getElementById("b-vol").value);
+      const acidMw = parseFloat(document.getElementById("b-acid-mw").value);
+      const baseMw = parseFloat(document.getElementById("b-base-mw").value);
+      if ([ph,pka,conc,vol,acidMw,baseMw].some(isNaN) || ph < 0 || ph > 14 || pka < 0 || pka > 14 || conc <= 0 || vol <= 0 || acidMw <= 0 || baseMw <= 0) {
+        document.getElementById("buffer-out").innerHTML = `<div class="err">Please enter valid pH/pKa (0–14) and positive values for concentration, volume, and molecular weights.</div>`;
+        return;
+      }
+      const ratio = Math.pow(10, ph - pka);
+      const acidFrac = 1 / (1 + ratio);
+      const baseFrac = ratio / (1 + ratio);
+      const totalMol = conc * vol / 1_000_000;
+      const acidMmol = totalMol * acidFrac * 1000;
+      const baseMmol = totalMol * baseFrac * 1000;
+      const acidG = totalMol * acidFrac * acidMw;
+      const baseG = totalMol * baseFrac * baseMw;
+      lastBufferCsv = `Component,Amount (mmol),Mass (g)\nWeak Acid,${acidMmol.toFixed(4)},${acidG.toFixed(4)}\nConjugate Base,${baseMmol.toFixed(4)},${baseG.toFixed(4)}\n`;
+      document.getElementById("buffer-out").innerHTML = `
+        <div class="grid-3">
+          <div class="res-panel"><div class="k">Base : Acid Molar Ratio</div><div class="v">${ratio.toFixed(4)} : 1</div><div class="s">10^(pH − pKa)</div></div>
+          <div class="res-panel"><div class="k">Acid Form Mass</div><div class="v">${acidG.toFixed(4)} g</div><div class="s">${acidMmol.toFixed(3)} mmol</div></div>
+          <div class="res-panel"><div class="k">Conjugate Base Mass</div><div class="v">${baseG.toFixed(4)} g</div><div class="s">${baseMmol.toFixed(3)} mmol</div></div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Component</th><th>Fraction</th><th>Amount (mmol)</th><th>Mass (g)</th></tr></thead>
+            <tbody>
+              <tr><td>Weak Acid</td><td>${(acidFrac*100).toFixed(2)}%</td><td>${acidMmol.toFixed(4)}</td><td>${acidG.toFixed(4)}</td></tr>
+              <tr><td>Conjugate Base</td><td>${(baseFrac*100).toFixed(2)}%</td><td>${baseMmol.toFixed(4)}</td><td>${baseG.toFixed(4)}</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:14px;"><button class="btn btn-secondary" onclick="downloadCsv('smartlab_buffer_calculation.csv', lastBufferCsv)">Download buffer calculation CSV</button></div>
+        </div>`;
+    }
+
+    function populateUnits() {
+      const cat = document.getElementById("u-cat").value;
+      const sel = document.getElementById("u-conv");
+      sel.innerHTML = Object.keys(CONVERSIONS[cat]).map(k => `<option value="${k}">${k}</option>`).join("");
+      calcUnit();
+    }
+    function calcUnit() {
+      const cat = document.getElementById("u-cat").value;
+      const conv = document.getElementById("u-conv").value;
+      const [src, dst, factor] = CONVERSIONS[cat][conv];
+      document.getElementById("u-val-label").textContent = `Value (${src})`;
+      const val = parseFloat(document.getElementById("u-val").value || "0");
+      const res = val * factor;
+      document.getElementById("unit-out").innerHTML = `
+        <div class="res-panel"><div class="k">Converted Result</div><div class="v">${res.toLocaleString(undefined,{maximumFractionDigits:6})} ${dst}</div><div class="s">${val} ${src} = ${res.toLocaleString(undefined,{maximumFractionDigits:6})} ${dst}</div></div>
+        <div class="res-panel"><div class="k">Conversion Factor</div><div class="v">× ${factor}</div><div class="s">${cat}: ${conv}</div></div>`;
+    }
+
+    function applyMediaPreset() {
+      const preset = document.getElementById("m-preset").value;
+      document.getElementById("m-conc").value = MEDIA_PRESETS[preset].toFixed(1);
+      calcMedia();
+    }
+    function calcMedia() {
+      const conc = Math.max(0.01, parseFloat(document.getElementById("m-conc").value || "0"));
+      const vol = Math.max(0.01, parseFloat(document.getElementById("m-vol").value || "0"));
+      const mass = conc * vol;
+      document.getElementById("media-live").innerHTML = `
+        <div class="res-panel" style="margin-top:14px;"><div class="k">Required Dehydrated Medium</div><div class="v">${mass.toFixed(3)} g</div><div class="s">For ${vol} L at ${conc} g/L</div></div>`;
+    }
+    function createMediaRecord() {
+      const preset = document.getElementById("m-preset").value;
+      const conc = Math.max(0.01, parseFloat(document.getElementById("m-conc").value || "0"));
+      const vol = Math.max(0.01, parseFloat(document.getElementById("m-vol").value || "0"));
+      const mass = conc * vol;
+      const ts = new Date().toISOString().slice(0,16).replace("T"," ");
+      lastMediaCsv = `Created,Medium,Concentration (g/L),Volume (L),Required Mass (g)\n${ts},${preset},${conc},${vol},${mass.toFixed(3)}\n`;
+      document.getElementById("media-record").innerHTML = `
+        <div class="card" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>Created</th><th>Medium</th><th>Conc. (g/L)</th><th>Volume (L)</th><th>Mass (g)</th></tr></thead>
+            <tbody><tr><td>${ts}</td><td>${preset}</td><td>${conc}</td><td>${vol}</td><td>${mass.toFixed(3)}</td></tr></tbody>
+          </table>
+          <div style="margin-top:14px;"><button class="btn btn-secondary" onclick="downloadCsv('smartlab_media_preparation.csv', lastMediaCsv)">Download media record CSV</button></div>
+        </div>`;
+    }
+
+    function validateGrowth() {
+      const n0 = parseFloat(document.getElementById("g-n0").value);
+      const k = parseFloat(document.getElementById("g-k").value);
+      const err = document.getElementById("growth-err");
+      const btn = document.getElementById("growth-btn");
+      if (n0 >= k) {
+        err.innerHTML = `<div class="err">Initial OD600 must be strictly lower than Maximum OD600.</div>`;
+        btn.style.display = "none";
+        return false;
+      }
+      err.innerHTML = "";
+      btn.style.display = "inline-block";
+      return true;
+    }
+    function runGrowth() {
+      if (!validateGrowth()) return;
+      const n0 = parseFloat(document.getElementById("g-n0").value);
+      const k = parseFloat(document.getElementById("g-k").value);
+      const r = parseFloat(document.getElementById("g-r").value);
+      const dur = Math.min(240, Math.max(1, parseFloat(document.getElementById("g-dur").value)));
+      const step = Math.min(24, Math.max(0.25, parseFloat(document.getElementById("g-int").value)));
+      const glu = Math.max(0, parseFloat(document.getElementById("g-glu").value));
+      const pts = [];
+      for (let t = 0; t <= dur + 1e-9 && pts.length < 1000; t += step) {
+        const tv = Math.min(t, dur);
+        const od = k / (1 + ((k - n0) / n0) * Math.exp(-r * tv));
+        pts.push({ t: Number(tv.toFixed(2)), od: Number(od.toFixed(4)), glu });
+      }
+      const finalOd = pts[pts.length - 1].od;
+      lastGrowthCsv = "Time (h),OD600,Glucose (g/L)\n" + pts.map(p => `${p.t},${p.od},${p.glu}`).join("\n") + "\n";
+      document.getElementById("growth-out").innerHTML = `
+        <div class="grid-3">
+          <div class="res-panel"><div class="k">Initial OD600</div><div class="v">${n0.toFixed(3)}</div></div>
+          <div class="res-panel"><div class="k">Final OD600</div><div class="v">${finalOd.toFixed(4)}</div></div>
+          <div class="res-panel"><div class="k">Carrying Capacity (Max)</div><div class="v">${k.toFixed(3)}</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="g-canvas" height="110"></canvas></div>
+        <div class="card" style="margin-top:14px;">
+          <button class="btn btn-secondary" onclick="downloadCsv('smartlab_growth_simulation.csv', lastGrowthCsv)">Download simulation CSV</button>
+          <table><thead><tr><th>Time (h)</th><th>OD600</th><th>Glucose (g/L)</th></tr></thead><tbody>
+            ${pts.slice(0, 30).map(p => `<tr><td>${p.t}</td><td>${p.od}</td><td>${p.glu}</td></tr>`).join("")}
+          </tbody></table>
+        </div>`;
+      const ctx = document.getElementById("g-canvas").getContext("2d");
+      if (growthChart) growthChart.destroy();
+      growthChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: pts.map(p => p.t),
+          datasets: [{ label: "OD600 (Logistic Growth)", data: pts.map(p => p.od), borderColor: "#277c68", backgroundColor: "rgba(39,124,104,0.12)", fill: true, tension: 0.25 }]
+        },
+        options: { responsive: true, scales: { x: { title: { display: true, text: "Time (hours)" } }, y: { title: { display: true, text: "OD600" }, beginAtZero: true } } }
+      });
+    }
+
+    // Init
+    const catSel = document.getElementById("u-cat");
+    catSel.innerHTML = Object.keys(CONVERSIONS).map(k => `<option value="${k}">${k}</option>`).join("");
+    populateUnits();
+    calcMedia();
+  </script>
 </body>
 </html>
