@@ -23,7 +23,9 @@ release.properties
 signing.properties
 
 # ── Python / Web ────────────────────────────────────────────────
-web/.venv/
+web/.tools/
+.venv/
+.tools/
 .venv/
 .qa_venv/
 __pycache__/

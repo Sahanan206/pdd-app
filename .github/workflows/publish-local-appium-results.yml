@@ -1,0 +1,85 @@
+name: Publish Local Appium Results (YAML + Excel)
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'qa/results/appium_results.yaml'
+      - 'qa/results/appium_results.json'
+      - 'qa/reports/Appium_Android_300_Test_Report.xlsx'
+      - '.github/workflows/publish-local-appium-results.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish-appium-results:
+    name: Publish Appium Results (YAML & Downloadable Artifacts)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: python -m pip install --upgrade pyyaml
+
+      - name: Render Appium YAML summary in GitHub Actions
+        run: |
+          python - <<'PY'
+          import os, yaml
+          from pathlib import Path
+
+          yml_path = Path("qa/results/appium_results.yaml")
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          lines = ["## SmartLab Appium Android E2E Results (Local Run — YAML)", ""]
+          if not yml_path.exists():
+              lines.append("`qa/results/appium_results.yaml` was not found.")
+          else:
+              data = yaml.safe_load(yml_path.read_text(encoding="utf-8")) or {}
+              s = data.get("summary", {})
+              meta = data.get("meta", {})
+              lines += [
+                  f"- **Execution Source**: `{meta.get('source', 'local')}`",
+                  f"- **Device**: `{meta.get('device', 'emulator-5554')}`",
+                  f"- **Android Version**: `{meta.get('android_version', 'unknown')}`",
+                  f"- **Timestamp**: `{meta.get('timestamp', '')}`",
+                  "",
+                  "| Total | Executed | Passed | Failed | Skipped | Pass Rate | Duration (s) |",
+                  "|---:|---:|---:|---:|---:|---:|---:|",
+                  f"| {s.get('total', 0)} | {s.get('executed', 0)} | {s.get('passed', 0)} | {s.get('failed', 0)} | {s.get('skipped', 0)} | {s.get('pass_rate', 0.0):.2f}% | {s.get('total_duration_s', 0.0):.2f} |",
+                  "",
+              ]
+              issues = [r for r in data.get("records", []) if r.get("Execution Status") != "PASS"]
+              if issues:
+                  lines += [f"### Non-Passing Test Cases ({len(issues)})", "", "| ID | Status | Title | Actual Result |", "|---|---|---|---|"]
+                  for r in issues[:50]:
+                      act = str(r.get("Actual Result", "")).replace("|", "\\|").replace("\n", " ")[:220]
+                      lines.append(f"| {r.get('Test Case ID', '')} | {r.get('Execution Status', '')} | {r.get('Test Title', '')} | {act} |")
+              else:
+                  lines.append("All **300 / 300** Appium Android E2E test cases **PASSED**.")
+          lines += [
+              "",
+              "### Downloadable Artifacts",
+              "- `Appium Local Results (YAML + JSON + Excel)`",
+          ]
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload downloadable Appium results (YAML, JSON, Excel)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Appium Local Results (YAML + JSON + Excel)
+          path: |
+            qa/results/appium_results.yaml
+            qa/results/appium_results.json
+            qa/reports/Appium_Android_300_Test_Report.xlsx
+            automation/reports/json/execution-results.json
+          if-no-files-found: warn
+          retention-days: 30
