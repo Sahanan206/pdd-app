@@ -1,0 +1,2723 @@
+{
+  "reportTitle" : "SmartLab – Executable Test Execution Results",
+  "reportNote" : "This report covers only executable tests. Blocked tests (absent features) are in Blocked_Test_Catalogue.xlsx and blocked-test-catalogue.json.",
+  "generatedAt" : "2026-12-23T06:48:34",
+  "totalDurationMs" : 2905,
+  "executableTestSummary" : {
+    "totalExecutable" : 300,
+    "executed" : 0,
+    "passed" : 0,
+    "failed" : 0,
+    "skipped" : 300,
+    "passPercentage" : "0.00%",
+    "passPercentageNote" : "Pass% = passed / (passed + failed). Skipped tests are excluded from this calculation. Blocked tests are not in this file."
+  },
+  "blockedTestReference" : {
+    "totalBlockedTestCases" : 210,
+    "confirmedAbsentModules" : 9,
+    "catalogueFile" : "data/blocked-test-catalogue.json",
+    "excelCatalogueFile" : "reports/excel/Blocked_Test_Catalogue.xlsx",
+    "note" : "Blocked tests are not counted in totalExecutable, executed, passed, failed, or pass%."
+  },
+  "testResults" : [ {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 1,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test01_LaunchAndManifest",
+    "testName" : "test01_LaunchAndManifest",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 1,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 1,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test02_WebViewContextAndSettings",
+    "testName" : "test02_WebViewContextAndSettings",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test03_MobileOverviewAndNav",
+    "testName" : "test03_MobileOverviewAndNav",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:31"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test04_MobileBufferPrep",
+    "testName" : "test04_MobileBufferPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test05_MobileUnitConverter",
+    "testName" : "test05_MobileUnitConverter",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test06_MobileMediaPrep",
+    "testName" : "test06_MobileMediaPrep",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test07_MobileGrowthSimulator",
+    "testName" : "test07_MobileGrowthSimulator",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test08_AndroidLifecycleAndBack",
+    "testName" : "test08_AndroidLifecycleAndBack",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  }, {
+    "testId" : "test09_OfflineAndDeviceCompat",
+    "testName" : "test09_OfflineAndDeviceCompat",
+    "module" : "com.sahana.smartlab.automation.tests.Appium300E2ETest",
+    "status" : "SKIPPED",
+    "failureReason" : "",
+    "screenshotPath" : "",
+    "durationMs" : 0,
+    "timestamp" : "2026-12-23T06:48:32"
+  } ]
+}

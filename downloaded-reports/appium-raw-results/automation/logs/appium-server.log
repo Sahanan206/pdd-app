@@ -1,0 +1,843 @@
+2026-12-23 06:47:27:672 [Appium] Welcome to Appium v2.19.0
+2026-12-23 06:47:27:674 [Appium] Non-default server args:
+2026-12-23 06:47:27:676 [Appium] { address: '127.0.0.1',
+  allowInsecure: [ 'chromedriver_autodownload' ],
+  loglevel: 'info' }
+2026-12-23 06:47:27:677 [Appium] Explicitly enabling insecure features:
+2026-12-23 06:47:27:677 [Appium]     *:chromedriver_autodownload
+2026-12-23 06:47:27:678 [Appium] Attempting to load driver uiautomator2...
+2026-12-23 06:47:28:186 [Appium] Appium REST http interface listener started on http://127.0.0.1:4723
+2026-12-23 06:47:28:187 [Appium] Available drivers:
+2026-12-23 06:47:28:187 [Appium]   - uiautomator2@4.2.9 (automationName 'UiAutomator2')
+2026-12-23 06:47:28:187 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
+2026-12-23 06:47:31:944 [HTTP] --> GET /status {}
+2026-12-23 06:47:31:951 [HTTP] <-- GET /status 200 5 ms - 111 
+2026-12-23 06:47:32:133 [HTTP] --> GET /status {}
+2026-12-23 06:47:32:134 [HTTP] <-- GET /status 200 1 ms - 111 
+2026-12-23 06:47:51:707 [HTTP] --> POST /session {"capabilities":{"firstMatch":[{"appium:noReset":false,"appium:autoGrantPermissions":true,"appium:newCommandTimeout":60,"appium:chromedriverUseSystemExecutable":false,"appium:deviceName":"emulator-5554","platformName":"ANDROID","appium:automationName":"UiAutomator2","appium:fullReset":false,"appium:app":"/home/runner/work/pdd-app/pdd-app/mobile/app/build/outputs/apk/debug/app-debug.apk","appium:platformVersion":"13.0"}]}}
+2026-12-23 06:47:51:711 [Appium] Attempting to find matching driver for automationName 'UiAutomator2' and platformName 'ANDROID'
+2026-12-23 06:47:51:711 [Appium] The 'uiautomator2' driver was installed and matched caps.
+2026-12-23 06:47:51:711 [Appium] Will require it at /home/runner/.appium/node_modules/appium-uiautomator2-driver
+2026-12-23 06:47:51:714 [AppiumDriver@9462] Appium v2.19.0 creating new AndroidUiautomator2Driver (v4.2.9) session
+2026-12-23 06:47:51:714 [AppiumDriver@9462] Checking BaseDriver versions for Appium and AndroidUiautomator2Driver
+2026-12-23 06:47:51:714 [AppiumDriver@9462] Appium's BaseDriver version is 9.18.0
+2026-12-23 06:47:51:714 [AppiumDriver@9462] AndroidUiautomator2Driver's BaseDriver version is 9.18.0
+2026-12-23 06:47:51:720 [AppiumDriver@9462] Explicitly enabling insecure features for this session as per the server configuration:
+2026-12-23 06:47:51:720 [AppiumDriver@9462]     *:chromedriver_autodownload
+2026-12-23 06:47:51:726 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Session created with session id: 99dd8da8-e1a6-4eea-810f-965cb17996cf
+2026-12-23 06:47:51:736 [99dd8da8][ADB] Found 6 'build-tools' folders under '/usr/local/lib/android/sdk' (newest first):
+2026-12-23 06:47:51:736 [99dd8da8][ADB]     /usr/local/lib/android/sdk/build-tools/37.0.0
+2026-12-23 06:47:51:737 [99dd8da8][ADB]     /usr/local/lib/android/sdk/build-tools/36.1.0
+2026-12-23 06:47:51:737 [99dd8da8][ADB]     /usr/local/lib/android/sdk/build-tools/36.0.0
+2026-12-23 06:47:51:737 [99dd8da8][ADB]     /usr/local/lib/android/sdk/build-tools/35.0.1
+2026-12-23 06:47:51:737 [99dd8da8][ADB]     /usr/local/lib/android/sdk/build-tools/35.0.0
+2026-12-23 06:47:51:737 [99dd8da8][ADB]     /usr/local/lib/android/sdk/build-tools/34.0.0
+2026-12-23 06:47:51:737 [99dd8da8][ADB] Using 'adb' from '/usr/local/lib/android/sdk/platform-tools/adb'
+2026-12-23 06:47:51:744 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Retrieving device list
+2026-12-23 06:47:51:752 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Looking for a device with Android '13.0.0'
+2026-12-23 06:47:51:753 [99dd8da8][ADB] Getting device platform version
+2026-12-23 06:47:51:828 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Using device: emulator-5554
+2026-12-23 06:47:51:829 [99dd8da8][ADB] Using 'adb' from '/usr/local/lib/android/sdk/platform-tools/adb'
+2026-12-23 06:47:51:834 [99dd8da8][BaseDriver] Using local app '/home/runner/work/pdd-app/pdd-app/mobile/app/build/outputs/apk/debug/app-debug.apk'
+2026-12-23 06:47:51:972 [99dd8da8][ADB] Getting device platform version
+2026-12-23 06:47:52:034 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Relaxing hidden api policy
+2026-12-23 06:47:52:048 [99dd8da8][ADB] Using 'aapt2' from '/usr/local/lib/android/sdk/build-tools/37.0.0/aapt2'
+2026-12-23 06:47:52:148 [99dd8da8][ADB] The application at '/home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/apks/settings_apk-debug.apk' will not be cached, because the device under test has confirmed the support of streamed installs
+2026-12-23 06:47:52:288 [99dd8da8][ADB] Package name: 'com.sahana.smartlab'
+2026-12-23 06:47:52:288 [99dd8da8][ADB] Main activity name: 'com.sahana.smartlab.MainActivity'
+2026-12-23 06:47:52:741 [99dd8da8][ADB] The installation of 'settings_apk-debug.apk' took 593ms
+2026-12-23 06:47:55:716 [99dd8da8][ADB] Using 'apksigner.jar' from '/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar'
+2026-12-23 06:47:55:911 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Server packages are going to be (re)installed
+2026-12-23 06:47:55:921 [99dd8da8][ADB] The application at '/home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-v7.7.1.apk' will not be cached, because the device under test has confirmed the support of streamed installs
+2026-12-23 06:47:55:924 [99dd8da8][ADB] The application at '/home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-debug-androidTest.apk' will not be cached, because the device under test has confirmed the support of streamed installs
+2026-12-23 06:47:56:297 [99dd8da8][ADB] '/home/runner/work/pdd-app/pdd-app/mobile/app/build/outputs/apk/debug/app-debug.apk' is signed with a non-default certificate
+2026-12-23 06:47:56:514 [99dd8da8][ADB] The application at '/home/runner/work/pdd-app/pdd-app/mobile/app/build/outputs/apk/debug/app-debug.apk' will not be cached, because the device under test has confirmed the support of streamed installs
+2026-12-23 06:47:58:196 [99dd8da8][ADB] The installation of 'appium-uiautomator2-server-debug-androidTest.apk' took 2272ms
+2026-12-23 06:47:58:600 [99dd8da8][ADB] The installation of 'appium-uiautomator2-server-v7.7.1.apk' took 2678ms
+2026-12-23 06:47:58:707 [99dd8da8][ADB] Adding packages ["io.appium.settings","io.appium.uiautomator2.server","io.appium.uiautomator2.server.test"] to Doze whitelist
+2026-12-23 06:47:58:914 [99dd8da8][ADB] The installation of 'app-debug.apk' took 2399ms
+2026-12-23 06:47:59:290 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Starting UIAutomator2 server 7.7.1
+2026-12-23 06:47:59:291 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Using UIAutomator2 server from '/home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-v7.7.1.apk' and test from '/home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-debug-androidTest.apk'
+2026-12-23 06:47:59:291 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Waiting up to 30000ms for UiAutomator2 to be online...
+2026-12-23 06:47:59:356 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] socket hang up
+2026-12-23 06:48:00:368 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] socket hang up
+2026-12-23 06:48:01:378 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] socket hang up
+2026-12-23 06:48:02:543 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Determined the downstream protocol as 'W3C'
+2026-12-23 06:48:03:091 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Screen already unlocked, doing nothing
+2026-12-23 06:48:03:091 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Starting 'com.sahana.smartlab/com.sahana.smartlab.MainActivity' and waiting for 'com.sahana.smartlab/com.sahana.smartlab.MainActivity'
+2026-12-23 06:48:07:005 [99dd8da8][AppiumDriver@9462] New AndroidUiautomator2Driver session created successfully, session 99dd8da8-e1a6-4eea-810f-965cb17996cf added to master session list
+2026-12-23 06:48:07:008 [99dd8da8][HTTP] <-- POST /session 200 15300 ms - 1294 
+2026-12-23 06:48:07:074 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/timeouts {"implicit":10000}
+2026-12-23 06:48:07:089 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/timeouts 200 7 ms - 14 
+2026-12-23 06:48:10:098 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/contexts {}
+2026-12-23 06:48:10:312 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/contexts 200 213 ms - 54 
+2026-12-23 06:48:10:316 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {"name":"WEBVIEW_com.sahana.smartlab"}
+2026-12-23 06:48:10:470 [99dd8da8][Chromedriver@d8a9] No Chromedrivers were found in '/home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-chromedriver/chromedriver/linux'
+2026-12-23 06:48:12:243 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.0/chromedriver_linux32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:244 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.0/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:245 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.0/chromedriver_mac32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:245 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.0/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:246 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.1/chromedriver_linux32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:246 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.1/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:247 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.1/chromedriver_mac32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:247 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.1/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:445 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.17/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:446 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.17/chromedriver_mac32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:447 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.17/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:510 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.2/chromedriver_linux32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:511 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.2/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:512 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.2/chromedriver_mac32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:12:512 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '2.2/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:784 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.16/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:785 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.16/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:785 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.16/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:786 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.67/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:786 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.67/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:787 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.67/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:787 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.97/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:788 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.97/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:788 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '70.0.3538.97/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:789 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.137/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:789 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.137/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:790 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.137/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:790 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.30/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:791 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.30/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:791 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.30/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:791 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.33/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:792 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.33/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:792 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.33/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:793 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.80/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:793 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.80/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:794 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '71.0.3578.80/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:794 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '72.0.3626.69/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:795 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '72.0.3626.69/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:795 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '72.0.3626.69/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:795 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '72.0.3626.7/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:796 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '72.0.3626.7/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:13:796 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '72.0.3626.7/chromedriver_win32.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:14:698 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '87.0.4280.87/chromedriver_linux64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:14:699 [99dd8da8][ChromedriverGoogleapisStorageClient] The entry '87.0.4280.87/chromedriver_mac64.zip' does not contain any notes. Skipping it
+2026-12-23 06:48:15:635 [99dd8da8][ChromedriverGoogleapisStorageClient] The total count of entries in the mapping: 546
+2026-12-23 06:48:15:705 [99dd8da8][ChromedriverChromelabsStorageClient] The total count of entries in the mapping: 13595
+2026-12-23 06:48:16:122 [99dd8da8][38;5;-158m[ChromedriverStorageClient] Successfully synchronized 1 chromedriver
+2026-12-23 06:48:16:122 [99dd8da8][Chromedriver@d8a9] No mapping path provided
+2026-12-23 06:48:16:136 [99dd8da8][Chromedriver@d8a9] Set chromedriver binary as: /home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-chromedriver/chromedriver/linux/chromedriver_linux64_v109.0.5414.74
+2026-12-23 06:48:16:382 [99dd8da8][Chromedriver@d8a9] No old chromedrivers seem to exist
+2026-12-23 06:48:16:387 [99dd8da8][Chromedriver@d8a9] Spawning Chromedriver with: /home/runner/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-chromedriver/chromedriver/linux/chromedriver_linux64_v109.0.5414.74 --port=41681 --adb-port=5037 --verbose
+2026-12-23 06:48:16:401 [99dd8da8][Chromedriver@d8a9] Chromedriver version: 109.0.5414.74
+2026-12-23 06:48:16:402 [99dd8da8][Chromedriver@d8a9] Starting W3C Chromedriver session with capabilities: {
+  "capabilities": {
+    "alwaysMatch": {
+      "goog:chromeOptions": {
+        "androidPackage": "com.sahana.smartlab",
+        "androidUseRunningApp": true,
+        "androidProcess": "com.sahana.smartlab",
+        "androidDeviceSerial": "emulator-5554"
+      },
+      "goog:loggingPrefs": {
+        "browser": "ALL"
+      }
+    }
+  }
+}
+2026-12-23 06:48:16:798 [99dd8da8][Chromedriver@d8a9] Determined the downstream protocol as 'W3C'
+2026-12-23 06:48:16:799 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 6483 ms - 14 
+2026-12-23 06:48:16:804 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:16:805 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:16:811 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:16:811 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:16:840 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 28 ms - 12 
+2026-12-23 06:48:17:345 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:17:346 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:17:359 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 13 ms - 12 
+2026-12-23 06:48:17:864 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:17:865 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:17:878 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 12 ms - 12 
+2026-12-23 06:48:18:381 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:18:382 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:18:396 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 14 ms - 12 
+2026-12-23 06:48:18:902 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:18:903 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:18:913 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:19:420 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:19:420 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:19:429 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 9 ms - 12 
+2026-12-23 06:48:19:933 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:19:934 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:19:944 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:20:450 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:20:450 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:20:463 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 13 ms - 12 
+2026-12-23 06:48:20:969 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:20:970 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:20:980 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:21:490 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:21:491 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:21:501 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 11 ms - 12 
+2026-12-23 06:48:22:008 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:22:008 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:22:017 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 8 ms - 12 
+2026-12-23 06:48:22:524 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:22:525 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:22:541 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 14 ms - 12 
+2026-12-23 06:48:23:044 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:23:044 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:23:054 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:23:562 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:23:563 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:23:578 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 16 ms - 12 
+2026-12-23 06:48:24:086 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:24:087 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:24:095 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 9 ms - 12 
+2026-12-23 06:48:24:600 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:24:601 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:24:620 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 18 ms - 12 
+2026-12-23 06:48:25:130 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:25:130 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:25:140 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:25:644 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:25:644 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:25:655 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 11 ms - 12 
+2026-12-23 06:48:26:161 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:26:161 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:26:171 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:26:676 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:26:676 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:26:685 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 9 ms - 12 
+2026-12-23 06:48:27:193 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:27:193 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:27:203 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:27:706 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:27:707 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:27:715 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 9 ms - 12 
+2026-12-23 06:48:28:220 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:28:220 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:28:232 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 12 ms - 12 
+2026-12-23 06:48:28:737 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:28:737 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:28:748 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 11 ms - 12 
+2026-12-23 06:48:29:252 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:29:253 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:29:265 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 13 ms - 12 
+2026-12-23 06:48:29:770 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:29:770 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:29:779 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 9 ms - 12 
+2026-12-23 06:48:30:284 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:30:285 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:30:294 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 200 10 ms - 12 
+2026-12-23 06:48:30:798 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements {"using":"css selector","value":".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']"}
+2026-12-23 06:48:30:799 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:30:866 [99dd8da8][Chromedriver@d8a9] Got response with status 500: {"value":{"error":"disconnected","message":"disconnected: unable to connect to renderer\n  (failed to check if window was closed: disconnected: unable to connect to renderer)\n  (Session info: chrome=109.0.5414.123)","stacktrace":"#0 0x555c8ceb6303 <unknown>\n#1 0x555c8cc8ad37 <unknown>\n#2 0x555c8cc726bb <unknown>\n#3 0x555c8cc72492 <unknown>\n#4 0x555c8cc8c519 <unknown>\n#5 0x555c8ccff2bd <unknown>\n#6 0x555c8cce7753 <unknown>\n#7 0x555c8ccbaa14 <unknown>\n#8 0x555c8ccbbb7e <unknown>\n#9 0x555c8cf0532e <unknown>\n#10 0x555c8cf08c0e <unknown>\n#11 0x555c8ceeb610 <unknown>\n#12 0x555c8cf09c23 <unknown>\n#13 0x555c8cedd545 <unknown>\n#14 0x555c8cf2a6a8 <unknown>\n#15 0x555c8cf2a836 <unknown>\n#16 0x555c8cf45d13 <unknown>\n#17 0x7effd0aabf2b <unknown>\n#18 0x7effd0b3f65c <unknown>\n"}}
+2026-12-23 06:48:30:869 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/elements 500 69 ms - 879 
+2026-12-23 06:48:30:879 [99dd8da8][HTTP] --> POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/url {"url":"http://10.0.2.2:8501"}
+2026-12-23 06:48:30:879 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:30:900 [99dd8da8][Chromedriver@d8a9] Got response with status 500: {"value":{"error":"disconnected","message":"disconnected: unable to connect to renderer\n  (failed to check if window was closed: disconnected: unable to connect to renderer)\n  (Session info: chrome=109.0.5414.123)","stacktrace":"#0 0x555c8ceb6303 <unknown>\n#1 0x555c8cc8ad37 <unknown>\n#2 0x555c8cc726bb <unknown>\n#3 0x555c8cc72492 <unknown>\n#4 0x555c8cc8c519 <unknown>\n#5 0x555c8ccff2bd <unknown>\n#6 0x555c8cce7753 <unknown>\n#7 0x555c8ccbaa14 <unknown>\n#8 0x555c8ccbbb7e <unknown>\n#9 0x555c8cf0532e <unknown>\n#10 0x555c8cf08c0e <unknown>\n#11 0x555c8ceeb610 <unknown>\n#12 0x555c8cf09c23 <unknown>\n#13 0x555c8cedd545 <unknown>\n#14 0x555c8cf2a6a8 <unknown>\n#15 0x555c8cf2a836 <unknown>\n#16 0x555c8cf45d13 <unknown>\n#17 0x7effd0aabf2b <unknown>\n#18 0x7effd0b3f65c <unknown>\n"}}
+2026-12-23 06:48:30:901 [99dd8da8][HTTP] <-- POST /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/url 500 22 ms - 879 
+2026-12-23 06:48:30:906 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/url {}
+2026-12-23 06:48:30:907 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Driver proxy active, passing request on via HTTP proxy
+2026-12-23 06:48:30:932 [99dd8da8][Chromedriver@d8a9] Got response with status 500: {"value":{"error":"disconnected","message":"disconnected: unable to connect to renderer\n  (failed to check if window was closed: disconnected: unable to connect to renderer)\n  (Session info: chrome=109.0.5414.123)","stacktrace":"#0 0x555c8ceb6303 <unknown>\n#1 0x555c8cc8ad37 <unknown>\n#2 0x555c8cc726bb <unknown>\n#3 0x555c8cc72492 <unknown>\n#4 0x555c8cc8c519 <unknown>\n#5 0x555c8ccff2bd <unknown>\n#6 0x555c8cce7753 <unknown>\n#7 0x555c8ccbaa14 <unknown>\n#8 0x555c8ccbbb7e <unknown>\n#9 0x555c8cf0532e <unknown>\n#10 0x555c8cf08c0e <unknown>\n#11 0x555c8ceeb610 <unknown>\n#12 0x555c8cf09c23 <unknown>\n#13 0x555c8cedd545 <unknown>\n#14 0x555c8cf2a6a8 <unknown>\n#15 0x555c8cf2a836 <unknown>\n#16 0x555c8cf45d13 <unknown>\n#17 0x7effd0aabf2b <unknown>\n#18 0x7effd0b3f65c <unknown>\n"}}
+2026-12-23 06:48:30:933 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/url 500 26 ms - 879 
+2026-12-23 06:48:31:142 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:143 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:161 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:165 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 4 ms - 39 
+2026-12-23 06:48:31:175 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:176 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:183 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:185 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:189 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:190 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:31:198 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:199 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:213 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:215 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:227 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:236 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:239 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:247 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 3 ms - 39 
+2026-12-23 06:48:31:257 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:258 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:269 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:270 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 4 ms - 39 
+2026-12-23 06:48:31:286 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:294 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:300 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:305 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:315 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:316 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:331 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:335 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:348 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:355 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:360 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:361 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:372 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:374 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:382 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:383 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:388 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:394 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:397 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:400 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:409 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:410 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:420 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:424 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:431 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:436 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:440 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:442 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:449 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:455 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:457 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:463 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:465 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:466 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:472 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:473 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:481 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:482 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:494 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:495 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:502 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:503 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:508 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:508 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:515 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:520 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:520 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:521 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:525 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:530 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:31:530 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:531 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:535 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:536 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:540 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:541 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:31:546 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:547 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:31:550 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:551 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:560 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:561 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:571 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:572 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:575 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:580 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:581 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:584 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 3 ms - 39 
+2026-12-23 06:48:31:588 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:590 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:596 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:597 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:603 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:604 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:616 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:617 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:628 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:629 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:638 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:648 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:652 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:653 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:660 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:661 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:671 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:672 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:677 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:677 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:681 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:682 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:689 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:690 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:698 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:700 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:705 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:710 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:711 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:714 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 3 ms - 39 
+2026-12-23 06:48:31:722 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:724 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:726 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:727 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:731 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:734 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:735 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:738 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:31:738 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:742 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:742 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:746 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:31:747 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:749 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:31:751 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:752 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:759 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:760 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:766 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:773 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 3 ms - 39 
+2026-12-23 06:48:31:777 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:779 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:786 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:787 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:791 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:792 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:31:795 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:796 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:800 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:803 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:806 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:807 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:811 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:812 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:31:816 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:821 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:821 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:822 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:826 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:827 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:830 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:831 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:835 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:836 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:31:849 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:850 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:854 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:856 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:863 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:864 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:868 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:871 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:880 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:882 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:889 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:890 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:896 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:897 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:912 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:913 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:923 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:924 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:931 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:934 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:31:942 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:946 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:965 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:967 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:977 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:979 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:986 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:31:988 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:31:996 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:002 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:003 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:003 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:011 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:011 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:016 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:017 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:023 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:024 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:031 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:031 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:035 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:036 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:042 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:043 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:047 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:050 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:052 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:053 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:057 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:057 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:060 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:061 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:064 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:068 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:069 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:074 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:32:075 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:078 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:078 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:081 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:081 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:082 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:084 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:085 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:088 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:089 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:092 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:096 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:096 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:097 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:100 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:100 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:107 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:108 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:111 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:114 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:115 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:118 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:119 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:120 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:122 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:125 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:126 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:129 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:131 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:138 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:145 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:146 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:150 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:151 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:155 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:157 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:158 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:160 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:161 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:162 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:168 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:173 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:175 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:176 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:181 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:185 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:187 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:188 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:192 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:195 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:199 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:203 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:204 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:205 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:212 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:214 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:217 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:218 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:220 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:222 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:224 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:226 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:229 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:230 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:233 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:234 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:237 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:237 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:243 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:244 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:249 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:250 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:253 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:254 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:257 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:259 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:261 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:262 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:267 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:268 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:271 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:273 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:275 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:277 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:32:280 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:281 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:284 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:284 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:287 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:289 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:292 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:293 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:296 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:296 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:302 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:304 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:315 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:316 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:324 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:326 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:334 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:334 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:339 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:340 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:342 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:346 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:348 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:350 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:352 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:357 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:358 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:359 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:363 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:363 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:366 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:366 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:371 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:372 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:375 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:376 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:379 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:380 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:381 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:383 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:384 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:385 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:387 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:388 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:390 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:391 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:393 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:395 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:396 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:397 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:398 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:399 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:402 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:402 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:405 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:405 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:409 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:411 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:412 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:413 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:418 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:419 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:423 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:423 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:427 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:427 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:432 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:433 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:436 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:437 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:439 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:440 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:442 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:443 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:447 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:447 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:453 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:454 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:456 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:457 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:459 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:462 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 3 ms - 39 
+2026-12-23 06:48:32:465 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:466 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:469 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:471 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:32:475 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:477 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:478 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:479 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:480 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:481 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:484 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:485 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:487 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:487 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:490 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:490 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:493 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:495 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:496 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:496 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:498 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:499 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:502 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:502 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:505 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:505 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:512 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:513 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:515 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:516 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:519 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:520 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:522 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:523 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:526 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:527 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:530 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:530 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:533 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:536 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:32:539 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:539 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:544 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:545 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:547 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:547 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:553 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:554 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:557 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:558 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:561 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:563 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:566 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:568 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:571 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:572 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:574 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:577 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:577 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:578 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:580 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:583 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:583 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:584 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:586 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:587 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:589 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:590 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:593 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:594 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:596 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:597 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:600 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:601 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:606 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:606 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:610 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:612 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 2 ms - 39 
+2026-12-23 06:48:32:615 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:616 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:619 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:620 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:622 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:622 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:625 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:626 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:628 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:629 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:632 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:632 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:634 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:635 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:638 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:639 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:640 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:642 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:643 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:644 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:646 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:647 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:650 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:651 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:652 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:653 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:655 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:655 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:659 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:659 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:665 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:666 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:669 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:669 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:672 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:672 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:674 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:675 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:677 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:677 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:680 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:680 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:683 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:684 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:690 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:692 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:696 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:696 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:700 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:701 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:705 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:706 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:708 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:708 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:711 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:711 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:713 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:716 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:716 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:717 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:721 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:722 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:726 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:727 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:729 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:730 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:734 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:735 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:737 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:737 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:744 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:745 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:749 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:750 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:757 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:758 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:765 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:766 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:769 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:770 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:775 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:777 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:779 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:782 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:787 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:789 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:792 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:793 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:797 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:797 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:800 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:801 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:805 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:806 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:812 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:812 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:814 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:816 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:822 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:825 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 3 ms - 39 
+2026-12-23 06:48:32:828 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:829 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:833 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:833 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:837 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:839 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:842 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:846 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:849 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:850 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:856 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:857 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:859 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:860 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:864 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:864 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:866 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:867 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:870 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:871 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:874 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:874 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:876 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:876 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 0 ms - 39 
+2026-12-23 06:48:32:878 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:880 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:887 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:889 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:891 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:892 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:894 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:896 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:898 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:900 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:32:902 [99dd8da8][HTTP] --> GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context {}
+2026-12-23 06:48:32:905 [99dd8da8][HTTP] <-- GET /session/99dd8da8-e1a6-4eea-810f-965cb17996cf/context 200 1 ms - 39 
+2026-12-23 06:48:33:459 [99dd8da8][HTTP] --> DELETE /session/99dd8da8-e1a6-4eea-810f-965cb17996cf {}
+2026-12-23 06:48:33:460 [99dd8da8][AppiumDriver@9462] Removing session 99dd8da8-e1a6-4eea-810f-965cb17996cf from our master session list
+2026-12-23 06:48:33:903 [99dd8da8][38;5;-55m[AndroidUiautomator2Driver@4bdd] Restoring hidden api policy to the device default configuration
+2026-12-23 06:48:33:980 [99dd8da8][HTTP] <-- DELETE /session/99dd8da8-e1a6-4eea-810f-965cb17996cf 200 521 ms - 14 

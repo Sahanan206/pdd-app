@@ -1,16 +1,16 @@
 {
   "suite_key": "selenium",
   "report_title": "SmartLab Selenium Web Automation 300 Test Execution Report",
-  "generated_at": "2026-12-23 06:34:41",
-  "environment": "GitHub Actions CI (Ubuntu / Run #29)",
+  "generated_at": "2026-12-23 06:54:02",
+  "environment": "GitHub Actions CI (Ubuntu / Run #30)",
   "summary": {
     "total": 300,
     "executed": 300,
-    "passed": 300,
-    "failed": 0,
+    "passed": 299,
+    "failed": 1,
     "skipped": 0,
-    "pass_rate": 100.0,
-    "total_duration_s": 686.96
+    "pass_rate": 99.67,
+    "total_duration_s": 690.68
   },
   "records": [
     {
@@ -27,12 +27,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Blocker",
-      "Execution Time": 748.97,
+      "Execution Time": 770.73,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:7",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-LAUNCH-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-002",
@@ -48,12 +48,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2.86,
+      "Execution Time": 2.87,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:7",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-LAUNCH-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-003",
@@ -69,12 +69,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2.32,
+      "Execution Time": 2.37,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-LAUNCH-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-004",
@@ -90,12 +90,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2.27,
+      "Execution Time": 2.29,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:48",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-005",
@@ -111,12 +111,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 3.46,
+      "Execution Time": 2.26,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:72",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-006",
@@ -132,12 +132,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2.44,
+      "Execution Time": 2.3,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:13",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-007",
@@ -153,12 +153,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2.38,
+      "Execution Time": 2.55,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:18",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-008",
@@ -174,12 +174,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 19.84,
+      "Execution Time": 44.08,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:141",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BRAND-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-009",
@@ -195,12 +195,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 14.71,
+      "Execution Time": 17.34,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:141",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BRAND-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-010",
@@ -216,12 +216,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 14.85,
+      "Execution Time": 16.0,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:141",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BRAND-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-011",
@@ -237,12 +237,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 17.15,
+      "Execution Time": 23.74,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:142",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BRAND-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-012",
@@ -258,12 +258,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 32.35,
+      "Execution Time": 32.23,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:145",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BRAND-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-013",
@@ -279,12 +279,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 19.4,
+      "Execution Time": 20.24,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:269",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-COMP-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-014",
@@ -300,12 +300,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 0.74,
+      "Execution Time": 0.8,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:1-269",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-REL-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-015",
@@ -321,12 +321,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 5.13,
+      "Execution Time": 5.97,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-REL-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-016",
@@ -342,12 +342,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Blocker",
-      "Execution Time": 1.41,
+      "Execution Time": 1.76,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "Streamlit core",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-HEALTH-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-017",
@@ -363,12 +363,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 0.91,
+      "Execution Time": 1.08,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "Streamlit core",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-HEALTH-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-018",
@@ -384,12 +384,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 8.01,
+      "Execution Time": 8.35,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:15",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-019",
@@ -405,12 +405,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 1033.41,
+      "Execution Time": 1046.35,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "Streamlit sidebar",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-020",
@@ -426,12 +426,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 7.76,
+      "Execution Time": 7.77,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:144",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-021",
@@ -447,12 +447,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2.62,
+      "Execution Time": 2.66,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:45",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-022",
@@ -468,12 +468,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2.42,
+      "Execution Time": 2.46,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:51",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-023",
@@ -489,12 +489,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2.43,
+      "Execution Time": 2.45,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:16",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-024",
@@ -510,12 +510,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 4.99,
+      "Execution Time": 4.88,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:16-17",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-025",
@@ -531,12 +531,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 4.78,
+      "Execution Time": 6.18,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UI-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-026",
@@ -552,12 +552,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Blocker",
-      "Execution Time": 8.1,
+      "Execution Time": 8.56,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-027",
@@ -573,12 +573,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 26.74,
+      "Execution Time": 29.42,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:138",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-028",
@@ -594,12 +594,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 745.6,
+      "Execution Time": 777.85,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143,155",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-029",
@@ -615,12 +615,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 25.84,
+      "Execution Time": 26.67,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-030",
@@ -636,12 +636,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1534.96,
+      "Execution Time": 1597.63,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-031",
@@ -657,12 +657,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1523.85,
+      "Execution Time": 1553.03,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-032",
@@ -678,12 +678,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1524.2,
+      "Execution Time": 1544.36,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-033",
@@ -699,12 +699,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2031.86,
+      "Execution Time": 2064.73,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-034",
@@ -720,12 +720,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2023.23,
+      "Execution Time": 2016.32,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-035",
@@ -741,12 +741,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2024.78,
+      "Execution Time": 2040.38,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-036",
@@ -762,12 +762,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2038.04,
+      "Execution Time": 2034.35,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-012",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-037",
@@ -783,12 +783,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2040.12,
+      "Execution Time": 2042.64,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-013",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-038",
@@ -804,12 +804,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2025.09,
+      "Execution Time": 2036.71,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-014",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-039",
@@ -825,12 +825,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2029.49,
+      "Execution Time": 1537.98,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-015",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-040",
@@ -846,12 +846,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2042.66,
+      "Execution Time": 2040.52,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-016",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-041",
@@ -867,12 +867,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2061.81,
+      "Execution Time": 1561.56,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-017",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-042",
@@ -888,12 +888,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2034.42,
+      "Execution Time": 1523.26,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-018",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-043",
@@ -909,12 +909,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1544.94,
+      "Execution Time": 2050.66,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-019",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-044",
@@ -930,12 +930,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2037.0,
+      "Execution Time": 1541.8,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-020",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-045",
@@ -951,12 +951,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2050.28,
+      "Execution Time": 2060.02,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-021",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-046",
@@ -972,12 +972,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1503.32,
+      "Execution Time": 1513.56,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-022",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-047",
@@ -993,12 +993,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2040.88,
+      "Execution Time": 2052.04,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-023",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-048",
@@ -1014,12 +1014,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2051.21,
+      "Execution Time": 1559.45,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-024",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-049",
@@ -1035,12 +1035,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2048.9,
+      "Execution Time": 2061.11,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-025",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-050",
@@ -1056,12 +1056,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 8092.06,
+      "Execution Time": 8605.51,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:138-268",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-026",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-051",
@@ -1077,12 +1077,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1754.06,
+      "Execution Time": 1767.91,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-027",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-052",
@@ -1098,12 +1098,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 4120.24,
+      "Execution Time": 3639.85,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:140",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-028",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-053",
@@ -1119,12 +1119,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 1795.77,
+      "Execution Time": 1798.59,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:143",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-054",
@@ -1140,12 +1140,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 482.93,
+      "Execution Time": 485.78,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:155,177",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-029",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-055",
@@ -1161,12 +1161,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1021.97,
+      "Execution Time": 1029.5,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:239",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-NAV-030",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-056",
@@ -1182,12 +1182,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 1026.69,
+      "Execution Time": 1028.83,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:156",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-057",
@@ -1203,12 +1203,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 16.21,
+      "Execution Time": 16.17,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:156",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-058",
@@ -1224,12 +1224,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 16.29,
+      "Execution Time": 15.72,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:156",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-059",
@@ -1245,12 +1245,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 14.75,
+      "Execution Time": 14.68,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:156",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-060",
@@ -1266,12 +1266,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 32.5,
+      "Execution Time": 33.49,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:157,162",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-061",
@@ -1287,12 +1287,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 10.32,
+      "Execution Time": 10.37,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:158-161",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-062",
@@ -1308,12 +1308,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 34.53,
+      "Execution Time": 34.08,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:159",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-063",
@@ -1329,12 +1329,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 38.01,
+      "Execution Time": 30.45,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:159",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-064",
@@ -1350,12 +1350,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 32.4,
+      "Execution Time": 30.55,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:159",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-065",
@@ -1371,12 +1371,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 30.8,
+      "Execution Time": 30.2,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:159",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-066",
@@ -1392,12 +1392,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 9.91,
+      "Execution Time": 10.34,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:163-174",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-067",
@@ -1413,12 +1413,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 38.47,
+      "Execution Time": 38.71,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:163-174",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-012",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-068",
@@ -1434,12 +1434,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 54.73,
+      "Execution Time": 37.42,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:163-174",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-013",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-069",
@@ -1455,12 +1455,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 37.04,
+      "Execution Time": 47.34,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:163-174",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-014",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-070",
@@ -1476,12 +1476,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 38.68,
+      "Execution Time": 38.58,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:163-174",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-015",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-071",
@@ -1497,12 +1497,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 10.11,
+      "Execution Time": 10.23,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:164-167",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-016",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-072",
@@ -1518,12 +1518,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 9.67,
+      "Execution Time": 10.48,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:164-167",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-017",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-073",
@@ -1539,12 +1539,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 9.69,
+      "Execution Time": 10.13,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:164-167",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-018",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-074",
@@ -1560,12 +1560,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 10.03,
+      "Execution Time": 9.83,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:164-167",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-019",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-075",
@@ -1581,12 +1581,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 23.67,
+      "Execution Time": 22.79,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:175",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-020",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-076",
@@ -1602,12 +1602,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 11.57,
+      "Execution Time": 9.96,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:158",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-021",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-077",
@@ -1623,12 +1623,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 10.55,
+      "Execution Time": 9.17,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:169-174",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-022",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-078",
@@ -1644,12 +1644,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 25.0,
+      "Execution Time": 15.7,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:155-175",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-023",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-079",
@@ -1665,12 +1665,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 22.21,
+      "Execution Time": 10.12,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:38",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-024",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-080",
@@ -1686,12 +1686,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 19.02,
+      "Execution Time": 10.15,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:25",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-DASH-025",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-081",
@@ -1707,12 +1707,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 1529.57,
+      "Execution Time": 1500.77,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:178",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-082",
@@ -1728,12 +1728,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 11.82,
+      "Execution Time": 11.56,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:181-187",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-083",
@@ -1749,12 +1749,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 26.46,
+      "Execution Time": 27.29,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:181",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-084",
@@ -1770,12 +1770,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 29.4,
+      "Execution Time": 31.1,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:182",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-085",
@@ -1791,12 +1791,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 37.71,
+      "Execution Time": 38.39,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:183",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-086",
@@ -1812,12 +1812,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 58.6,
+      "Execution Time": 45.26,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:184",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-087",
@@ -1833,12 +1833,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 52.61,
+      "Execution Time": 59.51,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:185",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-088",
@@ -1854,12 +1854,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 59.08,
+      "Execution Time": 91.68,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:186",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-089",
@@ -1875,12 +1875,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2037.53,
+      "Execution Time": 2042.96,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:188",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-090",
@@ -1896,12 +1896,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 22.55,
+      "Execution Time": 30.65,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:200",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-091",
@@ -1917,12 +1917,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Blocker",
-      "Execution Time": 2712.89,
+      "Execution Time": 2723.08,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-092",
@@ -1938,12 +1938,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 54.33,
+      "Execution Time": 55.64,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:195-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-012",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-093",
@@ -1959,12 +1959,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6.26,
+      "Execution Time": 6.4,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:197-198",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-013",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-094",
@@ -1980,12 +1980,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 291.14,
+      "Execution Time": 295.16,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:199",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-014",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-095",
@@ -2001,12 +2001,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6714.48,
+      "Execution Time": 6798.08,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-015",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-096",
@@ -2022,12 +2022,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6705.36,
+      "Execution Time": 6695.25,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-016",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-097",
@@ -2043,12 +2043,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6662.32,
+      "Execution Time": 6687.6,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-017",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-098",
@@ -2064,12 +2064,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6663.45,
+      "Execution Time": 6693.87,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-018",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-099",
@@ -2085,12 +2085,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6661.97,
+      "Execution Time": 6695.85,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-019",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-100",
@@ -2106,12 +2106,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6657.06,
+      "Execution Time": 6709.98,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-020",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-101",
@@ -2127,12 +2127,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6678.69,
+      "Execution Time": 6655.53,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-021",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-102",
@@ -2148,12 +2148,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6692.29,
+      "Execution Time": 6646.91,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-022",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-103",
@@ -2169,12 +2169,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6666.12,
+      "Execution Time": 6612.72,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-023",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-104",
@@ -2190,12 +2190,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6639.65,
+      "Execution Time": 6620.43,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-024",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-105",
@@ -2211,12 +2211,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6624.78,
+      "Execution Time": 6638.97,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-025",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-106",
@@ -2232,12 +2232,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6626.88,
+      "Execution Time": 6628.08,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-026",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-107",
@@ -2253,12 +2253,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6644.11,
+      "Execution Time": 6609.41,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-027",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-108",
@@ -2274,12 +2274,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6650.7,
+      "Execution Time": 6628.58,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-028",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-109",
@@ -2295,12 +2295,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6630.14,
+      "Execution Time": 6624.99,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-029",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-110",
@@ -2316,12 +2316,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6611.38,
+      "Execution Time": 6661.31,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-030",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-111",
@@ -2337,12 +2337,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6647.72,
+      "Execution Time": 6634.07,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-031",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-112",
@@ -2358,12 +2358,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6644.27,
+      "Execution Time": 6638.59,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-032",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-113",
@@ -2379,12 +2379,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6680.92,
+      "Execution Time": 6722.26,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-033",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-114",
@@ -2400,12 +2400,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6640.4,
+      "Execution Time": 6642.92,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-034",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-115",
@@ -2421,12 +2421,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6623.45,
+      "Execution Time": 6623.48,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-035",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-116",
@@ -2442,12 +2442,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6665.0,
+      "Execution Time": 6660.43,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-036",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-117",
@@ -2463,12 +2463,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6688.13,
+      "Execution Time": 6657.18,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-037",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-118",
@@ -2484,12 +2484,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6708.61,
+      "Execution Time": 6643.18,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:189-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-038",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-119",
@@ -2505,12 +2505,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2576.24,
+      "Execution Time": 2571.81,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:181",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-039",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-120",
@@ -2526,12 +2526,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2576.68,
+      "Execution Time": 2584.52,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:181",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-040",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-121",
@@ -2547,12 +2547,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2614.74,
+      "Execution Time": 2602.56,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:183",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-041",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-122",
@@ -2568,12 +2568,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2623.35,
+      "Execution Time": 2616.73,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:185",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-042",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-123",
@@ -2589,12 +2589,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 4102.28,
+      "Execution Time": 4096.3,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:188-196",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-043",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-124",
@@ -2610,12 +2610,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 4688.04,
+      "Execution Time": 4659.28,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:177-187",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-044",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-125",
@@ -2631,12 +2631,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2668.54,
+      "Execution Time": 2677.77,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:181",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-045",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-126",
@@ -2652,12 +2652,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2694.26,
+      "Execution Time": 2658.68,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:181",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-046",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-127",
@@ -2673,12 +2673,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2700.76,
+      "Execution Time": 2690.87,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:183",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-047",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-128",
@@ -2694,12 +2694,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2715.65,
+      "Execution Time": 2733.05,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:185",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-048",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-129",
@@ -2715,12 +2715,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2667.69,
+      "Execution Time": 2639.52,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:181",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-049",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-130",
@@ -2736,12 +2736,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 2005.64,
+      "Execution Time": 2002.48,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:179-187",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-BUF-050",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-131",
@@ -2757,12 +2757,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 2066.32,
+      "Execution Time": 1551.26,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:203",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-132",
@@ -2778,12 +2778,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 341.28,
+      "Execution Time": 339.14,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-210",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-133",
@@ -2799,12 +2799,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2047.02,
+      "Execution Time": 1528.8,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:217-218",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-134",
@@ -2820,12 +2820,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1894.26,
+      "Execution Time": 1885.63,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-135",
@@ -2841,12 +2841,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1876.87,
+      "Execution Time": 1867.46,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-136",
@@ -2862,12 +2862,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1884.98,
+      "Execution Time": 1869.29,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-137",
@@ -2883,12 +2883,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1886.57,
+      "Execution Time": 1865.32,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-138",
@@ -2904,12 +2904,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1885.73,
+      "Execution Time": 1885.28,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-139",
@@ -2925,12 +2925,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1873.9,
+      "Execution Time": 1866.38,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-140",
@@ -2946,12 +2946,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1891.06,
+      "Execution Time": 1866.22,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-141",
@@ -2967,12 +2967,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1888.52,
+      "Execution Time": 1879.33,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-142",
@@ -2988,12 +2988,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1901.2,
+      "Execution Time": 1877.13,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-012",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-143",
@@ -3009,12 +3009,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1891.1,
+      "Execution Time": 1875.47,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-013",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-144",
@@ -3030,12 +3030,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1899.91,
+      "Execution Time": 1882.07,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-014",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-145",
@@ -3051,12 +3051,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1913.59,
+      "Execution Time": 1887.4,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-015",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-146",
@@ -3072,12 +3072,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1879.08,
+      "Execution Time": 1875.87,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-016",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-147",
@@ -3093,12 +3093,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1903.88,
+      "Execution Time": 1873.86,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-017",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-148",
@@ -3114,12 +3114,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1901.22,
+      "Execution Time": 1887.1,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-018",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-149",
@@ -3135,12 +3135,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1902.84,
+      "Execution Time": 1875.74,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-019",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-150",
@@ -3156,12 +3156,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1886.9,
+      "Execution Time": 1876.18,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-020",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-151",
@@ -3177,12 +3177,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2128.4,
+      "Execution Time": 1870.24,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-021",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-152",
@@ -3198,12 +3198,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1928.51,
+      "Execution Time": 1883.32,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-022",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-153",
@@ -3219,12 +3219,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1893.63,
+      "Execution Time": 1891.88,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:204-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-023",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-154",
@@ -3240,12 +3240,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 910.36,
+      "Execution Time": 905.64,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:213-214",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-024",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-155",
@@ -3261,12 +3261,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 915.3,
+      "Execution Time": 910.19,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:213-214",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-025",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-156",
@@ -3282,12 +3282,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 916.64,
+      "Execution Time": 914.87,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:213-214",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-026",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-157",
@@ -3303,12 +3303,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 915.07,
+      "Execution Time": 916.48,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:213-214",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-027",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-158",
@@ -3324,12 +3324,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 920.47,
+      "Execution Time": 916.75,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:213-214",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-028",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-159",
@@ -3345,12 +3345,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1880.15,
+      "Execution Time": 1876.96,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-029",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-160",
@@ -3366,12 +3366,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1897.82,
+      "Execution Time": 1892.47,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-030",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-161",
@@ -3387,12 +3387,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1889.34,
+      "Execution Time": 1884.13,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-031",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-162",
@@ -3408,12 +3408,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1899.93,
+      "Execution Time": 1892.6,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-032",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-163",
@@ -3429,12 +3429,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1896.2,
+      "Execution Time": 1894.7,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-033",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-164",
@@ -3450,12 +3450,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1230.72,
+      "Execution Time": 1237.82,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-034",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-165",
@@ -3471,12 +3471,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1226.69,
+      "Execution Time": 1228.16,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-035",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-166",
@@ -3492,12 +3492,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1229.39,
+      "Execution Time": 1234.15,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-036",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-167",
@@ -3513,12 +3513,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1236.06,
+      "Execution Time": 1234.19,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-037",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-168",
@@ -3534,12 +3534,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1234.02,
+      "Execution Time": 1233.41,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-038",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-169",
@@ -3555,12 +3555,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1860.44,
+      "Execution Time": 1860.11,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-039",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-170",
@@ -3576,12 +3576,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1870.57,
+      "Execution Time": 1863.69,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-040",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-171",
@@ -3597,12 +3597,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1884.76,
+      "Execution Time": 1866.99,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-041",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-172",
@@ -3618,12 +3618,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1904.21,
+      "Execution Time": 1882.07,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-042",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-173",
@@ -3639,12 +3639,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1874.87,
+      "Execution Time": 1881.52,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-043",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-174",
@@ -3660,12 +3660,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2598.97,
+      "Execution Time": 2594.84,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216-218",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-044",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-175",
@@ -3681,12 +3681,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2499.86,
+      "Execution Time": 2491.8,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:213-218",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-045",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-176",
@@ -3698,16 +3698,16 @@
       "Test Steps": "1. Select Concentration.\n2. Navigate to Overview then back.\n3. Verify default 0.001 g.",
       "Test Input": "Concentration -> Overview -> Unit Converter",
       "Expected Result": "Resets to Mass / mg -> g",
-      "Actual Result": "Re-entering Unit Converter restored default Mass (mg -> g) state",
-      "Execution Status": "PASS",
+      "Actual Result": "Assertion/Runtime failure: StaleElementReferenceException: Message: stale element reference: stale element not found in the current frame\n  (Session info: chrome=159.0.8154.58); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception\nStacktrace:\n#0 0x56273363feca <unknown>\n#1 0x562732e45275 <unknown>\n#2 0x562732e4a80f <unknown>\n#3 0x562732e4c7fa <unknown>\n#4 0x562732e4c8c3 <unknown>\n#5 0x562732e83d10 <unknown>\n#6 0x562732e7efe3 <unknown>\n#7 0x562732e7ef89 <unknown>\n#8 0x562732ec3233 <unknown>\n#9 0x562732ec2a49 <unknown>\n#10 0x562732e7e617 <unknown>\n#11 0x562732e7d92f <unknown>\n#12 0x562732e7e401 <unknown>\n#13 0x5627335fa28c <unknown>\n#14 0x56273360240b <unknown>\n#15 0x5627335eb5e5 <unknown>\n#16 0x56273360303e <unknown>\n#17 0x5627335d3389 <unknown>\n#18 0x56273362a5a8 <unknown>\n#19 0x56273362a749 <unknown>\n#20 0x56273363e562 <unknown>\n#21 0x7fa25f4abf2b <unknown>\n#22 0x7fa25f53f65c <unknown>\n",
+      "Execution Status": "FAIL",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 4183.88,
-      "Evidence": "Chrome headless DOM + calculation check",
+      "Execution Time": 3802.63,
+      "Evidence": "qa/evidence/screenshots/SEL-176_FAIL.png",
       "Traceability": "web/app.py:202-218",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-046",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-177",
@@ -3723,12 +3723,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2166.03,
+      "Execution Time": 2656.61,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-047",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-178",
@@ -3744,12 +3744,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 2029.45,
+      "Execution Time": 2021.69,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:202-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-048",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-179",
@@ -3765,12 +3765,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2028.96,
+      "Execution Time": 2025.46,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:216",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-049",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-180",
@@ -3786,12 +3786,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 1511.56,
+      "Execution Time": 2015.32,
       "Evidence": "Chrome headless DOM + calculation check",
       "Traceability": "web/app.py:211-219",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-UC-050",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-181",
@@ -3807,12 +3807,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 2047.31,
+      "Execution Time": 2049.0,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:222",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-182",
@@ -3828,12 +3828,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 303.94,
+      "Execution Time": 301.31,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:223,226",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-183",
@@ -3849,12 +3849,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Blocker",
-      "Execution Time": 2044.76,
+      "Execution Time": 2031.23,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-184",
@@ -3870,12 +3870,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2651.08,
+      "Execution Time": 2660.74,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:223-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-185",
@@ -3891,12 +3891,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2680.88,
+      "Execution Time": 2668.34,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:223-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-186",
@@ -3912,12 +3912,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2670.43,
+      "Execution Time": 2678.6,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:223-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-187",
@@ -3933,12 +3933,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2663.36,
+      "Execution Time": 2674.05,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:223-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-188",
@@ -3954,12 +3954,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 17.83,
+      "Execution Time": 19.09,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:232",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-189",
@@ -3975,12 +3975,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 21.48,
+      "Execution Time": 22.76,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:233",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-190",
@@ -3996,12 +3996,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2035.29,
+      "Execution Time": 2035.12,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:234",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-191",
@@ -4017,12 +4017,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 2676.09,
+      "Execution Time": 2179.14,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:234-237",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-192",
@@ -4034,16 +4034,16 @@
       "Test Steps": "1. Click 'Download media record CSV'.\n2. Validate header schema, mass, and Created timestamp.",
       "Test Input": "smartlab_media_preparation.csv",
       "Expected Result": "Valid 1-row CSV with exact headers and timestamp",
-      "Actual Result": "Media CSV verified: ['LB Broth (illustrative)', '25.0', '0.5', '12.5', '2026-12-23 06:29']",
+      "Actual Result": "Media CSV verified: ['LB Broth (illustrative)', '25.0', '0.5', '12.5', '2026-12-23 06:48']",
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 286.71,
+      "Execution Time": 290.11,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:235-237",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-012",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-193",
@@ -4059,12 +4059,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3944.39,
+      "Execution Time": 3473.35,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-013",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-194",
@@ -4080,12 +4080,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3921.29,
+      "Execution Time": 3428.47,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-014",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-195",
@@ -4101,12 +4101,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3935.64,
+      "Execution Time": 3442.8,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-015",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-196",
@@ -4122,12 +4122,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3945.48,
+      "Execution Time": 3439.87,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-016",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-197",
@@ -4143,12 +4143,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3448.44,
+      "Execution Time": 3979.7,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-017",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-198",
@@ -4164,12 +4164,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3950.96,
+      "Execution Time": 3455.41,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-018",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-199",
@@ -4185,12 +4185,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3950.45,
+      "Execution Time": 3474.48,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-019",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-200",
@@ -4206,12 +4206,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3926.83,
+      "Execution Time": 3968.52,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-020",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-201",
@@ -4227,12 +4227,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3448.98,
+      "Execution Time": 3972.88,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-021",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-202",
@@ -4248,12 +4248,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3923.32,
+      "Execution Time": 3964.02,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-022",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-203",
@@ -4269,12 +4269,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2693.68,
+      "Execution Time": 2214.3,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-023",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-204",
@@ -4290,12 +4290,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2713.27,
+      "Execution Time": 2717.8,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:229",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-024",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-205",
@@ -4311,12 +4311,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2697.84,
+      "Execution Time": 2713.47,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-025",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-206",
@@ -4332,12 +4332,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2586.07,
+      "Execution Time": 2094.8,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-026",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-207",
@@ -4353,12 +4353,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2628.68,
+      "Execution Time": 2611.94,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:229",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-027",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-208",
@@ -4370,16 +4370,16 @@
       "Test Steps": "1. Select Nutrient Agar, set 2.0 L.\n2. Create record and download CSV.",
       "Test Input": "Nutrient Agar | 2.0 L",
       "Expected Result": "CSV row records Nutrient Agar and 56.0 g",
-      "Actual Result": "Custom selection CSV verified: ['Nutrient Agar (illustrative)', '28.0', '2.0', '56.0', '2026-12-23 06:30']",
+      "Actual Result": "Custom selection CSV verified: ['Nutrient Agar (illustrative)', '28.0', '2.0', '56.0', '2026-12-23 06:49']",
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 3954.29,
+      "Execution Time": 3706.0,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:234-237",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-028",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-209",
@@ -4395,12 +4395,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 3420.32,
+      "Execution Time": 3391.23,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:226-227",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-029",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-210",
@@ -4416,12 +4416,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 4701.35,
+      "Execution Time": 4697.63,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:221-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-030",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-211",
@@ -4437,12 +4437,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2714.04,
+      "Execution Time": 2718.69,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-031",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-212",
@@ -4458,12 +4458,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2669.87,
+      "Execution Time": 2173.32,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:227",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-032",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-213",
@@ -4479,12 +4479,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 3981.64,
+      "Execution Time": 3993.13,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:234-237",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-033",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-214",
@@ -4500,12 +4500,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 2037.99,
+      "Execution Time": 2040.02,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:234",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-034",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-215",
@@ -4521,12 +4521,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 2021.64,
+      "Execution Time": 2021.68,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:224-231",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-MED-035",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-216",
@@ -4542,12 +4542,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 2052.38,
+      "Execution Time": 2056.4,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:240",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-217",
@@ -4563,12 +4563,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 11.84,
+      "Execution Time": 11.95,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:243-249",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-218",
@@ -4584,12 +4584,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 22.06,
+      "Execution Time": 23.17,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:243",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-219",
@@ -4605,12 +4605,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 29.74,
+      "Execution Time": 29.59,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:244",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-220",
@@ -4626,12 +4626,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 36.07,
+      "Execution Time": 36.69,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:245",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-221",
@@ -4647,12 +4647,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 43.87,
+      "Execution Time": 45.08,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:246",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-222",
@@ -4668,12 +4668,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 49.57,
+      "Execution Time": 52.05,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:247",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-223",
@@ -4689,12 +4689,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 56.31,
+      "Execution Time": 92.02,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:248",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-224",
@@ -4710,12 +4710,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2048.83,
+      "Execution Time": 2039.42,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:252",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-225",
@@ -4731,12 +4731,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Blocker",
-      "Execution Time": 3276.7,
+      "Execution Time": 3279.39,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:252-260",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-226",
@@ -4752,12 +4752,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 43.99,
+      "Execution Time": 44.58,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:261-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-227",
@@ -4773,12 +4773,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 39.99,
+      "Execution Time": 41.27,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-012",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-228",
@@ -4794,12 +4794,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 288.3,
+      "Execution Time": 284.96,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:256,266",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-013",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-229",
@@ -4815,12 +4815,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2685.1,
+      "Execution Time": 2695.43,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-014",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-230",
@@ -4836,12 +4836,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 2682.42,
+      "Execution Time": 2685.29,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:250-252",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-015",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-231",
@@ -4857,12 +4857,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-Critical",
       "Severity": "Major",
-      "Execution Time": 2678.22,
+      "Execution Time": 2687.77,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:250-251",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-016",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-232",
@@ -4878,12 +4878,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 650.06,
+      "Execution Time": 663.33,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:250-252",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-017",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-233",
@@ -4899,12 +4899,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2694.92,
+      "Execution Time": 2716.02,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:243",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-018",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-234",
@@ -4920,12 +4920,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2735.9,
+      "Execution Time": 2751.53,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:247",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-019",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-235",
@@ -4941,12 +4941,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2752.62,
+      "Execution Time": 2819.14,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:248",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-020",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-236",
@@ -4962,12 +4962,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6628.92,
+      "Execution Time": 6688.49,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-021",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-237",
@@ -4983,12 +4983,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6653.51,
+      "Execution Time": 6725.39,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-022",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-238",
@@ -5004,12 +5004,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6677.45,
+      "Execution Time": 6724.48,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-023",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-239",
@@ -5025,12 +5025,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6672.6,
+      "Execution Time": 6645.42,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-024",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-240",
@@ -5046,12 +5046,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6692.81,
+      "Execution Time": 6657.87,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-025",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-241",
@@ -5067,12 +5067,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6645.58,
+      "Execution Time": 6615.99,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-026",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-242",
@@ -5088,12 +5088,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 6688.13,
+      "Execution Time": 6659.46,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-027",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-243",
@@ -5109,12 +5109,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6682.71,
+      "Execution Time": 6655.49,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-028",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-244",
@@ -5130,12 +5130,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6677.89,
+      "Execution Time": 6707.8,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-029",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-245",
@@ -5151,12 +5151,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6649.85,
+      "Execution Time": 6597.64,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-030",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-246",
@@ -5172,12 +5172,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6671.35,
+      "Execution Time": 6619.53,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-031",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-247",
@@ -5193,12 +5193,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6655.98,
+      "Execution Time": 6631.84,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-032",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-248",
@@ -5214,12 +5214,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6665.17,
+      "Execution Time": 6601.28,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-033",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-249",
@@ -5235,12 +5235,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6666.75,
+      "Execution Time": 6617.58,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-034",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-250",
@@ -5256,12 +5256,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 6647.88,
+      "Execution Time": 6626.66,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:253-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-035",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-251",
@@ -5277,12 +5277,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 3638.29,
+      "Execution Time": 3382.94,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:256,266",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-036",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-252",
@@ -5298,12 +5298,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2605.95,
+      "Execution Time": 2606.5,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:243",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-037",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-253",
@@ -5319,12 +5319,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2601.92,
+      "Execution Time": 2599.49,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:244",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-038",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-254",
@@ -5340,12 +5340,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2623.89,
+      "Execution Time": 2614.01,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:245",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-039",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-255",
@@ -5361,12 +5361,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2633.85,
+      "Execution Time": 2681.19,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:246",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-040",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-256",
@@ -5382,12 +5382,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2697.7,
+      "Execution Time": 2668.64,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:247",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-041",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-257",
@@ -5403,12 +5403,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2673.64,
+      "Execution Time": 2645.3,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:248",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-042",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-258",
@@ -5424,12 +5424,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 4774.51,
+      "Execution Time": 4738.37,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:239-252",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-043",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-259",
@@ -5445,12 +5445,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2666.37,
+      "Execution Time": 2674.44,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:265",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-044",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-260",
@@ -5466,12 +5466,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1368.98,
+      "Execution Time": 1348.94,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:252-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-045",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-261",
@@ -5487,12 +5487,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2780.81,
+      "Execution Time": 2754.85,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:249",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-046",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-262",
@@ -5508,12 +5508,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2754.73,
+      "Execution Time": 2727.5,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:248",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-047",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-263",
@@ -5529,12 +5529,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2719.31,
+      "Execution Time": 2713.92,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:245",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-048",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-264",
@@ -5550,12 +5550,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 2672.85,
+      "Execution Time": 2660.2,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:262",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-049",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-265",
@@ -5571,12 +5571,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2682.82,
+      "Execution Time": 2657.06,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:243",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-GRW-050",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-266",
@@ -5592,12 +5592,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1534.78,
+      "Execution Time": 2307.44,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:7",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-267",
@@ -5613,12 +5613,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 3222.32,
+      "Execution Time": 3255.7,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:189",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-268",
@@ -5634,12 +5634,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 3039.04,
+      "Execution Time": 2673.53,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:206,218",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-269",
@@ -5655,12 +5655,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2359.04,
+      "Execution Time": 1846.37,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:223-236",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-270",
@@ -5676,12 +5676,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 2311.81,
+      "Execution Time": 2281.16,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:261-264",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-271",
@@ -5697,12 +5697,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 700.03,
+      "Execution Time": 670.44,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:250-251",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-272",
@@ -5718,12 +5718,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1019.52,
+      "Execution Time": 1014.09,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:155-175",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-273",
@@ -5739,12 +5739,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 5.93,
+      "Execution Time": 5.51,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:17",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-274",
@@ -5760,12 +5760,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Trivial",
-      "Execution Time": 13.01,
+      "Execution Time": 12.63,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:269",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-275",
@@ -5781,12 +5781,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2222.37,
+      "Execution Time": 2211.6,
       "Evidence": "Edge headless DOM check",
       "Traceability": "web/app.py:199",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-CB-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-276",
@@ -5802,12 +5802,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 1383.82,
+      "Execution Time": 1377.98,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-277",
@@ -5823,12 +5823,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2014.73,
+      "Execution Time": 1999.8,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-278",
@@ -5844,12 +5844,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2033.42,
+      "Execution Time": 2025.46,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-279",
@@ -5865,12 +5865,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 1733.18,
+      "Execution Time": 1715.03,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-280",
@@ -5886,12 +5886,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3028.02,
+      "Execution Time": 3016.78,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-281",
@@ -5907,12 +5907,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 875.93,
+      "Execution Time": 1373.49,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-282",
@@ -5928,12 +5928,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 1379.9,
+      "Execution Time": 879.79,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-283",
@@ -5949,12 +5949,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 3082.75,
+      "Execution Time": 3040.51,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-284",
@@ -5970,12 +5970,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 1393.1,
+      "Execution Time": 1388.27,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-285",
@@ -5991,12 +5991,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 2016.82,
+      "Execution Time": 2022.64,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:17,158-267",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-286",
@@ -6012,12 +6012,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 1669.75,
+      "Execution Time": 1669.57,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:158",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-287",
@@ -6033,12 +6033,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 338.24,
+      "Execution Time": 334.67,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:16-17",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-RESP-012",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-288",
@@ -6054,12 +6054,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 477.06,
+      "Execution Time": 474.07,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:61,67",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-004",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-289",
@@ -6075,12 +6075,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1016.18,
+      "Execution Time": 1000.36,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:114-124",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-005",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-290",
@@ -6096,12 +6096,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2.47,
+      "Execution Time": 2.55,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:89-96",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-006",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-291",
@@ -6117,12 +6117,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 4073.82,
+      "Execution Time": 4554.77,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:149,156",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-007",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-292",
@@ -6138,12 +6138,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 1030.56,
+      "Execution Time": 1036.4,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:181-187",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-008",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-293",
@@ -6159,12 +6159,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 1017.94,
+      "Execution Time": 1003.85,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:82-88",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-009",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-294",
@@ -6180,12 +6180,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Major",
-      "Execution Time": 1068.52,
+      "Execution Time": 1061.33,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:181-188",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-010",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-295",
@@ -6201,12 +6201,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 520.53,
+      "Execution Time": 523.02,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:213-214",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-A11Y-011",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-296",
@@ -6222,12 +6222,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 775.14,
+      "Execution Time": 766.2,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:7",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-ERR-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-297",
@@ -6243,12 +6243,12 @@
       "Execution Status": "PASS",
       "Priority": "P2-Medium",
       "Severity": "Minor",
-      "Execution Time": 2804.2,
+      "Execution Time": 2804.87,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "Streamlit routing",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-ERR-002",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-298",
@@ -6264,12 +6264,12 @@
       "Execution Status": "PASS",
       "Priority": "P3-Low",
       "Severity": "Minor",
-      "Execution Time": 2835.84,
+      "Execution Time": 2810.15,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-ERR-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-299",
@@ -6285,12 +6285,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 905.25,
+      "Execution Time": 844.84,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "Streamlit WebSocket",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-SESS-001",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     },
     {
       "Test Case ID": "SEL-300",
@@ -6306,12 +6306,12 @@
       "Execution Status": "PASS",
       "Priority": "P1-High",
       "Severity": "Major",
-      "Execution Time": 0.89,
+      "Execution Time": 0.83,
       "Evidence": "Chrome headless DOM check",
       "Traceability": "web/app.py:1-269",
       "Owner": "QA Automation Lead",
       "Requirement ID": "REQ-REL-003",
-      "Environment": "GitHub Actions CI (Ubuntu / Run #29)"
+      "Environment": "GitHub Actions CI (Ubuntu / Run #30)"
     }
   ]
 }

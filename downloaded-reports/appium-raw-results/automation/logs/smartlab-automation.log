@@ -1,0 +1,644 @@
+2026-12-23 06:47:51.048 [main] INFO  org.testng.internal.Utils - [XmlSuite] [WARN] 'parallel' value 'false' is no longer valid, defaulting to 'none'.
+2026-12-23 06:47:51.244 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - Suite started: SmartLab Android Appium 300 E2E Suite
+2026-12-23 06:47:51.264 [main] INFO  com.sahana.smartlab.automation.tests.BaseWebViewTest - === WebView Test Suite Setup ===
+2026-12-23 06:47:51.266 [main] INFO  com.sahana.smartlab.automation.config.ConfigManager - Configuration loaded from config.properties
+2026-12-23 06:47:51.293 [main] INFO  com.sahana.smartlab.automation.drivers.DriverFactory - APK found at: /home/runner/work/pdd-app/pdd-app/mobile/app/build/outputs/apk/debug/app-debug.apk
+2026-12-23 06:47:51.294 [main] INFO  com.sahana.smartlab.automation.drivers.DriverFactory - Starting AndroidDriver against http://127.0.0.1:4723 | device: emulator-5554 | pkg: com.sahana.smartlab
+2026-12-23 06:48:07.086 [main] INFO  com.sahana.smartlab.automation.drivers.DriverFactory - Driver initialised successfully.
+2026-12-23 06:48:07.089 [main] INFO  com.sahana.smartlab.automation.tests.BaseWebViewTest - Driver ready. Waiting for WebView context...
+2026-12-23 06:48:10.314 [main] DEBUG com.sahana.smartlab.automation.pages.WebViewPage - Available contexts: [NATIVE_APP, WEBVIEW_com.sahana.smartlab]
+2026-12-23 06:48:16.801 [main] INFO  com.sahana.smartlab.automation.pages.WebViewPage - Switched to WebView context: WEBVIEW_com.sahana.smartlab
+2026-12-23 06:48:16.801 [main] INFO  com.sahana.smartlab.automation.tests.BaseWebViewTest - WEBVIEW context confirmed: WEBVIEW_com.sahana.smartlab
+2026-12-23 06:48:30.874 [main] WARN  com.sahana.smartlab.automation.pages.WebViewPage - waitForStreamlitReady timed out: An unknown server-side error occurred while processing the command. Original error: disconnected: unable to connect to renderer
+  (failed to check if window was closed: disconnected: unable to connect to renderer)
+  (Session info: chrome=109.0.5414.123)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [99dd8da8-e1a6-4eea-810f-965cb17996cf, findElements {using=css selector, value=.stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']}]
+Capabilities {appium:app: /home/runner/work/pdd-app/p..., appium:appActivity: com.sahana.smartlab.MainAct..., appium:appPackage: com.sahana.smartlab, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:chromedriverUseSystemExecutable: false, appium:databaseEnabled: false, appium:desired: {app: /home/runner/work/pdd-app/p..., autoGrantPermissions: true, automationName: UiAutomator2, chromedriverUseSystemExecutable: false, deviceName: emulator-5554, fullReset: false, newCommandTimeout: 60, noReset: false, platformName: ANDROID, platformVersion: 13.0}, appium:deviceApiLevel: 33, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2280, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:newCommandTimeout: 60, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 13, appium:statBarHeight: 83, appium:takesScreenshot: true, appium:viewportRect: {height: 2197, left: 0, top: 83, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+Session ID: 99dd8da8-e1a6-4eea-810f-965cb17996cf
+2026-12-23 06:48:30.875 [main] WARN  com.sahana.smartlab.automation.tests.BaseWebViewTest - Streamlit was not ready after app launch; navigating WebView to http://10.0.2.2:8501
+2026-12-23 06:48:30.904 [main] WARN  com.sahana.smartlab.automation.tests.BaseWebViewTest - WebView retry navigation failed: An unknown server-side error occurred while processing the command. Original error: disconnected: unable to connect to renderer
+  (failed to check if window was closed: disconnected: unable to connect to renderer)
+  (Session info: chrome=109.0.5414.123)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [99dd8da8-e1a6-4eea-810f-965cb17996cf, get {url=http://10.0.2.2:8501}]
+Capabilities {appium:app: /home/runner/work/pdd-app/p..., appium:appActivity: com.sahana.smartlab.MainAct..., appium:appPackage: com.sahana.smartlab, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:chromedriverUseSystemExecutable: false, appium:databaseEnabled: false, appium:desired: {app: /home/runner/work/pdd-app/p..., autoGrantPermissions: true, automationName: UiAutomator2, chromedriverUseSystemExecutable: false, deviceName: emulator-5554, fullReset: false, newCommandTimeout: 60, noReset: false, platformName: ANDROID, platformVersion: 13.0}, appium:deviceApiLevel: 33, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2280, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:newCommandTimeout: 60, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 13, appium:statBarHeight: 83, appium:takesScreenshot: true, appium:viewportRect: {height: 2197, left: 0, top: 83, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+Session ID: 99dd8da8-e1a6-4eea-810f-965cb17996cf
+2026-12-23 06:48:30.904 [main] INFO  com.sahana.smartlab.automation.tests.BaseWebViewTest - Streamlit ready: false
+2026-12-23 06:48:30.952 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ═══════════════════════════════════════════════════════
+2026-12-23 06:48:30.953 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener -   TEST SUITE STARTED: Appium Android 300 E2E Suite
+2026-12-23 06:48:30.955 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ═══════════════════════════════════════════════════════
+2026-12-23 06:48:30.976 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.126 [main] INFO  com.sahana.smartlab.automation.utils.ReportUtils - ExtentReports initialised at: reports/html/execution-report.html
+2026-12-23 06:48:31.130 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.150 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.152 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.168 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.168 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.178 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.178 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.185 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.186 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.194 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.194 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.203 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.203 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.215 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.216 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.230 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.231 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.245 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.245 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.260 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.260 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.274 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.274 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.289 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.290 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.304 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.306 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.319 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.322 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.334 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.336 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.354 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.355 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.364 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.365 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.374 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.375 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.384 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.384 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.392 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.392 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.400 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.401 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.411 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.412 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.425 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.425 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.436 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.437 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.443 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.444 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.453 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.453 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.460 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.460 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.467 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.467 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.474 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test01_LaunchAndManifest
+2026-12-23 06:48:31.475 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test01_LaunchAndManifest
+2026-12-23 06:48:31.491 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.491 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.498 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.498 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.504 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.505 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.510 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.510 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.516 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.517 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.522 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.522 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.527 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.527 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.532 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.532 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.537 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.537 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.542 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.542 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.548 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.548 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.552 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.552 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.565 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.565 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.573 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.573 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.577 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.577 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.586 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.586 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.590 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.590 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.598 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.598 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.605 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.605 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.619 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.620 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.631 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.632 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.640 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.640 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.654 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.655 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.663 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.663 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.674 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.674 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.678 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.679 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.684 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.684 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.691 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.691 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.700 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.700 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.706 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.707 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test02_WebViewContextAndSettings
+2026-12-23 06:48:31.717 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.717 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.724 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.724 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.728 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.728 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.732 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.733 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.736 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.736 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.740 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.740 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.744 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.744 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.748 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.748 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.754 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.755 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.764 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.764 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.774 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.774 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.782 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.782 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.788 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.788 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.793 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.793 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.798 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.798 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.804 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.804 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.809 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.809 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.812 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.813 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.817 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.817 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.823 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.823 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.828 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.828 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.831 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.831 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.837 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.838 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.851 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.852 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.856 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.860 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.866 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.866 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.873 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.874 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.883 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.884 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.891 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.891 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.902 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.902 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.915 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.915 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.929 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.929 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.936 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.936 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.962 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.962 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.968 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.969 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test03_MobileOverviewAndNav
+2026-12-23 06:48:31.983 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:31.983 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:31.989 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:31.989 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:31.998 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:31.998 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.007 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.007 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.013 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.013 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.019 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.019 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.028 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.028 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.033 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.033 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.036 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.037 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.045 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.046 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.050 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.050 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.054 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.054 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.059 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.059 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.061 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.062 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.066 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.066 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.072 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.072 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.076 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.077 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.079 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.079 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.083 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.083 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.086 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.086 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.091 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.091 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.094 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.094 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.098 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.098 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.101 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.102 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.109 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.109 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.112 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.113 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.116 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.117 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.121 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.121 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.124 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.124 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.127 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.127 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.136 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.137 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.148 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.148 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.152 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.153 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.156 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.156 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.159 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test04_MobileBufferPrep
+2026-12-23 06:48:32.160 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test04_MobileBufferPrep
+2026-12-23 06:48:32.166 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.166 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.173 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.173 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.179 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.179 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.186 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.186 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.190 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.190 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.195 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.195 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.201 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.202 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.207 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.207 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.214 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.214 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.218 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.219 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.222 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.222 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.225 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.225 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.231 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.231 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.234 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.234 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.239 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.239 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.245 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.245 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.251 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.251 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.255 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.255 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.259 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.259 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.263 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.263 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.269 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.269 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.272 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.272 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.278 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.279 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.282 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.282 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.285 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.285 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.288 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.288 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.294 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.294 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.298 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.298 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.306 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.307 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.317 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.318 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.326 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.327 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.337 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.337 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.340 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.341 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.345 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.345 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.349 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test05_MobileUnitConverter
+2026-12-23 06:48:32.349 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test05_MobileUnitConverter
+2026-12-23 06:48:32.356 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.356 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.361 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.361 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.364 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.364 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.369 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.369 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.373 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.373 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.377 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.377 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.380 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.380 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.383 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.383 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.385 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.385 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.388 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.388 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.391 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.391 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.395 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.395 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.397 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.397 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.400 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.400 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.403 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.403 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.406 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.406 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.410 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.410 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.415 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.415 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.420 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.420 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.424 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.425 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.428 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.428 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.434 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.434 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.438 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.438 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.440 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.440 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.445 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.445 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.448 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.449 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.455 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.455 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.458 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.458 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.464 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.464 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.467 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test06_MobileMediaPrep
+2026-12-23 06:48:32.467 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test06_MobileMediaPrep
+2026-12-23 06:48:32.473 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.473 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.477 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.477 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.479 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.479 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.482 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.482 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.485 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.485 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.489 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.489 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.492 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.492 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.494 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.494 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.497 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.497 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.500 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.500 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.503 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.503 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.509 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.509 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.513 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.514 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.517 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.517 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.520 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.520 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.524 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.524 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.527 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.527 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.532 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.532 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.537 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.537 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.540 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.540 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.545 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.546 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.549 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.549 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.555 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.555 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.560 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.560 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.564 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.564 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.568 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.568 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.573 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.573 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.576 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.576 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.578 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.578 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.581 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.581 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.585 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.585 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.587 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.588 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.591 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.591 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.594 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.595 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.598 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.598 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test07_MobileGrowthSimulator
+2026-12-23 06:48:32.603 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.603 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.608 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.608 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.613 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.613 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.616 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.616 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.620 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.620 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.623 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.623 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.627 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.627 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.630 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.630 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.633 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.633 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.636 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.636 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.639 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.639 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.641 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.642 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.644 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.644 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.648 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.648 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.651 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.651 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.653 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.653 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.657 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.657 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.661 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.661 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.667 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.667 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.670 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.670 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.673 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.673 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.675 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.675 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.678 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.678 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.681 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.681 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.686 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.686 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.693 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.693 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.699 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.699 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.702 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.702 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.707 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.707 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.709 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.709 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.712 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.712 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.714 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.714 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.719 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.719 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.723 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.723 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.728 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.728 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test08_AndroidLifecycleAndBack
+2026-12-23 06:48:32.733 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.733 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.735 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.735 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.740 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.740 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.747 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.747 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.754 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.754 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.763 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.763 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.767 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.767 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.773 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.773 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.777 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.777 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.785 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.785 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.790 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.790 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.794 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.794 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.799 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.799 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.802 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.802 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.809 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.809 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.813 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.813 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.817 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.817 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.826 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.826 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.831 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.831 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.835 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.835 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.839 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.839 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.846 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.846 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.853 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.853 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.857 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.857 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.862 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.862 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.865 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.865 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.869 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.869 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.872 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.872 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.875 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.875 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.877 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.877 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.879 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.879 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.889 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.889 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.892 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.892 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.895 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.896 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.899 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ▶ TEST STARTED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.899 [main] WARN  com.sahana.smartlab.automation.listeners.TestNGListener - ⚠ SKIPPED: test09_OfflineAndDeviceCompat
+2026-12-23 06:48:32.903 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ═══════════════════════════════════════════════════════
+2026-12-23 06:48:32.903 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener -   TEST SUITE FINISHED: Appium Android 300 E2E Suite
+2026-12-23 06:48:32.903 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener -   Passed: 0 | Failed: 0 | Skipped: 300
+2026-12-23 06:48:32.903 [main] INFO  com.sahana.smartlab.automation.listeners.TestNGListener - ═══════════════════════════════════════════════════════
+2026-12-23 06:48:33.131 [main] INFO  com.sahana.smartlab.automation.tests.BaseWebViewTest - === WebView Test Suite Teardown ===
+2026-12-23 06:48:33.985 [main] INFO  com.sahana.smartlab.automation.drivers.DriverFactory - Driver quit successfully.
+2026-12-23 06:48:34.146 [main] INFO  com.sahana.smartlab.automation.utils.JsonResultWriter - JSON report written to: /home/runner/work/pdd-app/pdd-app/automation/reports/json/execution-results.json
+2026-12-23 06:48:36.104 [main] INFO  com.sahana.smartlab.automation.utils.ExcelReportWriter - Excel report written to: reports/excel/Automation_Test_Report.xlsx
+2026-12-23 06:48:36.271 [main] INFO  com.sahana.smartlab.automation.utils.BlockedCatalogueWriter - Blocked catalogue Excel written to: reports/excel/Blocked_Test_Catalogue.xlsx
