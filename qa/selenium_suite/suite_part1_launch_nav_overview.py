@@ -81,48 +81,48 @@ def run_part1(ctx: dict) -> List[dict]:
 
     def s003():
         mw = driver.execute_script("const el=document.querySelector('.block-container'); return el?getComputedStyle(el).maxWidth:'';")
-        assert mw == "1380px", f"Expected 1380px, got {mw}"
+        assert mw == "1180px", f"Expected current 1180px content width, got {mw}"
         return f".block-container max-width={mw}"
     add({
         "test_id": "SEL-003", "module": "Application Launch", "suite": "Layout",
         "feature": "Wide Page Layout",
-        "title": "Verify wide layout container enforces 1380px max-width CSS rule",
+        "title": "Verify wide layout container enforces the current 1180px max-width CSS rule",
         "preconditions": "SmartLab loaded at 1440x900 desktop viewport",
         "steps": "1. Inspect .block-container computed maxWidth.",
         "test_input": "layout='wide'",
-        "expected": "Computed max-width equals 1380px",
+        "expected": "Computed max-width equals 1180px",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:17", "req_id": "REQ-LAUNCH-003",
     }, s003)
 
     def s004():
         bg = driver.execute_script("const el=document.querySelector('.stApp'); return el?getComputedStyle(el).backgroundColor:'';")
-        assert "245, 248, 247" in bg, f"Expected #F5F8F7 (245, 248, 247), got {bg}"
+        assert "9, 14, 18" in bg, f"Expected current dark background #090E12, got {bg}"
         return f".stApp backgroundColor={bg}"
     add({
         "test_id": "SEL-004", "module": "Application Launch", "suite": "UI Theme",
-        "feature": "Paper Background Theme",
-        "title": "Verify .stApp main container renders high-contrast paper background #F5F8F7",
+        "feature": "Dark Background Theme",
+        "title": "Verify .stApp main container renders current dark background #090E12",
         "preconditions": "SmartLab loaded",
         "steps": "1. Query .stApp element.\n2. Read computed backgroundColor.",
-        "test_input": "CSS --paper:#F5F8F7",
-        "expected": "Computed backgroundColor is rgb(245, 248, 247)",
+        "test_input": "CSS --bg:#090E12",
+        "expected": "Computed backgroundColor is rgb(9, 14, 18)",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:48", "req_id": "REQ-UI-001",
     }, s004)
 
     def s005():
         bg = driver.execute_script("const el=document.querySelector('[data-testid=\"stSidebar\"]'); return el?getComputedStyle(el).backgroundColor:'';")
-        assert "231, 242, 237" in bg, f"Expected #E7F2ED (231, 242, 237), got {bg}"
+        assert "17, 26, 32" in bg, f"Expected current sidebar surface #111A20, got {bg}"
         return f"Sidebar backgroundColor={bg}"
     add({
         "test_id": "SEL-005", "module": "Application Launch", "suite": "UI Theme",
         "feature": "Sidebar Theme",
-        "title": "Verify sidebar renders mint-tinted background #E7F2ED",
+        "title": "Verify sidebar renders current dark surface #111A20",
         "preconditions": "Sidebar expanded",
         "steps": "1. Inspect [data-testid='stSidebar'] backgroundColor.",
-        "test_input": "CSS #E7F2ED",
-        "expected": "Computed backgroundColor is rgb(231, 242, 237)",
+        "test_input": "CSS #111A20",
+        "expected": "Computed backgroundColor is rgb(17, 26, 32)",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:72", "req_id": "REQ-UI-002",
     }, s005)
@@ -209,28 +209,28 @@ def run_part1(ctx: dict) -> List[dict]:
 
     def s011():
         sb = driver.find_element(By.CSS_SELECTOR, '[data-testid="stSidebar"]')
-        assert "WORKSPACE NAVIGATION" in sb.text
-        return "Sidebar header 'WORKSPACE NAVIGATION' confirmed"
+        assert "WORKSPACE" in sb.text
+        return "Sidebar workspace navigation label confirmed"
     add({
         "test_id": "SEL-011", "module": "Application Launch", "suite": "UI",
         "feature": "Sidebar Section Label",
-        "title": "Verify WORKSPACE NAVIGATION section label renders above module radio list",
+        "title": "Verify WORKSPACE section label renders above module radio list",
         "preconditions": "Sidebar visible",
-        "steps": "1. Read sidebar text content.\n2. Verify 'WORKSPACE NAVIGATION' presence.",
+        "steps": "1. Read sidebar text content.\n2. Verify the WORKSPACE section label is present.",
         "test_input": "stSidebar text",
-        "expected": "Sidebar contains 'WORKSPACE NAVIGATION'",
+        "expected": "Sidebar contains 'WORKSPACE'",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:142", "req_id": "REQ-BRAND-004",
     }, s011)
 
     def s012():
         sb = driver.find_element(By.CSS_SELECTOR, '[data-testid="stSidebar"]')
-        assert "SMARTLAB PRO" in sb.text and "EDUCATIONAL EDITION" in sb.text
-        return "Sidebar caption 'SMARTLAB PRO · EDUCATIONAL EDITION' verified"
+        assert "SMARTLAB" in sb.text and "EDUCATIONAL EDITION" in sb.text
+        return "Sidebar caption 'SMARTLAB · EDUCATIONAL EDITION' verified"
     add({
         "test_id": "SEL-012", "module": "Application Launch", "suite": "UI",
         "feature": "Sidebar Edition Caption",
-        "title": "Verify sidebar footer caption displays SMARTLAB PRO · EDUCATIONAL EDITION",
+        "title": "Verify sidebar footer caption displays SMARTLAB · EDUCATIONAL EDITION",
         "preconditions": "Sidebar visible",
         "steps": "1. Inspect sidebar bottom caption.",
         "test_input": "stCaptionContainer",
@@ -380,16 +380,16 @@ def run_part1(ctx: dict) -> List[dict]:
 
     def s021():
         cs = driver.execute_script("return getComputedStyle(document.documentElement).colorScheme;")
-        assert "light" in cs
+        assert "dark" in cs
         return f"color-scheme={cs}"
     add({
         "test_id": "SEL-021", "module": "Application Launch", "suite": "Accessibility",
-        "feature": "Forced Light Color Scheme",
-        "title": "Verify root CSS enforces light color-scheme override",
+        "feature": "Forced Dark Color Scheme",
+        "title": "Verify root CSS enforces the current dark color scheme",
         "preconditions": "SmartLab loaded",
         "steps": "1. Read computed colorScheme on documentElement.",
-        "test_input": ":root { color-scheme: light !important }",
-        "expected": "colorScheme contains 'light'",
+        "test_input": ":root { color-scheme: dark }",
+        "expected": "colorScheme contains 'dark'",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:45", "req_id": "REQ-A11Y-001",
     }, s021)
@@ -726,62 +726,62 @@ def run_part1(ctx: dict) -> List[dict]:
     def s060():
         ensure_overview()
         eys = [e.text.strip() for e in driver.find_elements(By.CSS_SELECTOR, ".eyebrow")]
-        assert "WORKSPACE AT A GLANCE" in eys and "LABORATORY TOOLS" in eys, f"Eyebrows={eys}"
+        assert any("BIOTECHNOLOGY" in label and "DIGITAL LABORATORY" in label for label in eys) and "LABORATORY TOOLS" in eys, f"Eyebrows={eys}"
         return f"Section eyebrows verified: {eys}"
     add({
         "test_id": "SEL-060", "module": "Overview Dashboard", "suite": "UI",
         "feature": "Dashboard Section Headings",
-        "title": "Verify WORKSPACE AT A GLANCE and LABORATORY TOOLS eyebrows render",
+        "title": "Verify hero and LABORATORY TOOLS eyebrows render",
         "preconditions": "Overview module active",
         "steps": "1. Collect .eyebrow labels on Overview.",
         "test_input": ".eyebrow elements",
-        "expected": "Both section eyebrows present",
+        "expected": "Hero and laboratory tools eyebrows present",
         "priority": "P3-Low", "severity": "Minor",
         "traceability": "web/app.py:157,162", "req_id": "REQ-DASH-005",
     }, s060)
 
     def s061():
         ensure_overview()
-        cards = driver.find_elements(By.CSS_SELECTOR, ".metric-card")
-        assert len(cards) == 4, f"Expected 4 metric cards, got {len(cards)}"
-        return "4 metric cards displayed"
+        cards = driver.find_elements(By.CSS_SELECTOR, ".module-card")
+        assert len(cards) == 4, f"Expected 4 laboratory module cards, got {len(cards)}"
+        return "4 laboratory module cards displayed"
     add({
         "test_id": "SEL-061", "module": "Overview Dashboard", "suite": "Smoke",
-        "feature": "Metric Cards Count",
-        "title": "Verify Overview renders exactly 4 KPI metric summary cards",
+        "feature": "Laboratory Module Cards Count",
+        "title": "Verify Overview renders exactly 4 laboratory module cards",
         "preconditions": "Overview module active",
-        "steps": "1. Count .metric-card elements.",
-        "test_input": ".metric-card",
+        "steps": "1. Count .module-card elements.",
+        "test_input": ".module-card",
         "expected": "Count equals 4",
         "priority": "P1-High", "severity": "Major",
         "traceability": "web/app.py:158-161", "req_id": "REQ-DASH-006",
     }, s061)
 
     metric_specs = [
-        ("SEL-062", "CORE MODULES", "04", "Calculation and simulation tools"),
-        ("SEL-063", "BUFFER TOOL", "01", "Henderson–Hasselbalch"),
-        ("SEL-064", "MEDIA OPTIONS", "04", "Common preparation examples"),
-        ("SEL-065", "DATA EXPORT", "CSV", "Growth simulation records"),
+        ("SEL-062", "01 / FORMULATION", "Buffer Preparation", "acid and conjugate-base"),
+        ("SEL-063", "02 / MEASUREMENTS", "Unit Converter", "concentration units"),
+        ("SEL-064", "03 / CULTURE MEDIA", "Media Preparation", "dehydrated medium mass"),
+        ("SEL-065", "04 / MODELING", "Microbial Growth Simulator", "logistic growth curve"),
     ]
     for idx, (tid, label, val, note) in enumerate(metric_specs):
         def make_m_fn(i: int, lbl: str, v: str, n: str) -> Callable[[], str]:
             def _fn() -> str:
                 ensure_overview()
-                card = driver.find_elements(By.CSS_SELECTOR, ".metric-card")[i]
-                cl = card.find_element(By.CSS_SELECTOR, ".metric-label").text.strip()
-                cv = card.find_element(By.CSS_SELECTOR, ".metric-value").text.strip()
-                cn = card.find_element(By.CSS_SELECTOR, ".metric-note").text.strip()
-                assert cl == lbl and cv == v and cn == n, f"Got ({cl}, {cv}, {cn})"
-                return f"Metric card #{i+1}: {cl}={cv} ({cn})"
+                card = driver.find_elements(By.CSS_SELECTOR, ".module-card")[i]
+                cl = card.find_element(By.CSS_SELECTOR, ".eyebrow").text.strip()
+                cv = card.find_element(By.CSS_SELECTOR, ".module-title").text.strip()
+                cn = card.find_element(By.CSS_SELECTOR, ".module-desc").text.strip()
+                assert cl == lbl and cv == v and n.lower() in cn.lower(), f"Got ({cl}, {cv}, {cn})"
+                return f"Module card #{i+1}: {cl} — {cv}"
             return _fn
         add({
             "test_id": tid, "module": "Overview Dashboard", "suite": "Functional",
-            "feature": f"Metric Card: {label}",
-            "title": f"Verify metric card #{idx+1} displays {label} with value '{val}' and note",
+        "feature": f"Module Card: {v}",
+        "title": f"Verify module card #{idx+1} displays {v}, its section label, and description",
             "preconditions": "Overview module active",
-            "steps": f"1. Inspect .metric-card[{idx}].\n2. Verify label, value, and note.",
+            "steps": f"1. Inspect .module-card[{idx}].\n2. Verify section, title, and description.",
             "test_input": f"{label} / {val}",
-            "expected": f"Label='{label}', Value='{val}', Note='{note}'",
+        "expected": f"Section='{label}', module='{val}', description contains '{note}'",
             "priority": "P2-Medium", "severity": "Minor",
             "traceability": "web/app.py:159", "req_id": f"REQ-DASH-{7+idx:03d}",
         }, make_m_fn(idx, label, val, note))
@@ -874,17 +874,18 @@ def run_part1(ctx: dict) -> List[dict]:
 
     def s076():
         ensure_overview()
-        rects = driver.execute_script("return Array.from(document.querySelectorAll('.metric-card')).map(e=>Math.round(e.getBoundingClientRect().top));")
-        assert len(set(rects)) == 1, f"Metric cards wrapped unevenly: tops={rects}"
-        return f"All 4 metric cards aligned on row y={rects[0]}px"
+        rects = driver.execute_script("return Array.from(document.querySelectorAll('.module-card')).map(e=>Math.round(e.getBoundingClientRect().top));")
+        assert len(rects) == 4 and len(set(rects)) == 2, f"Expected two aligned rows of two module cards, got tops={rects}"
+        assert rects[0] == rects[1] and rects[2] == rects[3], f"Cards are not aligned within rows: {rects}"
+        return f"Four module cards align in two rows at y={rects[0]}px and y={rects[2]}px"
     add({
         "test_id": "SEL-076", "module": "Overview Dashboard", "suite": "Layout",
-        "feature": "Metric Row Grid Alignment",
-        "title": "Verify all 4 KPI metric cards align on a single horizontal row on desktop",
+        "feature": "Module Card Grid Alignment",
+        "title": "Verify 4 module cards align in two rows on desktop",
         "preconditions": "Desktop 1440x900 viewport",
-        "steps": "1. Compare bounding top offsets of all 4 .metric-card elements.",
-        "test_input": "4 metric cards",
-        "expected": "All 4 cards share identical top y-coordinate",
+        "steps": "1. Compare bounding top offsets of all 4 .module-card elements.",
+        "test_input": "4 module cards",
+        "expected": "Two rows with two cards sharing each row's top y-coordinate",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:158", "req_id": "REQ-DASH-021",
     }, s076)
@@ -926,7 +927,7 @@ def run_part1(ctx: dict) -> List[dict]:
     def s079():
         ensure_overview()
         border = driver.execute_script("return getComputedStyle(document.querySelector('.note')).borderLeftColor;")
-        assert "71, 123, 189" in border, f"Expected #477BBD (71,123,189), got {border}"
+        assert "57, 198, 160" in border, f"Expected current accent #39C6A0, got {border}"
         return f"Note left-accent border color={border}"
     add({
         "test_id": "SEL-079", "module": "Overview Dashboard", "suite": "UI Theme",
@@ -943,7 +944,7 @@ def run_part1(ctx: dict) -> List[dict]:
     def s080():
         ensure_overview()
         border_rad = driver.execute_script("return getComputedStyle(document.querySelector('.hero')).borderRadius;")
-        assert border_rad == "18px", f"Expected 18px, got {border_rad}"
+        assert border_rad == "22px", f"Expected current 22px radius, got {border_rad}"
         return f"Hero card borderRadius={border_rad}"
     add({
         "test_id": "SEL-080", "module": "Overview Dashboard", "suite": "UI Theme",

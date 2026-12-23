@@ -838,7 +838,7 @@ def run_part3(ctx: dict) -> List[dict]:
         ("SEL-244", "High inoculum near capacity (1.5 vs 2.0)", 1.5, 2.0, 0.5, 10, 1.0, 10.0, 11),
         ("SEL-245", "Zero glucose input boundary (0.0 g/L)", 0.05, 2.0, 0.5, 24, 1.0, 0.0, 25),
         ("SEL-246", "High glucose input (100.0 g/L) invariance", 0.05, 2.0, 0.5, 24, 1.0, 100.0, 25),
-        ("SEL-247", "Non-dividing interval (duration=10, step=3)", 0.05, 2.0, 0.4, 10, 3.0, 10.0, 4),
+        ("SEL-247", "Non-dividing interval (duration=10, step=3)", 0.05, 2.0, 0.4, 10, 3.0, 10.0, 5),
         ("SEL-248", "Minimum initial OD 0.001 exponential launch", 0.001, 2.0, 0.5, 24, 2.0, 10.0, 13),
         ("SEL-249", "24h interval single-step snapshot", 0.05, 2.0, 0.5, 24, 24.0, 10.0, 2),
         ("SEL-250", "Mid-log inflection verification (t=ln(39)/0.5)", 0.05, 2.0, 0.5, 16, 1.0, 10.0, 17),
@@ -856,7 +856,9 @@ def run_part3(ctx: dict) -> List[dict]:
                 page.click_button("Simulate microbial growth")
                 panels = page.get_result_panels()
                 assert len(panels) == 3
-                last_t = math.floor(d_v / iv_v + 1e-9) * iv_v
+                # The API includes the requested duration as a final sample even
+                # when the interval does not divide it evenly.
+                last_t = d_v
                 exp_final = _logistic(i_v, m_v, r_v, last_t)
                 obs_final = _parse_first_float(panels[0]["value"])
                 assert abs(obs_final - exp_final) < 0.002, f"Obs={obs_final} vs Exp={exp_final}"
@@ -1038,16 +1040,16 @@ def run_part3(ctx: dict) -> List[dict]:
         page.click_button("Simulate microbial growth")
         path = driver.find_element(By.CSS_SELECTOR, '[data-testid="stPlotlyChart"] .scatterlayer .js-line')
         stroke = path.value_of_css_property("stroke")
-        assert "39, 124, 104" in stroke, f"Expected #277C68 (39,124,104), got {stroke}"
+        assert "57, 198, 160" in stroke, f"Expected current SmartLab accent #39C6A0, got {stroke}"
         return f"Plotly trace stroke color verified: {stroke}"
     add({
         "test_id": "SEL-264", "module": "Growth Simulator", "suite": "UI Theme",
         "feature": "Plotly Line Brand Color",
-        "title": "Verify Plotly logistic curve renders in SmartLab brand green (#277C68)",
+        "title": "Verify Plotly logistic curve renders in SmartLab accent green (#39C6A0)",
         "preconditions": "Growth simulation executed",
         "steps": "1. Inspect .scatterlayer .js-line stroke color.",
-        "test_input": "line color #277C68",
-        "expected": "Stroke color equals rgb(39, 124, 104)",
+        "test_input": "line color #39C6A0",
+        "expected": "Stroke color equals rgb(57, 198, 160)",
         "priority": "P3-Low", "severity": "Trivial",
         "traceability": "web/app.py:262", "req_id": "REQ-GRW-049",
     }, s264)
@@ -1185,17 +1187,16 @@ def run_part3(ctx: dict) -> List[dict]:
 
         def e272():
             edge_page.navigate("Overview")
-            assert len(edge_driver.find_elements(By.CSS_SELECTOR, ".metric-card")) == 4
             assert len(edge_driver.find_elements(By.CSS_SELECTOR, ".module-card")) == 4
-            return "Edge Overview 4 metric + 4 module cards verified"
+            return "Edge Overview 4 laboratory module cards verified"
         add({
             "test_id": "SEL-272", "module": "Cross-Browser (Edge)", "suite": "Compatibility",
             "feature": "Edge Overview Dashboard",
-            "title": "Verify Overview metric and module cards render accurately on Microsoft Edge",
+            "title": "Verify Overview module cards render accurately on Microsoft Edge",
             "preconditions": "Edge loaded",
             "steps": "1. Navigate Overview.\n2. Verify 4 metric and 4 module cards.",
             "test_input": "Edge | Overview",
-            "expected": "4 metric cards and 4 module cards visible",
+            "expected": "4 module cards visible",
             "priority": "P2-Medium", "severity": "Minor",
             "traceability": "web/app.py:155-175", "req_id": "REQ-CB-007",
         }, e272, driver_override=edge_driver)
@@ -1297,17 +1298,17 @@ def run_part3(ctx: dict) -> List[dict]:
         driver.set_window_size(390, 844)
         time.sleep(0.3)
         page.navigate("Overview")
-        rects = driver.execute_script("return Array.from(document.querySelectorAll('.metric-card')).map(e=>Math.round(e.getBoundingClientRect().top));")
-        assert len(set(rects)) == 4, f"Expected 4 stacked metric cards on mobile, got {rects}"
-        return f"Mobile 390px cleanly stacks 4 metric cards vertically: tops={rects}"
+        rects = driver.execute_script("return Array.from(document.querySelectorAll('.module-card')).map(e=>Math.round(e.getBoundingClientRect().top));")
+        assert len(rects) == 4 and len(set(rects)) == 4, f"Expected 4 stacked module cards on mobile, got {rects}"
+        return f"Mobile 390px cleanly stacks 4 module cards vertically: tops={rects}"
     add({
         "test_id": "SEL-286", "module": "Responsive Design", "suite": "Responsive",
-        "feature": "Mobile Metric Stacking",
-        "title": "Verify Overview metric cards stack vertically in single column on 390px mobile",
+        "feature": "Mobile Module Card Stacking",
+        "title": "Verify Overview module cards stack vertically in a single column on 390px mobile",
         "preconditions": "Viewport 390x844",
-        "steps": "1. Resize to 390x844.\n2. Inspect vertical top coordinates of 4 metric cards.",
+        "steps": "1. Resize to 390x844.\n2. Inspect vertical top coordinates of 4 module cards.",
         "test_input": "390x844 mobile",
-        "expected": "4 distinct vertical positions",
+        "expected": "4 module cards with distinct vertical positions",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:158", "req_id": "REQ-RESP-011",
     }, s286)
@@ -1334,17 +1335,17 @@ def run_part3(ctx: dict) -> List[dict]:
     def s288():
         page.navigate("Overview")
         h1_col = driver.execute_script("return getComputedStyle(document.querySelector('h1')).color;")
-        metric_col = driver.execute_script("return getComputedStyle(document.querySelector('.metric-value')).color;")
-        assert "38, 63, 80" in h1_col and "24, 50, 71" in metric_col, f"h1={h1_col}, metric={metric_col}"
-        return f"High-contrast colors verified: h1={h1_col} (#263F50), .metric-value={metric_col} (#183247)"
+        module_col = driver.execute_script("return getComputedStyle(document.querySelector('.module-title')).color;")
+        assert "241, 246, 248" in h1_col and "241, 246, 248" in module_col, f"h1={h1_col}, module title={module_col}"
+        return f"Dark-theme heading contrast colors verified: h1={h1_col}, module title={module_col}"
     add({
         "test_id": "SEL-288", "module": "Accessibility & Resilience", "suite": "Accessibility",
-        "feature": "Heading & Metric Contrast Colors",
-        "title": "Verify primary h1 (#263F50) and metric-value (#183247) enforce high-contrast ink colors",
+        "feature": "Heading & Module Contrast Colors",
+        "title": "Verify page and module headings use the high-contrast dark-theme text color",
         "preconditions": "Overview active",
-        "steps": "1. Read computed color of h1 and .metric-value.",
-        "test_input": "h1 #263F50, .metric-value #183247",
-        "expected": "rgb(38, 63, 80) and rgb(24, 50, 71)",
+        "steps": "1. Read computed color of h1 and .module-title.",
+        "test_input": "h1 and module title #F1F6F8",
+        "expected": "Both are rgb(241, 246, 248)",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:61,67", "req_id": "REQ-A11Y-004",
     }, s288)
@@ -1355,16 +1356,16 @@ def run_part3(ctx: dict) -> List[dict]:
             "const b=document.querySelector('[data-testid=\"stButton\"] button');"
             "return [getComputedStyle(b).backgroundColor, getComputedStyle(b).color];"
         )
-        assert "39, 124, 104" in bg and "255, 255, 255" in fg, f"bg={bg}, fg={fg}"
+        assert "8, 127, 104" in bg and "255, 255, 255" in fg, f"bg={bg}, fg={fg}"
         return f"Primary button contrast verified: bg={bg}, text={fg}"
     add({
         "test_id": "SEL-289", "module": "Accessibility & Resilience", "suite": "Accessibility",
         "feature": "Button Contrast Ratio",
-        "title": "Verify action buttons render #FFFFFF text on #277C68 background for WCAG AA contrast",
+        "title": "Verify action buttons render white text on the current #087F68 background",
         "preconditions": "Buffer Preparation active",
         "steps": "1. Inspect button backgroundColor and color.",
         "test_input": "stButton styles",
-        "expected": "bg=rgb(39, 124, 104), color=rgb(255, 255, 255)",
+        "expected": "bg=rgb(8, 127, 104), color=rgb(255, 255, 255)",
         "priority": "P1-High", "severity": "Major",
         "traceability": "web/app.py:114-124", "req_id": "REQ-A11Y-005",
     }, s289)
@@ -1374,16 +1375,16 @@ def run_part3(ctx: dict) -> List[dict]:
             "const i=document.querySelector('[data-testid=\"stNumberInput\"] input');"
             "return [getComputedStyle(i).backgroundColor, getComputedStyle(i).color];"
         )
-        assert "255, 255, 255" in col[0] and "24, 50, 71" in col[1], f"Got {col}"
+        assert "17, 26, 32" in col[0] and "241, 246, 248" in col[1], f"Got {col}"
         return f"Number input contrast verified: bg={col[0]}, ink={col[1]}"
     add({
         "test_id": "SEL-290", "module": "Accessibility & Resilience", "suite": "Accessibility",
         "feature": "Input Contrast Override",
-        "title": "Verify numeric inputs render dark ink #183247 on crisp #FFFFFF background",
+        "title": "Verify numeric inputs render light text on the current dark input surface",
         "preconditions": "Buffer Preparation active",
         "steps": "1. Read computed bg and color on stNumberInput input.",
         "test_input": "input styles",
-        "expected": "bg=#FFFFFF, color=#183247",
+        "expected": "bg=rgb(17, 26, 32), color=rgb(241, 246, 248)",
         "priority": "P2-Medium", "severity": "Minor",
         "traceability": "web/app.py:89-96", "req_id": "REQ-A11Y-006",
     }, s290)
@@ -1428,16 +1429,16 @@ def run_part3(ctx: dict) -> List[dict]:
         sb_col = driver.execute_script(
             "return getComputedStyle(document.querySelector('[data-testid=\"stSidebar\"] [role=\"radiogroup\"] label p')).color;"
         )
-        assert "36, 68, 56" in sb_col, f"Expected #244438 (36,68,56), got {sb_col}"
+        assert "194, 205, 210" in sb_col, f"Expected current muted text #C2CDD2, got {sb_col}"
         return f"Sidebar radio label color verified: {sb_col}"
     add({
         "test_id": "SEL-293", "module": "Accessibility & Resilience", "suite": "Accessibility",
         "feature": "Sidebar Radio Contrast",
-        "title": "Verify sidebar navigation radio labels apply accessible forest ink #244438",
+        "title": "Verify sidebar navigation radio labels use accessible muted text #C2CDD2",
         "preconditions": "Sidebar expanded",
         "steps": "1. Read computed color of sidebar radio label p.",
-        "test_input": "CSS #244438",
-        "expected": "rgb(36, 68, 56)",
+        "test_input": "CSS #C2CDD2",
+        "expected": "rgb(194, 205, 210)",
         "priority": "P3-Low", "severity": "Minor",
         "traceability": "web/app.py:82-88", "req_id": "REQ-A11Y-009",
     }, s293)

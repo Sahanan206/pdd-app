@@ -27,7 +27,9 @@ public class WebViewPage extends BasePage {
 
     // ── Streamlit structural selectors ────────────────────────────────────────
     // These are stable Streamlit data-testid attributes present across all versions
-    public static final By STAPP            = By.cssSelector("[data-testid='stApp']");
+    // Streamlit versions expose the app root as .stApp and/or stAppViewContainer;
+    // data-testid="stApp" is not present in current releases.
+    public static final By STAPP            = By.cssSelector(".stApp, [data-testid='stAppViewContainer'], [data-testid='stMain']");
     public static final By SIDEBAR_EXPAND   = By.cssSelector("[data-testid='stExpandSidebarButton'] button, [data-testid='stExpandSidebarButton'], button[aria-label='Expand sidebar']");
     public static final By SIDEBAR_COLLAPSE = By.cssSelector("[data-testid='stSidebarCollapseButton'] button, button[aria-label='Collapse sidebar']");
     public static final By SIDEBAR          = By.cssSelector("[data-testid='stSidebar']");
@@ -117,7 +119,7 @@ public class WebViewPage extends BasePage {
         try {
             // 1. Wait for stApp
             new WebDriverWait(driver, Duration.ofSeconds(timeout))
-                    .until(ExpectedConditions.presenceOfElementLocated(STAPP));
+                    .until(d -> d.findElements(STAPP).stream().anyMatch(WebElement::isDisplayed));
             // 2. Wait for spinner to disappear (Streamlit rerun complete)
             new WebDriverWait(driver, Duration.ofSeconds(timeout))
                     .until(ExpectedConditions.invisibilityOfElementLocated(SPINNER));

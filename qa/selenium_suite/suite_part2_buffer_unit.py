@@ -847,17 +847,19 @@ def run_part2(ctx: dict) -> List[dict]:
 
     def s178():
         fresh_unit()
-        assert len(driver.find_elements(By.CSS_SELECTOR, '[data-testid="stDownloadButton"]')) == 0
-        assert len(driver.find_elements(By.CSS_SELECTOR, '[data-testid="stButton"]')) == 0
-        return "Unit Converter correctly renders live output with zero submit or download buttons"
+        buttons = driver.find_elements(By.CSS_SELECTOR, '[data-testid="stButton"] button')
+        labels = [button.text.strip() for button in buttons]
+        assert labels == ["Prepare conversion for history"], f"Unexpected Unit Converter actions: {labels}"
+        assert not driver.find_elements(By.CSS_SELECTOR, '[data-testid="stDownloadButton"]')
+        return "Unit Converter shows its history action and no download button"
     add({
         "test_id": "SEL-178", "module": "Unit Converter", "suite": "UI",
-        "feature": "Buttonless Live Architecture",
-        "title": "Verify Unit Converter omits submit/download buttons in favor of live calculation",
+        "feature": "Conversion History Action",
+        "title": "Verify Unit Converter exposes its history action without an irrelevant download button",
         "preconditions": "Unit Converter active",
-        "steps": "1. Count stButton and stDownloadButton inside Unit Converter.",
+        "steps": "1. Verify Prepare conversion for history is available.\n2. Verify no download button is rendered before saving.",
         "test_input": "Unit Converter DOM",
-        "expected": "0 buttons present",
+        "expected": "One history action and zero download buttons",
         "priority": "P3-Low", "severity": "Trivial",
         "traceability": "web/app.py:202-219", "req_id": "REQ-UC-048",
     }, s178)
