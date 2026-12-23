@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><title>SmartLab Build History</title></head>
+<body><h1>SmartLab Build History</h1>
+<p>Navigate to individual build directories below.</p>
+<script>
+fetch('../latest/execution-results.json')
+  .then(r=>r.json())
+  .then(d=>{
+    const s = d.summary;
+    document.write('<p>Latest: '+s.passed+' passed / '+s.failed+' failed ('+s.passRate+')</p>');
+  }).catch(()=>{});
+</script>
+</body></html>

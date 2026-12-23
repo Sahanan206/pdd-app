@@ -1,0 +1,96 @@
+2026-12-17 20:30:27.230 Uvicorn server started on 127.0.0.1:8501
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8501
+
+2026-12-17 20:33:19.968 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:20.976 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:21.986 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:24.407 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:25.416 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:26.425 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:28.737 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:29.745 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:30.751 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:33.053 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:34.062 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:35.075 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:37.392 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:38.406 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:39.418 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:41.685 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:42.699 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 20:33:43.706 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt

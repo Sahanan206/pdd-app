@@ -1,0 +1,97 @@
+2026-12-23 06:23:12.887 Uvicorn server started on 127.0.0.1:8501
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8501
+
+2026-12-23 06:23:46.855 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:46.857 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:46.858 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:46.969 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:46.971 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:46.972 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.081 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.083 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.085 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.196 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.198 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.200 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.310 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.312 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.314 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.424 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.426 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-23 06:23:47.428 Error deserializing back message
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/streamlit/web/server/starlette/starlette_websocket.py", line 552, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+  Stopping...

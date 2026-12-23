@@ -1,0 +1,272 @@
+2026-12-17 21:13:21.570 Uvicorn server started on 127.0.0.1:8502
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8502
+
+2026-12-17 21:13:23.616 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 21:13:24.639 No handler for "None"
+Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_sansio_impl.py", line 421, in run_asgi
+    result = await self.app(self.scope, self.receive, self.send)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_path_security_middleware.py", line 145, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_gzip_middleware.py", line 220, in __call__
+    await self._gzip_app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\gzip.py", line 63, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 704, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 363, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 84, in app
+    await wrap_app_handling_exceptions(app, session)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 82, in app
+    await func(session)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 516, in _websocket_endpoint
+    data = await websocket.receive_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\websockets.py", line 134, in receive_bytes
+    return cast(bytes, message["bytes"])
+                       ~~~~~~~^^^^^^^^^
+KeyError: 'bytes'
+Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_sansio_impl.py", line 421, in run_asgi
+    result = await self.app(self.scope, self.receive, self.send)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_path_security_middleware.py", line 145, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_gzip_middleware.py", line 220, in __call__
+    await self._gzip_app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\gzip.py", line 63, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 704, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 363, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 84, in app
+    await wrap_app_handling_exceptions(app, session)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 82, in app
+    await func(session)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 516, in _websocket_endpoint
+    data = await websocket.receive_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\websockets.py", line 134, in receive_bytes
+    return cast(bytes, message["bytes"])
+                       ~~~~~~~^^^^^^^^^
+KeyError: 'bytes'
+Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_sansio_impl.py", line 421, in run_asgi
+    result = await self.app(self.scope, self.receive, self.send)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_path_security_middleware.py", line 145, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_gzip_middleware.py", line 220, in __call__
+    await self._gzip_app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\gzip.py", line 63, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 704, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 363, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 84, in app
+    await wrap_app_handling_exceptions(app, session)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 82, in app
+    await func(session)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 516, in _websocket_endpoint
+    data = await websocket.receive_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\websockets.py", line 134, in receive_bytes
+    return cast(bytes, message["bytes"])
+                       ~~~~~~~^^^^^^^^^
+KeyError: 'bytes'
+2026-12-17 21:13:28.745 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 21:13:29.753 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_sansio_impl.py", line 421, in run_asgi
+    result = await self.app(self.scope, self.receive, self.send)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_path_security_middleware.py", line 145, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_gzip_middleware.py", line 220, in __call__
+    await self._gzip_app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\gzip.py", line 63, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 704, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 363, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 84, in app
+    await wrap_app_handling_exceptions(app, session)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 82, in app
+    await func(session)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 516, in _websocket_endpoint
+    data = await websocket.receive_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\websockets.py", line 134, in receive_bytes
+    return cast(bytes, message["bytes"])
+                       ~~~~~~~^^^^^^^^^
+KeyError: 'bytes'
+Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_sansio_impl.py", line 421, in run_asgi
+    result = await self.app(self.scope, self.receive, self.send)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_path_security_middleware.py", line 145, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_gzip_middleware.py", line 220, in __call__
+    await self._gzip_app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\gzip.py", line 63, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 704, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 363, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 84, in app
+    await wrap_app_handling_exceptions(app, session)(scope, receive, send)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\routing.py", line 82, in app
+    await func(session)
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 516, in _websocket_endpoint
+    data = await websocket.receive_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\starlette\websockets.py", line 134, in receive_bytes
+    return cast(bytes, message["bytes"])
+                       ~~~~~~~^^^^^^^^^
+KeyError: 'bytes'
+2026-12-17 21:13:52.173 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 21:13:53.187 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
+2026-12-17 21:13:54.197 Error deserializing back message
+Traceback (most recent call last):
+  File "C:\Users\B KIRTHANAA\Downloads\AndroidProjects\pdd-app\.qa_venv\Lib\site-packages\streamlit\web\server\starlette\starlette_websocket.py", line 548, in _websocket_endpoint
+    back_msg.ParseFromString(data)
+google.protobuf.message.DecodeError: Error parsing message with type 'BackMsg': Wire format was corrupt
