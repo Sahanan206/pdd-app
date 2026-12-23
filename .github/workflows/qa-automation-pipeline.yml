@@ -6,12 +6,6 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
-    inputs:
-      run_appium:
-        description: "Run live Appium Android emulator suite (300 cases)"
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -23,7 +17,7 @@ env:
   SMARTLAB_API_URL: http://127.0.0.1:8000
   # Android emulator host alias; the host Streamlit server listens on this port.
   APPIUM_STREAMLIT_URL: http://10.0.2.2:8501
-  QA_SUITES: selenium,load
+  QA_SUITES: appium,selenium,load
   ANDROID_API: 33
   ANDROID_ARCH: x86_64
   ANDROID_TARGET: google_apis
@@ -32,9 +26,8 @@ env:
 
 jobs:
   appium-qa:
-    name: Appium Android Tests (300 Cases - Manual)
+    name: Appium Android Tests (300 Cases)
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_appium }}
     timeout-minutes: 120
     env:
       RUN_LIVE_APPIUM: "true"
@@ -231,12 +224,19 @@ jobs:
           res_path = Path("qa/results/appium_results.json")
           lines = ["### Appium Android Tests (300 Cases)", ""]
           if res_path.exists():
-              s = json.loads(res_path.read_text(encoding="utf-8")).get("summary", {})
+              data = json.loads(res_path.read_text(encoding="utf-8"))
+              s = data.get("summary", {})
               lines += [
                   "| Total | Executed | Passed | Failed | Skipped | Pass Rate | Duration (s) |",
                   "|---:|---:|---:|---:|---:|---:|---:|",
                   f"| {s.get('total', 0)} | {s.get('executed', 0)} | {s.get('passed', 0)} | {s.get('failed', 0)} | {s.get('skipped', 0)} | {s.get('pass_rate', 0.0):.2f}% | {s.get('total_duration_s', 0.0):.2f} |",
               ]
+              issues = [r for r in data.get("records", []) if r.get("Execution Status") != "PASS"]
+              if issues:
+                  lines += ["", f"#### Non-Passing Cases ({len(issues)})", "", "| ID | Status | Title | Actual Result |", "|---|---|---|---|"]
+                  for r in issues[:50]:
+                      act = str(r.get("Actual Result", "")).replace("|", "\\|").replace("\n", " ")[:240]
+                      lines.append(f"| {r.get('Test Case ID', '')} | {r.get('Execution Status', '')} | {r.get('Test Title', '')} | {act} |")
           else:
               lines.append("No `qa/results/appium_results.json` was generated.")
           summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -422,7 +422,7 @@ jobs:
     if: ${{ !cancelled() }}
     needs: [appium-qa, selenium-qa, performance-load-qa]
     env:
-      QA_SUITES: ${{ (github.event_name == 'workflow_dispatch' && inputs.run_appium) && 'appium,selenium,load' || 'selenium,load' }}
+      QA_SUITES: appium,selenium,load
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -550,7 +550,7 @@ jobs:
         run: python qa/verify_final_gate.py
 
       - name: Upload Appium Excel report
-        if: always() && (github.event_name == 'workflow_dispatch' && inputs.run_appium)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Appium Android Test Report
