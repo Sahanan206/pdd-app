@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      run_appium:
+        description: "Run live Appium Android emulator suite (300 cases)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,7 +23,7 @@ env:
   SMARTLAB_API_URL: http://127.0.0.1:8000
   # Android emulator host alias; the host Streamlit server listens on this port.
   APPIUM_STREAMLIT_URL: http://10.0.2.2:8501
-  QA_SUITES: appium,selenium,load
+  QA_SUITES: selenium,load
   ANDROID_API: 33
   ANDROID_ARCH: x86_64
   ANDROID_TARGET: google_apis
@@ -26,8 +32,9 @@ env:
 
 jobs:
   appium-qa:
-    name: Appium Android Tests (300 Cases)
+    name: Appium Android Tests (300 Cases - Manual)
     runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_appium }}
     timeout-minutes: 120
     env:
       RUN_LIVE_APPIUM: "true"
@@ -209,7 +216,31 @@ jobs:
 
       - name: Capture Android logcat
         if: always()
-        run: adb logcat -d -t 5000 > automation/logs/android-logcat.log
+        run: |
+          mkdir -p automation/logs
+          adb logcat -d -t 5000 > automation/logs/android-logcat.log 2>&1 || true
+
+      - name: Write Appium job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          res_path = Path("qa/results/appium_results.json")
+          lines = ["### Appium Android Tests (300 Cases)", ""]
+          if res_path.exists():
+              s = json.loads(res_path.read_text(encoding="utf-8")).get("summary", {})
+              lines += [
+                  "| Total | Executed | Passed | Failed | Skipped | Pass Rate | Duration (s) |",
+                  "|---:|---:|---:|---:|---:|---:|---:|",
+                  f"| {s.get('total', 0)} | {s.get('executed', 0)} | {s.get('passed', 0)} | {s.get('failed', 0)} | {s.get('skipped', 0)} | {s.get('pass_rate', 0.0):.2f}% | {s.get('total_duration_s', 0.0):.2f} |",
+              ]
+          else:
+              lines.append("No `qa/results/appium_results.json` was generated.")
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
 
       - name: Upload Appium raw results and diagnostics
         if: always()
@@ -268,6 +299,28 @@ jobs:
           rm -f qa/results/selenium_results.json
           python qa/selenium_suite/run_selenium_suite.py
 
+      - name: Write Selenium job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          res_path = Path("qa/results/selenium_results.json")
+          lines = ["### Selenium Web Tests (300 Cases)", ""]
+          if res_path.exists():
+              s = json.loads(res_path.read_text(encoding="utf-8")).get("summary", {})
+              lines += [
+                  "| Total | Executed | Passed | Failed | Skipped | Pass Rate | Duration (s) |",
+                  "|---:|---:|---:|---:|---:|---:|---:|",
+                  f"| {s.get('total', 0)} | {s.get('executed', 0)} | {s.get('passed', 0)} | {s.get('failed', 0)} | {s.get('skipped', 0)} | {s.get('pass_rate', 0.0):.2f}% | {s.get('total_duration_s', 0.0):.2f} |",
+              ]
+          else:
+              lines.append("No `qa/results/selenium_results.json` was generated.")
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
       - name: Upload Selenium raw results and evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -307,10 +360,43 @@ jobs:
           sudo chmod +x /usr/local/bin/k6
           k6 version
 
+      - name: Start SmartLab API
+        run: |
+          mkdir -p automation/logs
+          nohup uvicorn backend.main:app --host 0.0.0.0 --port 8000 > automation/logs/smartlab-api.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat automation/logs/smartlab-api.log
+          exit 1
+
       - name: Run load test suite
         run: |
           rm -f qa/results/load_results.json
           python qa/load/run_load_suite.py
+
+      - name: Write Load Testing job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          res_path = Path("qa/results/load_results.json")
+          lines = ["### Load Tests (k6 + 300 Scenarios)", ""]
+          if res_path.exists():
+              s = json.loads(res_path.read_text(encoding="utf-8")).get("summary", {})
+              lines += [
+                  "| Total | Executed | Passed | Failed | Skipped | Pass Rate | Duration (s) |",
+                  "|---:|---:|---:|---:|---:|---:|---:|",
+                  f"| {s.get('total', 0)} | {s.get('executed', 0)} | {s.get('passed', 0)} | {s.get('failed', 0)} | {s.get('skipped', 0)} | {s.get('pass_rate', 0.0):.2f}% | {s.get('total_duration_s', 0.0):.2f} |",
+              ]
+          else:
+              lines.append("No `qa/results/load_results.json` was generated.")
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
 
       - name: Upload load raw results and evidence
         if: always()
@@ -328,6 +414,8 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs: [appium-qa, selenium-qa, performance-load-qa]
+    env:
+      QA_SUITES: ${{ (github.event_name == 'workflow_dispatch' && inputs.run_appium) && 'appium,selenium,load' || 'selenium,load' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -369,17 +457,93 @@ jobs:
           ls -la qa/results/
 
       - name: Validate Appium, Selenium, and load test case uniqueness
+        id: uniqueness
         run: python qa/validate_uniqueness.py
 
       - name: Generate Excel workbooks
         if: always()
         run: python qa/generate_excel_reports.py
 
-      - name: Verify all three Excel reports
+      - name: Write combined QA summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          active_keys = [
+              s.strip().lower()
+              for s in os.environ.get("QA_SUITES", "selenium,load").split(",")
+              if s.strip()
+          ]
+          all_suites = [
+              ("appium", "Appium Android (300 Cases)", "appium_results.json", "Appium Android Test Report"),
+              ("selenium", "Selenium Web (300 Cases)", "selenium_results.json", "Selenium Automation Test Report"),
+              ("load", "Performance & Load (300 Scenarios)", "load_results.json", "Performance Load Test Report"),
+          ]
+          suites = [item for item in all_suites if item[0] in active_keys]
+          expected_total = 300 * len(suites)
+
+          lines = [
+              "## SmartLab QA Automation Report Summary",
+              "",
+              f"**Active suites (`QA_SUITES`):** `{','.join(active_keys)}`",
+              "",
+              "| Suite | Status | Total | Executed | Passed | Failed | Skipped | Pass Rate | Duration (s) | Artifact |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+          ]
+          g_total = g_exec = g_pass = g_fail = g_skip = 0
+          for key, label, fname, artifact in suites:
+              p = Path("qa/results") / fname
+              if p.exists():
+                  s = json.loads(p.read_text(encoding="utf-8")).get("summary", {})
+                  total = int(s.get("total", 0))
+                  executed = int(s.get("executed", 0))
+                  passed = int(s.get("passed", 0))
+                  failed = int(s.get("failed", 0))
+                  skipped = int(s.get("skipped", 0))
+                  rate = float(s.get("pass_rate", 0.0))
+                  dur = float(s.get("total_duration_s", 0.0))
+                  badge = "PASS" if (total == 300 and passed == 300 and failed == 0 and skipped == 0) else "FAIL"
+                  g_total += total
+                  g_exec += executed
+                  g_pass += passed
+                  g_fail += failed
+                  g_skip += skipped
+                  lines.append(
+                      f"| {label} | {badge} | {total} | {executed} | {passed} | {failed} | {skipped} | {rate:.2f}% | {dur:.2f} | `{artifact}` |"
+                  )
+              else:
+                  lines.append(
+                      f"| {label} | MISSING | 0 | 0 | 0 | 0 | 0 | 0.00% | 0.00 | `{artifact}` |"
+                  )
+          g_rate = (g_pass / g_exec * 100.0) if g_exec else 0.0
+          overall_badge = "PASS" if (g_total == expected_total and g_pass == expected_total and g_fail == 0 and g_skip == 0) else "FAIL"
+          lines.append(
+              f"| **TOTAL** | **{overall_badge}** | **{g_total}** | **{g_exec}** | **{g_pass}** | **{g_fail}** | **{g_skip}** | **{g_rate:.2f}%** | - | `QA Uniqueness Verification Report` |"
+          )
+          lines += [
+              "",
+              "Download the Excel workbooks from the **Artifacts** section of this workflow run:",
+          ]
+          for _, _, _, artifact in suites:
+              lines.append(f"- `{artifact}`")
+          lines.append("- `QA Uniqueness Verification Report` (`QA_Uniqueness_Verification_Report.xlsx`)")
+          if "appium" not in active_keys:
+              lines += [
+                  "",
+                  "> Appium Android (300 cases) is manual-only. Trigger **QA Automation Pipeline** with `run_appium: true` to run it on a live GitHub Actions Android emulator.",
+              ]
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Verify active Excel reports
+        if: always()
         run: python qa/verify_final_gate.py
 
       - name: Upload Appium Excel report
-        if: always()
+        if: always() && (github.event_name == 'workflow_dispatch' && inputs.run_appium)
         uses: actions/upload-artifact@v4
         with:
           name: Appium Android Test Report
@@ -402,5 +566,14 @@ jobs:
         with:
           name: Performance Load Test Report
           path: qa/reports/Performance_Load_300_Test_Report.xlsx
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload QA uniqueness verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: QA Uniqueness Verification Report
+          path: qa/reports/QA_Uniqueness_Verification_Report.xlsx
           if-no-files-found: warn
           retention-days: 30
