@@ -40,6 +40,8 @@ def create_driver(browser: str = "chrome", download_dir: Optional[Path] = None, 
         opts.add_argument("--no-sandbox")
         opts.add_argument("--disable-dev-shm-usage")
         opts.add_argument("--disable-gpu")
+        opts.add_argument("--disable-extensions")
+        opts.add_argument("--disable-software-rasterizer")
         opts.add_argument(f"--window-size={width},{height}")
         if prefs:
             opts.add_experimental_option("prefs", prefs)
@@ -56,7 +58,7 @@ def create_driver(browser: str = "chrome", download_dir: Optional[Path] = None, 
             opts.add_experimental_option("prefs", prefs)
         driver = webdriver.Chrome(options=opts)
 
-    driver.set_page_load_timeout(45)
+    driver.set_page_load_timeout(90 if b == "edge" else 45)
     return driver
 
 

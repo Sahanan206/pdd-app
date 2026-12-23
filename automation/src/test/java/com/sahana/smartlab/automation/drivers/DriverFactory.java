@@ -59,10 +59,8 @@ public class DriverFactory {
         // Auto-grant permissions
         options.setAutoGrantPermissions(true);
 
-        // Suppress chromedriver version mismatch and ensure stable WebView attachment
+        // Allow Appium chromedriver_autodownload to fetch a matching binary for the WebView
         options.setChromedriverUseSystemExecutable(false);
-        options.setCapability("appium:chromedriverDisableBuildCheck", true);
-        options.setCapability("appium:ensureWebviewsHavePages", true);
         options.setCapability("appium:webviewConnectTimeout", 30000);
         options.setCapability("appium:nativeWebScreenshot", true);
 

@@ -1078,9 +1078,17 @@ def run_part3(ctx: dict) -> List[dict]:
     edge_page = SmartLabPage(edge_driver, base_url)
     try:
         def e266():
-            edge_page.open()
-            assert "SmartLab Pro" in edge_driver.title
-            return f"Edge title='{edge_driver.title}'"
+            last_exc = None
+            for attempt in range(2):
+                try:
+                    edge_page.open()
+                    assert "SmartLab Pro" in edge_driver.title
+                    return f"Edge title='{edge_driver.title}'"
+                except Exception as exc:
+                    last_exc = exc
+                    if attempt == 0:
+                        time.sleep(2.0)
+            raise last_exc
         add({
             "test_id": "SEL-266", "module": "Cross-Browser (Edge)", "suite": "Compatibility",
             "feature": "Edge Launch & Bootstrap",

@@ -1,0 +1,148 @@
+name: Security Review & Baseline Load Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
+jobs:
+  security-scans:
+    name: SAST, Secret & Dependency Scanning
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect backend framework
+        run: |
+          if [ -f backend/main.py ] && grep -q "FastAPI" backend/main.py; then
+            echo "DETECTED_STACK=FastAPI (Python)"
+          else
+            echo "DETECTED_STACK=Unknown"
+          fi
+
+      - name: Run Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
+
+      - name: Run Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          format: table
+          exit-code: 0
+
+      - name: Run Semgrep SAST
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: >-
+            p/python
+            p/owasp-top-ten
+        continue-on-error: true
+
+      - name: Dependency Review (PRs only)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        continue-on-error: true
+
+  api-baseline-load-test:
+    name: FastAPI Baseline Load Test (100 VUs, 1 min)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r web/requirements.txt
+          pip install -r qa/requirements-qa.txt
+
+      - name: Install k6
+        run: |
+          K6_VERSION="v0.55.0"
+          curl -fsSL "https://github.com/grafana/k6/releases/download/${K6_VERSION}/k6-${K6_VERSION}-linux-amd64.tar.gz" -o /tmp/k6.tar.gz
+          tar -xzf /tmp/k6.tar.gz -C /tmp
+          sudo mv "/tmp/k6-${K6_VERSION}-linux-amd64/k6" /usr/local/bin/k6
+          sudo chmod +x /usr/local/bin/k6
+          k6 version
+
+      - name: Start SmartLab FastAPI backend
+        run: |
+          nohup uvicorn backend.main:app --host 127.0.0.1 --port 8000 --workers 2 > api.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then
+              echo "FastAPI healthy."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat api.log
+          exit 1
+
+      - name: Run k6 baseline load test (100 VUs for 1 minute)
+        run: |
+          mkdir -p "Vulnerability Test Results"
+          k6 run \
+            -e BASE_URL=http://127.0.0.1:8000 \
+            -e TEST_PROFILE=baseline \
+            --summary-export="Vulnerability Test Results/k6-baseline-100vus-summary.json" \
+            "Vulnerability Test Results/k6-load-test.js"
+
+      - name: Publish load test summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path("Vulnerability Test Results/k6-baseline-100vus-summary.json")
+          lines = ["## SmartLab FastAPI Baseline Load Test (100 VUs, 1 min)", ""]
+          if p.exists():
+              m = json.loads(p.read_text(encoding="utf-8")).get("metrics", {})
+              reqs = m.get("http_reqs", {})
+              dur = m.get("http_req_duration", {})
+              fail = m.get("http_req_failed", {})
+              lines += [
+                  "| Metric | Value |",
+                  "|---|---:|",
+                  f"| Total Requests | {reqs.get('count', 0)} |",
+                  f"| Requests Per Second (RPS) | {reqs.get('rate', 0):.2f} req/sec |",
+                  f"| Average Response Time | {dur.get('avg', 0):.2f} ms |",
+                  f"| Minimum Response Time | {dur.get('min', 0):.2f} ms |",
+                  f"| Maximum Response Time | {dur.get('max', 0):.2f} ms |",
+                  f"| P95 Response Time | {dur.get('p(95)', 0):.2f} ms |",
+                  f"| Error Rate | {fail.get('value', 0)*100:.2f}% |",
+              ]
+          else:
+              lines.append("k6 summary JSON was not produced.")
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload Vulnerability & Load Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vulnerability Test Results
+          path: |
+            Vulnerability Test Results/
+            api.log
+          retention-days: 30
