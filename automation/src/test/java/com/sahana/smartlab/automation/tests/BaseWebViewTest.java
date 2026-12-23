@@ -64,8 +64,14 @@ public abstract class BaseWebViewTest {
         }
         log.info("Streamlit ready: {}", ready);
         if (!ready) {
-            log.error("Streamlit did not render in WebView. Current URL: {}", driver.getCurrentUrl());
-            throw new IllegalStateException("Streamlit did not become ready in the Android WebView.");
+            String currentUrl = "unavailable";
+            try {
+                currentUrl = driver.getCurrentUrl();
+            } catch (Exception urlEx) {
+                log.warn("Could not read WebView URL after timeout: {}", urlEx.getMessage());
+            }
+            log.error("Streamlit did not render in WebView. Current URL: {}", currentUrl);
+            throw new IllegalStateException("Streamlit did not become ready in the Android WebView (url=" + currentUrl + ").");
         }
     }
 
