@@ -776,8 +776,8 @@ def run_part1(ctx: dict) -> List[dict]:
             return _fn
         add({
             "test_id": tid, "module": "Overview Dashboard", "suite": "Functional",
-        "feature": f"Module Card: {v}",
-        "title": f"Verify module card #{idx+1} displays {v}, its section label, and description",
+        "feature": f"Module Card: {val}",
+        "title": f"Verify module card #{idx+1} displays {val}, its section label, and description",
             "preconditions": "Overview module active",
             "steps": f"1. Inspect .module-card[{idx}].\n2. Verify section, title, and description.",
             "test_input": f"{label} / {val}",
