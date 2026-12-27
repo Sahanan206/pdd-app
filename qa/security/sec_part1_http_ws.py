@@ -309,9 +309,10 @@ def run_sec_part1(ctx: dict) -> List[dict]:
             assert mk.lower() not in r.text.lower(), f"Traversal exposed '{mk}' on {p}"
             assert "traceback" not in r.text.lower()
             return f"Traversal probe '{p}' blocked/safe (HTTP {r.status_code})"
+        traversal_kind = "Semicolon Matrix-Param" if "..;" in path else ("Backslash" if "\\" in path else "Encoded")
         add({
             "test_id": tid, "module": "Path Traversal Security", "suite": "File System Isolation",
-            "feature": f"{'Semicolon Matrix-Param' if '..;' in path else 'Backslash' if '\\\\' in path else 'Encoded'} Traversal {path}",
+            "feature": f"{traversal_kind} Traversal {path}",
             "title": f"Verify {'semicolon matrix-parameter' if '..;' in path else 'path'} traversal vector '{path}' cannot read source or OS files",
             "preconditions": "Live SmartLab server active",
             "steps": f"1. Send raw un-normalized GET {path}.\n2. Verify '{marker}' and tracebacks absent.",
