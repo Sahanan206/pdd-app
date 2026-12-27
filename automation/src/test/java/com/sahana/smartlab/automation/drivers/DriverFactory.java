@@ -63,7 +63,10 @@ public class DriverFactory {
         options.setChromedriverUseSystemExecutable(false);
         options.setCapability("appium:ignoreHiddenApiPolicyError", true);
         options.setCapability("appium:adbExecTimeout", 60000);
-        options.setCapability("appium:webviewConnectTimeout", 30000);
+        options.setCapability("appium:androidInstallTimeout", 90000);
+        options.setCapability("appium:uiautomator2ServerInstallTimeout", 60000);
+        options.setCapability("appium:uiautomator2ServerLaunchTimeout", 60000);
+        options.setCapability("appium:webviewConnectTimeout", 45000);
         options.setCapability("appium:nativeWebScreenshot", true);
 
         URL serverUrl;
@@ -78,14 +81,18 @@ public class DriverFactory {
 
         AndroidDriver driver = null;
         RuntimeException lastError = null;
-        for (int attempt = 1; attempt <= 2; attempt++) {
+        for (int attempt = 1; attempt <= 3; attempt++) {
             try {
                 driver = new AndroidDriver(serverUrl, options);
                 break;
             } catch (RuntimeException e) {
                 lastError = e;
-                log.warn("AndroidDriver session attempt {}/2 failed: {}", attempt, e.getMessage());
-                if (attempt < 2) {
+                log.warn("AndroidDriver session attempt {}/3 failed: {}", attempt, e.getMessage());
+                if (attempt < 3) {
+                    try {
+                        new ProcessBuilder("adb", "reconnect", "offline").start().waitFor();
+                        new ProcessBuilder("adb", "wait-for-device").start().waitFor();
+                    } catch (Exception ignored) {}
                     try { Thread.sleep(5000); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
                 }
             }

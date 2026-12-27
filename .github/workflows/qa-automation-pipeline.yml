@@ -18,7 +18,7 @@ env:
   # Android emulator host alias; the host Streamlit server listens on port 8502.
   APPIUM_STREAMLIT_URL: http://10.0.2.2:8502
   QA_SUITES: appium,selenium,load
-  ANDROID_API: 35
+  ANDROID_API: 34
   ANDROID_ARCH: x86_64
   ANDROID_TARGET: google_apis
   # Keep CI browser and emulator tests independent from live user credentials.
@@ -80,6 +80,7 @@ jobs:
                      "emulator" \
                      "platforms;android-35" \
                      "build-tools;35.0.0" \
+                     "platforms;android-${{ env.ANDROID_API }}" \
                      "system-images;android-${{ env.ANDROID_API }};${{ env.ANDROID_TARGET }};${{ env.ANDROID_ARCH }}"
 
       - name: Build debug APK
@@ -131,26 +132,36 @@ jobs:
         run: |
           "$ANDROID_SDK_ROOT/emulator/emulator" \
             -avd smartlab_emulator \
-            -no-window -no-audio -no-snapshot \
+            -no-window -no-audio -no-snapshot -no-boot-anim \
             -gpu swiftshader_indirect \
+            -memory 4096 -cores 2 \
             -camera-back none -camera-front none &
 
-      - name: Wait for Android emulator
+      - name: Wait for Android emulator and stabilize
         run: |
           adb wait-for-device
-          for attempt in $(seq 1 60); do
-            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-            if [ "$boot" = "1" ]; then
-              adb shell settings put global window_animation_scale 0
-              adb shell settings put global transition_animation_scale 0
-              adb shell settings put global animator_duration_scale 0
-              echo "Android emulator is ready."
+          for attempt in $(seq 1 90); do
+            state=$(adb get-state 2>/dev/null | tr -d '\r' || true)
+            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+            pm_ok=$(adb shell pm path android 2>/dev/null | tr -d '\r' || true)
+            if [ "$state" = "device" ] && [ "$boot" = "1" ] && [ -n "$pm_ok" ]; then
+              adb shell settings put global window_animation_scale 0 || true
+              adb shell settings put global transition_animation_scale 0 || true
+              adb shell settings put global animator_duration_scale 0 || true
+              adb shell input keyevent 82 || true
+              sleep 5
+              echo "Android emulator API ${ANDROID_API} is fully booted and stable."
               exit 0
             fi
-            sleep 5
+            sleep 4
           done
           echo "Android emulator did not finish booting."
           exit 1
+
+      - name: Pre-install SmartLab debug APK
+        run: |
+          adb install -r mobile/app/build/outputs/apk/debug/app-debug.apk
+          adb shell pm list packages com.sahana.smartlab
 
       - name: Configure Streamlit port forwarding to Android emulator
         run: |
