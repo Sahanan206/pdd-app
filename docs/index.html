@@ -270,6 +270,27 @@
       <div class="note">
         <strong>Scientific Use Note:</strong> SmartLab tools are for educational use only. All calculations are estimates — verify against approved laboratory SOPs and manufacturer instructions before preparing materials.
       </div>
+      <div class="card" style="margin-top:16px;">
+        <h3 style="margin:0 0 10px;">QA Automation, Port &amp; Mobile App Details</h3>
+        <table>
+          <tbody>
+            <tr><th>GitHub Repository</th><td><a href="https://github.com/Sahanan206/pdd-app" style="color:var(--primary);font-weight:600;">github.com/Sahanan206/pdd-app</a></td></tr>
+            <tr><th>Live GitHub Pages</th><td><a href="https://sahanan206.github.io/pdd-app/" style="color:var(--primary);font-weight:600;">sahanan206.github.io/pdd-app/</a></td></tr>
+            <tr><th>QA Reports Hub</th><td><a href="reports/index.html" style="color:var(--primary);font-weight:600;">reports/index.html</a> &middot; <a href="reports/latest/execution-report.html" style="color:var(--primary);font-weight:600;">HTML Execution Report</a></td></tr>
+            <tr><th>Excel Reports</th><td>
+              <a href="reports/latest/Selenium_Automation_300_Test_Report.xlsx" style="color:var(--primary);">Selenium</a> &middot;
+              <a href="reports/latest/Appium_Android_300_Test_Report.xlsx" style="color:var(--primary);">Appium</a> &middot;
+              <a href="reports/latest/Performance_Load_300_Test_Report.xlsx" style="color:var(--primary);">Load</a> &middot;
+              <a href="reports/latest/QA_Uniqueness_Verification_Report.xlsx" style="color:var(--primary);">Uniqueness</a>
+            </td></tr>
+            <tr><th>Local Web Port</th><td><code>http://localhost:8502</code> (standalone — no port <code>8000</code> or <code>8501</code> required)</td></tr>
+            <tr><th>Android Emulator URL</th><td><code>http://10.0.2.2:8502</code> (default in <code>mobile/app/build.gradle.kts</code>)</td></tr>
+            <tr><th>Android GitHub Pages URL</th><td><code>./gradlew assembleDebug -PSMARTLAB_WEB_URL=https://sahanan206.github.io/pdd-app/</code></td></tr>
+            <tr><th>Selenium Command</th><td><code>SMARTLAB_PORT=8502 python qa/selenium_suite/run_selenium_suite.py</code></td></tr>
+            <tr><th>Appium Command</th><td><code>RUN_LIVE_APPIUM=true APPIUM_STREAMLIT_URL=http://10.0.2.2:8502 python qa/appium/run_appium_runner.py</code></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- BUFFER PREPARATION -->
