@@ -61,6 +61,8 @@ public class DriverFactory {
 
         // Allow Appium chromedriver_autodownload to fetch a matching binary for the WebView
         options.setChromedriverUseSystemExecutable(false);
+        options.setCapability("appium:ignoreHiddenApiPolicyError", true);
+        options.setCapability("appium:adbExecTimeout", 60000);
         options.setCapability("appium:webviewConnectTimeout", 30000);
         options.setCapability("appium:nativeWebScreenshot", true);
 
@@ -74,7 +76,23 @@ public class DriverFactory {
         log.info("Starting AndroidDriver against {} | device: {} | pkg: {}",
                 serverUrl, cfg.getDeviceName(), cfg.getAppPackage());
 
-        AndroidDriver driver = new AndroidDriver(serverUrl, options);
+        AndroidDriver driver = null;
+        RuntimeException lastError = null;
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            try {
+                driver = new AndroidDriver(serverUrl, options);
+                break;
+            } catch (RuntimeException e) {
+                lastError = e;
+                log.warn("AndroidDriver session attempt {}/2 failed: {}", attempt, e.getMessage());
+                if (attempt < 2) {
+                    try { Thread.sleep(5000); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
+                }
+            }
+        }
+        if (driver == null) {
+            throw lastError;
+        }
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(cfg.getImplicitWait()));
 
         driverThreadLocal.set(driver);

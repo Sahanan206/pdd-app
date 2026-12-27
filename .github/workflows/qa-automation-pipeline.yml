@@ -197,7 +197,19 @@ jobs:
           exit 1
 
       - name: Run Appium test suite and write Excel source results
-        run: python qa/appium/run_appium_runner.py
+        run: |
+          for attempt in $(seq 1 12); do
+            state=$(adb get-state 2>/dev/null | tr -d '\r' || true)
+            echo "ADB state check ${attempt}: ${state}"
+            if [ "$state" = "device" ]; then
+              adb reverse "tcp:${STREAMLIT_PORT}" "tcp:${STREAMLIT_PORT}" || true
+              break
+            fi
+            adb reconnect offline || true
+            adb wait-for-device || true
+            sleep 5
+          done
+          python qa/appium/run_appium_runner.py
 
       - name: Create explicit skipped results if Appium did not run
         if: always()
