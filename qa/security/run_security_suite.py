@@ -27,7 +27,7 @@ def _is_healthy(url: str) -> bool:
 
 def execute_security_300(base_url: str | None = None) -> dict:
     host = os.environ.get("SMARTLAB_HOST", "127.0.0.1")
-    port = int(os.environ.get("SMARTLAB_PORT", "8501"))
+    port = int(os.environ.get("SMARTLAB_PORT", "8502"))
     target_url = (base_url or os.environ.get("SMARTLAB_URL") or f"http://{host}:{port}").rstrip("/")
 
     started_proc = None

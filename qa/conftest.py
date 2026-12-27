@@ -13,7 +13,7 @@ import requests
 from common.reporting import LOGS_DIR, REPO_ROOT, SCREENSHOTS_DIR
 
 STREAMLIT_HOST = os.environ.get("SMARTLAB_HOST", "127.0.0.1")
-STREAMLIT_PORT = int(os.environ.get("SMARTLAB_PORT", "8501"))
+STREAMLIT_PORT = int(os.environ.get("SMARTLAB_PORT", "8502"))
 BASE_URL = os.environ.get("SMARTLAB_URL", f"http://{STREAMLIT_HOST}:{STREAMLIT_PORT}").rstrip("/")
 
 

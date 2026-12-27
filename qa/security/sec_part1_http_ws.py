@@ -151,7 +151,7 @@ def run_sec_part1(ctx: dict) -> List[dict]:
         ("SEC-042", "file://", "/", "GET"),
         ("SEC-043", "http://10.0.2.2:9999", "/_stcore/host-config", "GET"),
         ("SEC-044", "https://sub.smartlab.invalid", "/", "GET"),
-        ("SEC-045", "http://0.0.0.0:8501", "/_stcore/health", "GET"),
+        ("SEC-045", "http://0.0.0.0:8502", "/_stcore/health", "GET"),
     ]
     for tid, orig, path, meth in cors_targets:
         add({

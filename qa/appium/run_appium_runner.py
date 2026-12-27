@@ -456,7 +456,7 @@ def execute_appium_300() -> dict:
     if live_requested and adb_bin and mvn_bin and appium_alive and device_connected:
         apk_path = REPO_ROOT / "mobile" / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
         streamlit_url = os.environ.get(
-            "APPIUM_STREAMLIT_URL", "http://10.0.2.2:8501"
+            "APPIUM_STREAMLIT_URL", "http://10.0.2.2:8502"
         ).rstrip("/")
         res = subprocess.run(
             [

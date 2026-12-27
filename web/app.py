@@ -287,8 +287,8 @@ def save_history_row(calculation_type, inputs, result):
 def run_calculation(route, payload):
     try:
         return api_calculate(route, payload)
-    except requests.RequestException as exc:
-        st.error(f"SmartLab API is unavailable at {os.getenv('SMARTLAB_API_URL', 'http://127.0.0.1:8000')}. Start the API server and retry. Details: {exc}")
+    except Exception as exc:
+        st.error(f"Calculation error: {exc}")
         return None
 
 

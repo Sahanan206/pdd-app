@@ -1,17 +1,18 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $python = Join-Path $root ".venv\Scripts\python.exe"
-$logDir = Join-Path $root "automation\logs"
-$secretFile = Join-Path $root "web\.streamlit\secrets.toml"
-
 if (-not (Test-Path -LiteralPath $python)) {
-    throw "Project Python environment is missing. Create .venv with Python 3.11 and install web/requirements.txt first."
+    $python = "C:\Users\SAHANA N\AppData\Local\Programs\Python\Python311\python.exe"
 }
-if (-not (Test-Path -LiteralPath $secretFile)) {
-    throw "Supabase config is missing. Copy web/.streamlit/secrets.toml.example to web/.streamlit/secrets.toml and add your project anon key."
+if (-not (Test-Path -LiteralPath $python)) {
+    throw "Python 3.11+ environment not found. Create .venv and install web/requirements.txt first."
 }
+
+$logDir = Join-Path $root "automation\logs"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
-$env:SMARTLAB_API_URL = "http://127.0.0.1:8001"
+
+# SmartLab runs standalone on port 8502 only (no port 8000, 8001, or 8501 required).
+$env:SMARTLAB_API_URL = ""
 $env:SMARTLAB_AUTH_DISABLED = "false"
 
 function Test-Endpoint([string] $Url) {
@@ -21,24 +22,6 @@ function Test-Endpoint([string] $Url) {
     } catch {
         return $false
     }
-}
-
-$apiHealth = "http://127.0.0.1:8001/health"
-if (-not (Test-Endpoint $apiHealth)) {
-    foreach ($log in @("smartlab-api-local.log", "smartlab-api-local.err.log")) {
-        Remove-Item -LiteralPath (Join-Path $logDir $log) -Force -ErrorAction SilentlyContinue
-    }
-    $api = Start-Process -FilePath $python -ArgumentList @(
-        "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8001"
-    ) -WorkingDirectory $root -RedirectStandardOutput (Join-Path $logDir "smartlab-api-local.log") `
-      -RedirectStandardError (Join-Path $logDir "smartlab-api-local.err.log") -WindowStyle Hidden -PassThru
-    Set-Content -LiteralPath (Join-Path $logDir "smartlab-api-local.pid") -Value $api.Id
-    $ready = $false
-    for ($i = 0; $i -lt 30; $i++) {
-        if (Test-Endpoint $apiHealth) { $ready = $true; break }
-        Start-Sleep -Seconds 1
-    }
-    if (-not $ready) { throw "SmartLab API did not start. Check automation/logs/smartlab-api-local.err.log." }
 }
 
 $webHealth = "http://127.0.0.1:8502/_stcore/health"
@@ -57,8 +40,7 @@ if (-not (Test-Endpoint $webHealth)) {
         if (Test-Endpoint $webHealth) { $ready = $true; break }
         Start-Sleep -Seconds 1
     }
-    if (-not $ready) { throw "SmartLab web app did not start. Check automation/logs/smartlab-web-local.err.log." }
+    if (-not $ready) { throw "SmartLab web app did not start on port 8502. Check automation/logs/smartlab-web-local.err.log." }
 }
 
-Write-Output "SmartLab web app is ready at http://localhost:8502"
-Write-Output "SmartLab API health is at http://127.0.0.1:8001/health"
+Write-Output "SmartLab web app is ready at http://localhost:8502 (only port 8502 is opened)."

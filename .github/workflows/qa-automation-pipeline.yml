@@ -13,10 +13,10 @@ permissions:
   checks: write
 
 env:
-  STREAMLIT_PORT: 8501
-  SMARTLAB_API_URL: http://127.0.0.1:8000
-  # Android emulator host alias; the host Streamlit server listens on this port.
-  APPIUM_STREAMLIT_URL: http://10.0.2.2:8501
+  STREAMLIT_PORT: 8502
+  SMARTLAB_API_URL: ""
+  # Android emulator host alias; the host Streamlit server listens on port 8502.
+  APPIUM_STREAMLIT_URL: http://10.0.2.2:8502
   QA_SUITES: appium,selenium,load
   ANDROID_API: 35
   ANDROID_ARCH: x86_64

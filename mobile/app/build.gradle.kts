@@ -3,7 +3,7 @@ plugins {
 }
 
 val smartLabWebUrl = providers.gradleProperty("SMARTLAB_WEB_URL")
-    .orElse("http://10.0.2.2:8501")
+    .orElse("http://10.0.2.2:8502")
     .get()
 
 android {
