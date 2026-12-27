@@ -36,7 +36,7 @@ public class Appium300E2ETest extends BaseWebViewTest {
 
     private static final String PKG = "com.sahana.smartlab";
     private static final String STREAMLIT_URL =
-            System.getProperty("streamlit.url", "http://10.0.2.2:8501");
+            System.getProperty("streamlit.url", "http://10.0.2.2:8502");
 
     private void tag(String id, String module) {
         ITestResult r = Reporter.getCurrentTestResult();
@@ -338,7 +338,8 @@ public class Appium300E2ETest extends BaseWebViewTest {
                 break;
             case "APP-036":
                 ensureWebView();
-                Assert.assertTrue(webViewPage.getCurrentUrl().contains("8501"));
+                Assert.assertTrue(webViewPage.getCurrentUrl().contains("8502") || webViewPage.getCurrentUrl().startsWith(STREAMLIT_URL),
+                        "Expected URL to use port 8502 / " + STREAMLIT_URL + ", got: " + webViewPage.getCurrentUrl());
                 break;
             case "APP-037":
                 ensureWebView();

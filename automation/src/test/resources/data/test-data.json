@@ -50,7 +50,7 @@
     "navigationThresholdMs": 3000
   },
   "webview": {
-    "targetUrl": "http://10.0.2.2:8501",
+    "targetUrl": "http://10.0.2.2:8502",
     "streamlitTitle": "SmartLab Pro",
     "offlineIndicator": "ERR_CONNECTION_REFUSED"
   }

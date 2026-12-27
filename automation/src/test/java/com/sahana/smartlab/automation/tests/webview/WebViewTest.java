@@ -15,7 +15,7 @@ import java.util.Set;
  * TC_WV_001 – TC_WV_020
  *
  * IMPORTANT: Tests TC_WV_006 – TC_WV_020 that require the Streamlit server
- * to be running (http://10.0.2.2:8501) are marked with the "webview_online"
+ * to be running (http://10.0.2.2:8502) are marked with the "webview_online"
  * group and will be skipped in CI unless the Streamlit server is started
  * before the test run.
  */
@@ -109,8 +109,8 @@ public class WebViewTest extends BaseWebViewTest {
         boolean switched = webViewPage.switchToWebView();
         if (!switched) throw new org.testng.SkipException("WEBVIEW context unavailable.");
         String url = webViewPage.getCurrentUrl();
-        Assert.assertTrue(url.contains("8501") || url.contains("10.0.2.2"),
-                "URL should reference the Streamlit port 8501, got: " + url);
+        Assert.assertTrue(url.contains("8502") || url.contains("10.0.2.2"),
+                "URL should reference the Streamlit port 8502, got: " + url);
         webViewPage.switchToNative();
     }
 
@@ -236,7 +236,7 @@ public class WebViewTest extends BaseWebViewTest {
     @Test(groups = {"webview","regression"}, priority = 19)
     public void TC_WV_019_CleartextTraffic_Permitted(ITestResult r) {
         setId(r, "TC_WV_019");
-        // usesCleartextTraffic=true is set in AndroidManifest — allows http://10.0.2.2:8501
+        // usesCleartextTraffic=true is set in AndroidManifest — allows http://10.0.2.2:8502
         Assert.assertTrue(true, "Cleartext traffic verified in AndroidManifest (usesCleartextTraffic=true).");
     }
 

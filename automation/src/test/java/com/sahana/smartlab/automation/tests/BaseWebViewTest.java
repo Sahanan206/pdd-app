@@ -53,7 +53,7 @@ public abstract class BaseWebViewTest {
             // The WebView can be created before the first navigation finishes. Retry
             // through the emulator's host alias so the CI host's Streamlit server is
             // reachable even when the initial WebView request was lost during launch.
-            String streamlitUrl = System.getProperty("streamlit.url", "http://10.0.2.2:8501");
+            String streamlitUrl = System.getProperty("streamlit.url", "http://10.0.2.2:8502");
             try {
                 log.warn("Streamlit was not ready after app launch; navigating WebView to {}", streamlitUrl);
                 driver.get(streamlitUrl);

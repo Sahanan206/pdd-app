@@ -234,7 +234,18 @@ jobs:
               ]
               issues = [r for r in data.get("records", []) if r.get("Execution Status") != "PASS"]
               if issues:
-                  lines += ["", f"#### Non-Passing Cases ({len(issues)})", "", "| ID | Status | Title | Actual Result |", "|---|---|---|---|"]
+                  from collections import Counter
+                  grouped = Counter()
+                  sample_id = {}
+                  for r in issues:
+                      act = str(r.get("Actual Result", "")).strip()
+                      key = act.splitlines()[0][:180] if act else "EMPTY"
+                      grouped[key] += 1
+                      sample_id.setdefault(key, r.get("Test Case ID", ""))
+                  lines += ["", f"#### Failure Reasons Breakdown ({len(issues)} non-passing)", "", "| Count | Sample ID | Reason |", "|---:|---|---|"]
+                  for reason, cnt in grouped.most_common(15):
+                      lines.append(f"| {cnt} | {sample_id[reason]} | {reason.replace('|', '\\\\|')} |")
+                  lines += ["", f"#### Non-Passing Cases (first 25 of {len(issues)})", "", "| ID | Status | Title | Actual Result |", "|---|---|---|---|"]
                   for r in issues[:25]:
                       act = str(r.get("Actual Result", "")).replace("|", "\\|").replace("\n", " ")[:200]
                       lines.append(f"| {r.get('Test Case ID', '')} | {r.get('Execution Status', '')} | {r.get('Test Title', '')} | {act} |")
