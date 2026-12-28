@@ -40,24 +40,33 @@ public class DriverFactory {
             options.setPlatformVersion(cfg.getPlatformVersion());
         }
 
-        // APK
+        // APK: if pre-installed by CI, launch directly to avoid slow/flaky reinstall during newSession
+        boolean preinstalled = Boolean.parseBoolean(System.getProperty("app.preinstalled", "false"));
         File apkFile = new File(cfg.getApkPath());
-        if (apkFile.exists()) {
-            options.setApp(apkFile.getAbsolutePath());
-            log.info("APK found at: {}", apkFile.getAbsolutePath());
-        } else {
-            // Fall back to launching by package/activity (app already installed)
+        if (preinstalled) {
             options.setAppPackage(cfg.getAppPackage());
             options.setAppActivity(cfg.getAppActivity());
+            options.setNoReset(true);
+            options.setFullReset(false);
+            log.info("APK pre-installed; launching directly: {}/{}", cfg.getAppPackage(), cfg.getAppActivity());
+        } else if (apkFile.exists()) {
+            options.setApp(apkFile.getAbsolutePath());
+            options.setNoReset(false);
+            options.setFullReset(false);
+            log.info("APK found at: {}", apkFile.getAbsolutePath());
+        } else {
+            options.setAppPackage(cfg.getAppPackage());
+            options.setAppActivity(cfg.getAppActivity());
+            options.setNoReset(false);
+            options.setFullReset(false);
             log.warn("APK not found at '{}'; launching by package/activity.", cfg.getApkPath());
         }
 
-        options.setNoReset(false);
-        options.setFullReset(false);
-        options.setNewCommandTimeout(Duration.ofSeconds(60));
+        options.setNewCommandTimeout(Duration.ofSeconds(120));
 
-        // Auto-grant permissions
+        // Auto-grant permissions and skip unnecessary unlock checks
         options.setAutoGrantPermissions(true);
+        options.setCapability("appium:skipUnlock", true);
 
         // Allow Appium chromedriver_autodownload to fetch a matching binary for the WebView
         options.setChromedriverUseSystemExecutable(false);

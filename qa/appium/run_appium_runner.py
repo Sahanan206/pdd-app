@@ -46,7 +46,7 @@ def _build_300_appium_catalog() -> List[Dict[str, str]]:
         ("APP-008", "WebView Class Presence", "Verify android.webkit.WebView node exists in NATIVE_APP hierarchy", "By.className('android.webkit.WebView')", "WebView element displayed=true"),
         ("APP-009", "WebView Bounds Match Viewport", "Verify WebView width and height fill device screen bounds", "WebView rect", "Width and height match usable display area"),
         ("APP-010", "INTERNET Permission Granted", "Verify android.permission.INTERNET is granted at install time", "dumpsys package", "INTERNET permission granted=true"),
-        ("APP-011", "Cleartext Local Dev Traffic", "Verify usesCleartextTraffic=true permits emulator 10.0.2.2:8501 HTTP", "http://10.0.2.2:8501", "Cleartext HTTP to 10.0.2.2:8501 allowed without ERR_CLEARTEXT_NOT_PERMITTED"),
+        ("APP-011", "Cleartext Local Dev Traffic", "Verify usesCleartextTraffic=true permits emulator 10.0.2.2:8502 HTTP", "http://10.0.2.2:8502", "Cleartext HTTP to 10.0.2.2:8502 allowed without ERR_CLEARTEXT_NOT_PERMITTED"),
         ("APP-012", "Zero Unnecessary Camera Prompt", "Verify launching SmartLab triggers zero Camera permission dialog", "Launch check", "No runtime CAMERA permission modal shown"),
         ("APP-013", "Zero Unnecessary Storage Prompt", "Verify launching SmartLab triggers zero Storage permission dialog", "Launch check", "No runtime STORAGE permission modal shown"),
         ("APP-014", "Zero Unnecessary Notification Prompt", "Verify launching SmartLab on API 33 triggers zero Notification permission modal", "Android 13 API 33", "No POST_NOTIFICATIONS popup blocks WebView"),
@@ -55,7 +55,7 @@ def _build_300_appium_catalog() -> List[Dict[str, str]]:
         ("APP-017", "Theme.SmartLab Applied", "Verify Material Theme.SmartLab styles window status bar without crash", "Theme.SmartLab", "Activity renders cleanly with Material theme"),
         ("APP-018", "Warm Relaunch After Terminate", "Verify terminateApp followed by activateApp relaunches MainActivity cleanly", "terminateApp -> activateApp", "MainActivity active within 3000 ms"),
         ("APP-019", "Zero Fatal Crash Logs on Launch", "Verify logcat AndroidRuntime:E contains zero uncaught exceptions on launch", "adb logcat", "0 AndroidRuntime:E crash lines"),
-        ("APP-020", "Initial Load With Streamlit Healthy", "Verify MainActivity loads http://10.0.2.2:8501 automatically on savedInstanceState==null", "http://10.0.2.2:8501", "Streamlit UI loads without manual URL entry"),
+        ("APP-020", "Initial Load With Streamlit Healthy", "Verify MainActivity loads http://10.0.2.2:8502 automatically on savedInstanceState==null", "http://10.0.2.2:8502", "Streamlit UI loads without manual URL entry"),
         ("APP-021", "WebViewClient Navigation Containment", "Verify WebViewClient keeps 10.0.2.2 navigation inside app rather than opening Chrome", "WebViewClient()", "Stays inside com.sahana.smartlab package"),
         ("APP-022", "WebChromeClient JS Dialog Support", "Verify WebChromeClient attaches cleanly to WebView", "WebChromeClient()", "WebChromeClient active without JS blocking"),
         ("APP-023", "App Upgrade Reinstall (-r)", "Verify adb install -r preserves package launch integrity", "adb install -r", "App relaunches cleanly after reinstall"),
@@ -79,7 +79,7 @@ def _build_300_appium_catalog() -> List[Dict[str, str]]:
         ("APP-033", "Switch NATIVE to WEBVIEW", "Verify driver.context(WEBVIEW_com.sahana.smartlab) succeeds"),
         ("APP-034", "Switch WEBVIEW back to NATIVE", "Verify driver.context('NATIVE_APP') restores native context cleanly"),
         ("APP-035", "Repeated Context Toggle Stability", "Verify 5 consecutive NATIVE <-> WEBVIEW switches keep session alive"),
-        ("APP-036", "WebView Loaded URL Port 8501", "Verify WebView getCurrentUrl() points to http://10.0.2.2:8501/"),
+        ("APP-036", "WebView Loaded URL Port 8502", "Verify WebView getCurrentUrl() points to http://10.0.2.2:8502/"),
         ("APP-037", "WebView Document Title SmartLab Pro", "Verify WebView getTitle() equals 'SmartLab Pro'"),
         ("APP-038", "JavaScript Enabled Setting", "Verify javaScriptEnabled=true executes Streamlit React bundle"),
         ("APP-039", "DOM Storage Enabled Setting", "Verify domStorageEnabled=true enables window.localStorage in WebView"),
@@ -107,7 +107,7 @@ def _build_300_appium_catalog() -> List[Dict[str, str]]:
     ]
     for tid, feat, title in wv_specs:
         add(tid, "WebView Context & Settings", "WebView Core", feat, title,
-            "App launched with Streamlit reachable at 10.0.2.2:8501",
+            "App launched with Streamlit reachable at 10.0.2.2:8502",
             f"1. Switch/inspect {feat}.\n2. Assert expected WebView behavior.",
             "WEBVIEW_com.sahana.smartlab", title.replace("Verify ", ""),
             trace="MainActivity.kt:20-39", req=f"REQ-{tid}")
@@ -458,6 +458,16 @@ def execute_appium_300() -> dict:
         streamlit_url = os.environ.get(
             "APPIUM_STREAMLIT_URL", "http://10.0.2.2:8502"
         ).rstrip("/")
+        app_preinstalled = "false"
+        try:
+            pm_out = subprocess.check_output(
+                [adb_bin, "shell", "pm", "path", "com.sahana.smartlab"],
+                text=True, timeout=10, stderr=subprocess.DEVNULL,
+            )
+            if "package:" in pm_out:
+                app_preinstalled = "true"
+        except Exception:
+            app_preinstalled = "false"
         res = subprocess.run(
             [
                 mvn_bin,
@@ -466,6 +476,7 @@ def execute_appium_300() -> dict:
                 "-Ddevice.name=emulator-5554",
                 f"-Dapk.path={apk_path}",
                 f"-Dstreamlit.url={streamlit_url}",
+                f"-Dapp.preinstalled={app_preinstalled}",
                 "--no-transfer-progress",
             ],
             cwd=str(REPO_ROOT / "automation"), timeout=7200,

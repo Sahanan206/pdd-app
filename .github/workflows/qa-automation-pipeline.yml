@@ -57,17 +57,6 @@ jobs:
           pip install -r web/requirements.txt
           pip install -r qa/requirements-qa.txt
 
-      - name: Start SmartLab API
-        run: |
-          mkdir -p automation/logs
-          nohup uvicorn backend.main:app --host 0.0.0.0 --port 8000 > automation/logs/smartlab-api.log 2>&1 &
-          for attempt in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then exit 0; fi
-            sleep 1
-          done
-          cat automation/logs/smartlab-api.log
-          exit 1
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
@@ -174,6 +163,7 @@ jobs:
           fi
           echo "ADB reverse mapping for Streamlit is active."
           adb shell dumpsys webviewupdate | head -n 20 || true
+          adb shell dumpsys package com.google.android.webview | grep -m 3 versionName || true
 
       - name: Set up Node.js for Appium
         uses: actions/setup-node@v4

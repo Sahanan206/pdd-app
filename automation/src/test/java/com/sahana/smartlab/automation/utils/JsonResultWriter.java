@@ -41,10 +41,20 @@ public class JsonResultWriter {
         new File(jsonDir).mkdirs();
 
         long totalMs = System.currentTimeMillis() - suiteStartMs;
-        long passed  = results.stream().filter(r -> "PASSED".equals(r.get("status"))).count();
-        long failed  = results.stream().filter(r -> "FAILED".equals(r.get("status"))).count();
-        long skipped = results.stream().filter(r -> "SKIPPED".equals(r.get("status"))).count();
-        long blocked = results.stream().filter(r -> "BLOCKED".equals(r.get("status"))).count();
+        // Deduplicate by testId so retried tests record their final outcome only.
+        Map<String, Map<String, Object>> dedupMap = new LinkedHashMap<>();
+        synchronized (results) {
+            for (Map<String, Object> entry : results) {
+                String id = String.valueOf(entry.get("testId"));
+                dedupMap.put(id, entry);
+            }
+        }
+        List<Map<String, Object>> finalResults = new ArrayList<>(dedupMap.values());
+
+        long passed  = finalResults.stream().filter(r -> "PASSED".equals(r.get("status"))).count();
+        long failed  = finalResults.stream().filter(r -> "FAILED".equals(r.get("status"))).count();
+        long skipped = finalResults.stream().filter(r -> "SKIPPED".equals(r.get("status"))).count();
+        long blocked = finalResults.stream().filter(r -> "BLOCKED".equals(r.get("status"))).count();
         long executed = passed + failed;
         double passRate = executed > 0 ? (double) passed / executed * 100.0 : 0.0;
 
@@ -56,7 +66,7 @@ public class JsonResultWriter {
 
         // Report 1 metrics — executable tests ONLY
         Map<String, Object> executableSummary = new LinkedHashMap<>();
-        executableSummary.put("totalExecutable", results.size());
+        executableSummary.put("totalExecutable", finalResults.size());
         executableSummary.put("executed", executed);
         executableSummary.put("passed", passed);
         executableSummary.put("failed", failed);
@@ -75,7 +85,7 @@ public class JsonResultWriter {
         blockedRef.put("note", "Blocked tests are not counted in totalExecutable, executed, passed, failed, or pass%.");
         report.put("blockedTestReference", blockedRef);
 
-        report.put("testResults", results);
+        report.put("testResults", finalResults);
 
         ObjectMapper mapper = new ObjectMapper();
         mapper.enable(SerializationFeature.INDENT_OUTPUT);
